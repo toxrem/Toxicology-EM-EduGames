@@ -1,0 +1,35 @@
+name: Sync from ALR-ClinicalTools
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 */6 * * *'
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Sync changes from ALR-ClinicalTools
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "toxrem-sync"
+          git config user.email "actions@github.com"
+          git fetch https://github.com/ALR-ClinicalTools/Toxicology-EM-EduGames.git main
+
+          if git merge-base --is-ancestor FETCH_HEAD HEAD; then
+            echo "Sudah sinkron dengan ALR-ClinicalTools."
+            exit 0
+          fi
+
+          git merge FETCH_HEAD -X theirs --no-edit -m "Sync from ALR-ClinicalTools/Toxicology-EM-EduGames"
+          git push origin main
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || true
