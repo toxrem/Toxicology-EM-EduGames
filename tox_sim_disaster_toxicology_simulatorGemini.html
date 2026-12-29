@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TOX-SIM: Disaster Toxicology Triage & Resuscitation Simulator</title>
+  <title>TOX-REM: Emergency Toxicology &amp; Envenomation Resuscitation Simulator</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,6 +105,9 @@
       <!-- Brand, Mode Toggle & Scenario Selector -->
       <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
         <div class="flex items-center gap-2.5">
+          <a href="./index.html" title="Kembali ke Homepage TOX-REM" class="px-2.5 py-1.5 rounded-lg bg-[#0b0f17] hover:bg-slate-800 border border-[#2d3b55] hover:border-sky-400/60 text-xs font-mono font-bold text-slate-300 hover:text-white transition shrink-0">
+            &larr; TOX-REM
+          </a>
           <div class="w-9 h-9 rounded-lg bg-sky-500/15 border-2 border-sky-400/50 flex items-center justify-center text-sky-400 shadow-inner">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
@@ -112,9 +115,9 @@
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h1 class="font-extrabold text-sm sm:text-base tracking-tight text-white">TOX-SIM <span class="font-pixel text-[9px] text-sky-400 px-1.5 py-0.5 rounded bg-sky-500/10 border border-sky-500/30">PIXEL ED.</span></h1>
+              <h1 class="font-extrabold text-sm sm:text-base tracking-tight text-white">TOX-REM <span class="font-pixel text-[9px] text-sky-400 px-1.5 py-0.5 rounded bg-sky-500/10 border border-sky-500/30">IGD SIM</span></h1>
             </div>
-            <p class="text-[11px] text-slate-400 hidden sm:block">Tactical Disaster Toxicology Triage & Resuscitation</p>
+            <p class="text-[11px] text-slate-400 hidden sm:block">Emergency Toxicology &amp; Envenomation Resuscitation</p>
           </div>
         </div>
 
@@ -133,14 +136,17 @@
 
         <!-- Case Selector -->
         <div class="flex items-center gap-2 flex-wrap">
-          <select id="case-selector" aria-label="Pilih Kasus Bencana" class="bg-[#0b0f17] border border-[#2d3b55] text-slate-100 text-xs sm:text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-sky-400 transition cursor-pointer font-semibold">
-            <option value="0">Kasus Bencana #1 (Mystery Triage)</option>
-            <option value="1">Kasus Bencana #2 (Mystery Triage)</option>
-            <option value="2">Kasus Bencana #3 (Mystery Triage)</option>
-            <option value="3">Kasus Bencana #4 (Mystery Triage)</option>
-            <option value="4">Kasus Bencana #5 (Mystery Triage)</option>
-            <option value="5">Kasus Bencana #6 (Mystery Triage)</option>
-            <option value="6">Kasus Bencana #7 (Mystery Triage)</option>
+          <select id="case-selector" aria-label="Pilih Kasus IGD" class="bg-[#0b0f17] border border-[#2d3b55] text-slate-100 text-xs sm:text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-sky-400 transition cursor-pointer font-semibold">
+            <option value="0">Kasus IGD #1 (Mystery Triage)</option>
+            <option value="1">Kasus IGD #2 (Mystery Triage)</option>
+            <option value="2">Kasus IGD #3 (Mystery Triage)</option>
+            <option value="3">Kasus IGD #4 (Mystery Triage)</option>
+            <option value="4">Kasus IGD #5 (Mystery Triage)</option>
+            <option value="5">Kasus IGD #6 (Mystery Triage)</option>
+            <option value="6">Kasus IGD #7 (Mystery Triage)</option>
+            <option value="7">Kasus IGD #8 (Mystery Triage)</option>
+            <option value="8">Kasus IGD #9 (Mystery Triage)</option>
+            <option value="9">Kasus IGD #10 (Mystery Triage)</option>
           </select>
           <button id="btn-random-case" class="bg-slate-800 hover:bg-slate-700 active:scale-95 text-sky-400 border border-slate-600 text-xs font-semibold px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
@@ -218,48 +224,48 @@
             <button data-exam="eyes" class="exam-btn w-full text-left p-2 rounded-lg bg-[#0b0f17] hover:bg-slate-800/90 border border-[#2d3b55] transition flex items-start gap-2 group">
               <span class="exam-check w-4 h-4 rounded border border-slate-600 flex items-center justify-center text-[10px] shrink-0 mt-0.5 text-transparent">✓</span>
               <div class="flex-1">
-                <div class="text-xs font-semibold text-slate-200">Kepala & Pupil Mata</div>
-                <div class="exam-result text-[11px] text-slate-400 mt-0.5">Ukur diameter pupil & lakrimasi</div>
+                <div class="text-xs font-semibold text-slate-200">Kepala, Kelopak &amp; Pupil Mata</div>
+                <div class="exam-result text-[11px] text-slate-400 mt-0.5">Ukur pupil, cek ptosis &amp; lakrimasi</div>
               </div>
             </button>
 
             <button data-exam="mouth" class="exam-btn w-full text-left p-2 rounded-lg bg-[#0b0f17] hover:bg-slate-800/90 border border-[#2d3b55] transition flex items-start gap-2 group">
               <span class="exam-check w-4 h-4 rounded border border-slate-600 flex items-center justify-center text-[10px] shrink-0 mt-0.5 text-transparent">✓</span>
               <div class="flex-1">
-                <div class="text-xs font-semibold text-slate-200">Mulut & Mukosa Jalan Napas</div>
-                <div class="exam-result text-[11px] text-slate-400 mt-0.5">Cek hipersalivasi, mukosa kering, sianosis</div>
+                <div class="text-xs font-semibold text-slate-200">Mulut, Bulbar &amp; Jalan Napas</div>
+                <div class="exam-result text-[11px] text-slate-400 mt-0.5">Cek salivasi, gusi berdarah, pooling/sianosis</div>
               </div>
             </button>
 
             <button data-exam="lungs" class="exam-btn w-full text-left p-2 rounded-lg bg-[#0b0f17] hover:bg-slate-800/90 border border-[#2d3b55] transition flex items-start gap-2 group">
               <span class="exam-check w-4 h-4 rounded border border-slate-600 flex items-center justify-center text-[10px] shrink-0 mt-0.5 text-transparent">✓</span>
               <div class="flex-1">
-                <div class="text-xs font-semibold text-slate-200">Dada & Auskultasi Paru</div>
-                <div class="exam-result text-[11px] text-slate-400 mt-0.5">Cek bronchorrhea, wheezing, atau bradipnea</div>
+                <div class="text-xs font-semibold text-slate-200">Dada, Paru &amp; Usaha Napas</div>
+                <div class="exam-result text-[11px] text-slate-400 mt-0.5">Cek bronchorrhea, edema paru, SBC / bradipnea</div>
               </div>
             </button>
 
             <button data-exam="abdomen" class="exam-btn w-full text-left p-2 rounded-lg bg-[#0b0f17] hover:bg-slate-800/90 border border-[#2d3b55] transition flex items-start gap-2 group">
               <span class="exam-check w-4 h-4 rounded border border-slate-600 flex items-center justify-center text-[10px] shrink-0 mt-0.5 text-transparent">✓</span>
               <div class="flex-1">
-                <div class="text-xs font-semibold text-slate-200">Abdomen & Bising Usus</div>
-                <div class="exam-result text-[11px] text-slate-400 mt-0.5">Evaluasi peristaltik & retensi urin</div>
+                <div class="text-xs font-semibold text-slate-200">Abdomen &amp; Bising Usus</div>
+                <div class="exam-result text-[11px] text-slate-400 mt-0.5">Evaluasi peristaltik &amp; retensi urin</div>
               </div>
             </button>
 
             <button data-exam="axilla" class="exam-btn w-full text-left p-2 rounded-lg bg-[#0b0f17] hover:bg-slate-800/90 border border-[#2d3b55] transition flex items-start gap-2 group">
               <span class="exam-check w-4 h-4 rounded border border-slate-600 flex items-center justify-center text-[10px] shrink-0 mt-0.5 text-transparent">✓</span>
               <div class="flex-1">
-                <div class="text-xs font-semibold text-slate-200">Aksila & Perfusi Kulit</div>
-                <div class="exam-result text-[11px] text-slate-400 mt-0.5">Bedakan diaforesis basah vs kulit kering</div>
+                <div class="text-xs font-semibold text-slate-200">Aksila, Kulit &amp; Lesi Tubuh</div>
+                <div class="exam-result text-[11px] text-slate-400 mt-0.5">Cek diaforesis, kulit kering, atau lesi sengatan</div>
               </div>
             </button>
 
             <button data-exam="limbs" class="exam-btn w-full text-left p-2 rounded-lg bg-[#0b0f17] hover:bg-slate-800/90 border border-[#2d3b55] transition flex items-start gap-2 group">
               <span class="exam-check w-4 h-4 rounded border border-slate-600 flex items-center justify-center text-[10px] shrink-0 mt-0.5 text-transparent">✓</span>
               <div class="flex-1">
-                <div class="text-xs font-semibold text-slate-200">Ekstremitas & Refleks Motorik</div>
-                <div class="exam-result text-[11px] text-slate-400 mt-0.5">Cek fasikulasi, tremor, klonus, atau flaksid</div>
+                <div class="text-xs font-semibold text-slate-200">Ekstremitas, Luka &amp; Motorik</div>
+                <div class="exam-result text-[11px] text-slate-400 mt-0.5">Cek bekas taring, bengkak/oozing, fasikulasi, refleks</div>
               </div>
             </button>
           </div>
@@ -270,7 +276,7 @@
           <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">Diagnostik Penunjang (Bedside)</h3>
           <div class="grid grid-cols-1 gap-1.5">
             <button data-lab="abg_lactate" class="lab-btn w-full text-left px-2.5 py-2 rounded-lg bg-[#0b0f17] hover:bg-slate-800 border border-[#2d3b55] text-xs transition flex items-center justify-between">
-              <span class="font-medium text-slate-200">AGD & Laktat Darah</span>
+              <span class="font-medium text-slate-200">AGD &amp; Laktat Darah</span>
               <span class="lab-status text-[10px] font-mono text-sky-400 px-1.5 py-0.5 rounded bg-sky-500/10">ORDER</span>
             </button>
             <button data-lab="co_ox" class="lab-btn w-full text-left px-2.5 py-2 rounded-lg bg-[#0b0f17] hover:bg-slate-800 border border-[#2d3b55] text-xs transition flex items-center justify-between">
@@ -282,7 +288,15 @@
               <span class="lab-status text-[10px] font-mono text-sky-400 px-1.5 py-0.5 rounded bg-sky-500/10">ORDER</span>
             </button>
             <button data-lab="ecg_12" class="lab-btn w-full text-left px-2.5 py-2 rounded-lg bg-[#0b0f17] hover:bg-slate-800 border border-[#2d3b55] text-xs transition flex items-center justify-between">
-              <span class="font-medium text-slate-200">EKG 12-Lead (Interval QRS/QTc)</span>
+              <span class="font-medium text-slate-200">EKG 12-Lead (QRS / QTc / ST)</span>
+              <span class="lab-status text-[10px] font-mono text-sky-400 px-1.5 py-0.5 rounded bg-sky-500/10">ORDER</span>
+            </button>
+            <button data-lab="wbct_20" class="lab-btn w-full text-left px-2.5 py-2 rounded-lg bg-[#0b0f17] hover:bg-slate-800 border border-emerald-500/30 text-xs transition flex items-center justify-between">
+              <span class="font-medium text-emerald-200">20WBCT &amp; Koagulasi (RPP / INR)</span>
+              <span class="lab-status text-[10px] font-mono text-sky-400 px-1.5 py-0.5 rounded bg-sky-500/10">ORDER</span>
+            </button>
+            <button data-lab="ck_renal" class="lab-btn w-full text-left px-2.5 py-2 rounded-lg bg-[#0b0f17] hover:bg-slate-800 border border-emerald-500/30 text-xs transition flex items-center justify-between">
+              <span class="font-medium text-emerald-200">CK, Kalium &amp; Fungsi Ginjal</span>
               <span class="lab-status text-[10px] font-mono text-sky-400 px-1.5 py-0.5 rounded bg-sky-500/10">ORDER</span>
             </button>
           </div>
@@ -423,27 +437,32 @@
         </div>
       </div>
 
-      <!-- Step 1: Toxidrome Diagnosis Selector -->
+      <!-- Step 1: Toxidrome / Envenomation Diagnosis Selector -->
       <div class="bg-[#121826] border-2 border-[#2d3b55] rounded-xl p-3.5 shadow-lg">
         <label for="diagnosis-select" class="block text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">
-          1. Klasifikasi Diagnosis Toxidrome
+          1. Klasifikasi Diagnosis Klinis
         </label>
         <select id="diagnosis-select" class="w-full bg-[#0b0f17] border border-[#2d3b55] text-slate-100 text-xs sm:text-sm rounded-lg px-3 py-2.5 focus:outline-none focus:border-amber-400 transition font-semibold">
-          <option value="">-- Pilih Toxidrome / Keracunan Spesifik --</option>
-          <option value="cholinergic">Cholinergic Crisis</option>
+          <option value="">-- Pilih Diagnosis Toxidrome / Envenomasi --</option>
           <option value="anticholinergic">Anticholinergic Toxidrome</option>
-          <option value="sympathomimetic">Sympathomimetic Surge</option>
+          <option value="cholinergic">Cholinergic Crisis</option>
+          <option value="cyanide">Cyanide Toxicity</option>
+          <option value="viper_hemotoxic">Envenomasi Ular Hemotoksik (Viper / Koagulopati)</option>
+          <option value="cobra_cytotoxic">Envenomasi Ular Sitotoksik Lokal (Kobra / Naja)</option>
+          <option value="elapid_neurotoxic">Envenomasi Ular Neurotoksik (Elapidae / Paralisis)</option>
+          <option value="box_jellyfish">Envenomasi Hewan Laut Kardiotoksik (Ubur-Ubur Kotak)</option>
+          <option value="methemoglobinemia">Methemoglobinemia</option>
           <option value="opioid">Opioid Overdose</option>
           <option value="sedative">Sedative-Hypnotic Toxidrome</option>
-          <option value="cyanide">Cyanide Toxicity</option>
-          <option value="methemoglobinemia">Methemoglobinemia</option>
+          <option value="vespa_envenomation">Sengatan Tawon Multipel (Hemolisis / Hiperkalemia)</option>
+          <option value="sympathomimetic">Sympathomimetic Surge</option>
         </select>
       </div>
 
       <!-- Step 2: Resuscitation & Antidote Tray -->
       <div class="bg-[#121826] border-2 border-[#2d3b55] rounded-xl p-3.5 shadow-lg">
         <div class="flex items-center justify-between mb-2">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-sky-400">2. Tray Tindakan & Antidotum</h2>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-sky-400">2. Tray Tindakan, Antidotum &amp; Envenomasi</h2>
           <span id="atropine-dose-counter" class="hidden font-mono text-[10px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded">Atropine: 0/3</span>
         </div>
 
@@ -480,7 +499,7 @@
 
           <button data-action="cooling" class="action-btn p-2 rounded-lg bg-[#0b0f17] hover:bg-blue-950/60 active:scale-[0.98] border border-[#2d3b55] hover:border-blue-400/60 text-left transition flex items-center gap-2">
             <span class="w-6 h-6 rounded bg-blue-500/15 text-blue-400 flex items-center justify-center shrink-0">❄️</span>
-            <span class="font-semibold text-slate-200 leading-tight">Active Cooling</span>
+            <span class="font-semibold text-slate-200 leading-tight">Active Cooling / Es</span>
           </button>
 
           <button data-action="naloxone" class="action-btn p-2 rounded-lg bg-[#0b0f17] hover:bg-amber-950/60 active:scale-[0.98] border border-[#2d3b55] hover:border-amber-400/60 text-left transition flex items-center gap-2">
@@ -506,14 +525,60 @@
           <button data-action="beta_blocker" class="action-btn p-2 rounded-lg bg-[#0b0f17] hover:bg-rose-950/40 active:scale-[0.98] border border-[#2d3b55] hover:border-rose-500/50 text-left transition flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="w-6 h-6 rounded bg-slate-800 text-rose-400 flex items-center justify-center shrink-0 font-mono font-bold text-xs">β</span>
-              <span class="font-semibold text-slate-300 leading-tight">Propranolol IV (Unopposed Beta-Blocker)</span>
+              <span class="font-semibold text-slate-300 leading-tight">Propranolol IV</span>
             </div>
             <span class="text-[10px] font-mono text-slate-500">ANTI-HTN</span>
           </button>
 
+          <!-- Sub-header for Envenomation & Advanced Airway -->
+          <div class="col-span-2 pt-1.5 mt-1 border-t border-slate-700/80 flex items-center justify-between">
+            <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400">Envenomasi, Darah &amp; Airway</span>
+            <span class="text-[9.5px] font-mono text-slate-500">Ular &amp; Hewan Berbisa</span>
+          </div>
+
+          <button data-action="immobilize" class="action-btn p-2 rounded-lg bg-[#0b0f17] hover:bg-emerald-950/60 active:scale-[0.98] border border-emerald-500/30 hover:border-emerald-400/70 text-left transition flex items-center gap-2">
+            <span class="w-6 h-6 rounded bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">🦴</span>
+            <span class="font-semibold text-slate-200 leading-tight">Imobilisasi Bidai / PBI</span>
+          </button>
+
+          <button data-action="intubate" class="action-btn p-2 rounded-lg bg-[#0b0f17] hover:bg-cyan-950/60 active:scale-[0.98] border border-cyan-500/30 hover:border-cyan-400/70 text-left transition flex items-center gap-2">
+            <span class="w-6 h-6 rounded bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">🩺</span>
+            <span class="font-semibold text-slate-200 leading-tight">Intubasi ETT &amp; Ventilator</span>
+          </button>
+
+          <button data-action="antivenom" class="action-btn p-2 rounded-lg bg-[#0b0f17] hover:bg-emerald-950/60 active:scale-[0.98] border border-emerald-500/30 hover:border-emerald-400/70 text-left transition flex items-center gap-2">
+            <span class="w-6 h-6 rounded bg-emerald-500/15 text-emerald-300 flex items-center justify-center shrink-0">🐍</span>
+            <span class="font-semibold text-slate-200 leading-tight">Pilih Antivenom IV…</span>
+          </button>
+
+          <button data-action="transfusion" class="action-btn p-2 rounded-lg bg-[#0b0f17] hover:bg-rose-950/50 active:scale-[0.98] border border-rose-500/30 hover:border-rose-400/70 text-left transition flex items-center gap-2">
+            <span class="w-6 h-6 rounded bg-rose-500/15 text-rose-300 flex items-center justify-center shrink-0">🩸</span>
+            <span class="font-semibold text-slate-200 leading-tight">Transfusi Darah (PRC/FFP)</span>
+          </button>
+
+          <button data-action="vinegar_warm" class="action-btn p-2 rounded-lg bg-[#0b0f17] hover:bg-amber-950/60 active:scale-[0.98] border border-amber-500/30 hover:border-amber-400/70 text-left transition flex items-center gap-2">
+            <span class="w-6 h-6 rounded bg-amber-500/15 text-amber-300 flex items-center justify-center shrink-0">🌡️</span>
+            <span class="font-semibold text-slate-200 leading-tight">Cuka 5% + Air Hangat 42–45°C</span>
+          </button>
+
+          <button data-action="mgso4" class="action-btn p-2 rounded-lg bg-[#0b0f17] hover:bg-violet-950/60 active:scale-[0.98] border border-violet-500/30 hover:border-violet-400/70 text-left transition flex items-center gap-2">
+            <span class="w-6 h-6 rounded bg-violet-500/15 text-violet-300 flex items-center justify-center shrink-0">⚡</span>
+            <span class="font-semibold text-slate-200 leading-tight">Magnesium Sulfat (MgSO₄) IV</span>
+          </button>
+
+          <button data-action="neostigmine" class="action-btn p-2 rounded-lg bg-[#0b0f17] hover:bg-indigo-950/50 active:scale-[0.98] border border-indigo-500/30 hover:border-indigo-400/70 text-left transition flex items-center gap-2">
+            <span class="w-6 h-6 rounded bg-indigo-500/15 text-indigo-300 flex items-center justify-center shrink-0">🧪</span>
+            <span class="font-semibold text-slate-200 leading-tight">Neostigmin + Atropin IV</span>
+          </button>
+
+          <button data-action="tourniquet_incision" class="action-btn p-2 rounded-lg bg-[#0b0f17] hover:bg-rose-950/40 active:scale-[0.98] border border-[#2d3b55] hover:border-rose-500/50 text-left transition flex items-center gap-2">
+            <span class="w-6 h-6 rounded bg-slate-800 text-rose-400 flex items-center justify-center shrink-0">✂️</span>
+            <span class="font-semibold text-slate-300 leading-tight">Torniket / Insisi / Fasiotomi</span>
+          </button>
+
           <button data-action="observe" class="action-btn col-span-2 p-2 rounded-lg bg-[#0b0f17] hover:bg-sky-950/60 active:scale-[0.98] border border-[#2d3b55] hover:border-sky-400/60 text-left transition flex items-center gap-2">
             <span class="w-6 h-6 rounded bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">⏱️</span>
-            <span class="font-semibold text-slate-200 leading-tight">Observasi &amp; Monitoring (beberapa jam)</span>
+            <span class="font-semibold text-slate-200 leading-tight">Observasi &amp; Monitoring Serial</span>
           </button>
         </div>
       </div>
@@ -534,6 +599,40 @@
     </section>
 
   </main>
+
+  <!-- ANTIVENOM SELECTION MODAL (Nuanced Indonesian Antivenom Decision) -->
+  <div id="antivenom-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#121826] border-2 border-emerald-500/40 rounded-2xl max-w-lg w-full p-5 shadow-2xl">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-700 pb-3 mb-3">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-emerald-400">Keputusan Farmakologi Envenomasi</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-white mt-0.5">Pilih Jenis Antivenom IV (Siapkan Epinefrin Standby)</h3>
+        </div>
+        <button id="btn-close-av-modal" class="text-slate-400 hover:text-white text-xs px-2 py-1 rounded bg-slate-800">✕</button>
+      </div>
+      <p class="text-xs text-slate-300 mb-3 leading-relaxed">
+        Tidak semua bisa ditangani SABU/Biosave! Pilih antivenom spesifik sesuai sindrom &amp; spesies penyebab (tanpa skin test rutin — Kemenkes RI 2023):
+      </p>
+      <div class="space-y-2 text-xs">
+        <button data-av="sabu" class="av-choice w-full text-left p-3 rounded-xl bg-[#0b0f17] hover:bg-slate-800 border border-[#2d3b55] hover:border-amber-400/60 transition">
+          <div class="font-bold text-white">1. SABU / Biosave Polivalen IV (Bio Farma)</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Cakupan: <em>Naja sputatrix</em> (Kobra Jawa), <em>Bungarus fasciatus</em> (Welang), <em>Calloselasma rhodostoma</em> (Ular Tanah).</div>
+        </button>
+        <button data-av="gpvav" class="av-choice w-full text-left p-3 rounded-xl bg-[#0b0f17] hover:bg-slate-800 border border-[#2d3b55] hover:border-emerald-400/60 transition">
+          <div class="font-bold text-emerald-300">2. Green Pit Viper Antivenom (GPVAV) Monovalen IV</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Cakupan: <em>Trimeresurus albolabris</em> (Ular Hijau Ekor Merah — koagulopati hemotoksik).</div>
+        </button>
+        <button data-av="krait_av" class="av-choice w-full text-left p-3 rounded-xl bg-[#0b0f17] hover:bg-slate-800 border border-[#2d3b55] hover:border-sky-400/60 transition">
+          <div class="font-bold text-sky-300">3. Malayan Krait Antivenom (Monovalen / Neuro-Polivalen) IV</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Cakupan: <em>Bungarus candidus</em> (Ular Weling — neurotoksik presinaps &amp; paralisis napas).</div>
+        </button>
+        <button data-av="cubozoa_av" class="av-choice w-full text-left p-3 rounded-xl bg-[#0b0f17] hover:bg-slate-800 border border-[#2d3b55] hover:border-violet-400/60 transition">
+          <div class="font-bold text-violet-300">4. Box Jellyfish Antivenom (Cubozoa) IV</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Cakupan: Sengatan Ubur-Ubur Kotak (<em>Chironex / Cubozoa</em> — kardiotoksin berat; bukan antivenom ular).</div>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- CLINICAL DEBRIEF MODAL -->
   <div id="debrief-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
@@ -986,6 +1085,193 @@
         requiredAtropineDoses: 0,
         contraindicatedActions: ['flumazenil', 'benzo'],
         explanation: 'POIN EDUKASI\n• Overdosis benzodiazepine tunggal: depresi SSP dengan tanda vital relatif normal. Depresi napas berat berarti cari ko-ingestan.\n• Terapi utama suportif: airway, O₂ sesuai kebutuhan (nasal kanul, sungkup, NRM, atau BVM), monitor SpO₂ dan kapnografi, observasi minimal 6 jam sampai sadar penuh.\n• Flumazenil TIDAK rutin. Pada pengguna kronik dapat mencetuskan withdrawal dan kejang. Hindari juga pada ko-ingestan prokonvulsan (TCA), epilepsi, atau dugaan peningkatan TIK. Durasinya singkat sehingga bisa resedasi.\n• Tempat flumazenil: rescue pada oversedasi iatrogenik pasien naif benzo (mis. sedasi prosedural), bukan reversal rutin.\n• Bila kejang: benzodiazepine, sering perlu dosis lebih besar. Refrakter: fenobarbital atau propofol dengan proteksi airway.\n• Periksa kadar parasetamol. Asesmen psikiatri dan pengamanan obat sebelum pulang.'
+      },
+      {
+        id: 'viper_hemotoxic',
+        title: 'Kasus 8: Gigitan Ular Viper Hemotoksik (Trimeresurus albolabris)',
+        mysteryTitle: 'Pasien #H8 • IGD, Gigitan Hewan di Kebun',
+        demographics: 'Pria Dewasa, 41 Thn • Petani Perkebunan Jawa Barat',
+        scenario: 'Digigit ular hijau terang berekor merah bata (Trimeresurus albolabris) di pergelangan tangan kiri saat memetik daun kopi 2 jam lalu. Tangan & lengan bawah membengkak progresif, nyeri hebat, darah terus merembes dari dua luka tusuk taring, dan gusi mulai berdarah spontan.',
+        mysteryScenario: 'Petani datang 2 jam setelah gigitan hewan liar di kebun. Lengan kiri membengkak tegang dengan dua luka tusuk yang terus merembes darah tidak berhenti, disertai perdarahan spontan dari gusi.',
+        trueDiagnosis: 'viper_hemotoxic',
+        trueDiagnosisLabel: 'Envenomasi Ular Viper Hemotoksik (Trimeresurus albolabris / Koagulopati)',
+        requiresDecon: false,
+        deconNote: 'Tidak memerlukan hazmat decon; lepaskan cincin/jam di ekstremitas tergigit dan pasang imobilisasi bidai tanpa torniket.',
+        initialVitals: { hr: 118, sbp: 94, dbp: 60, rr: 22, spo2: 97, temp: 37.3 },
+        visual: {
+          skinType: 'pale_clammy',
+          pupilState: 'normal',
+          pupilReactive: true,
+          pupilSizeLabel: '3.5 mm (Normal Reaktif)',
+          diaphoresis: false,
+          salivation: false,
+          lacrimation: false,
+          hyperthermia: false,
+          eyesClosed: false,
+          ptosis: false,
+          biteSwelling: true,
+          activeBleeding: true,
+          biteMinimal: false,
+          tentacleWelts: false,
+          motorAnim: 'none',
+          lungCrackles: false,
+          bowelWaves: false,
+          legendSkin: 'Edema & Ekimosis Lengan',
+          legendMoisture: 'Perdarahan Gusi & IV Oozing',
+          legendMotor: 'Sadar / Nyeri Hebat'
+        },
+        exams: {
+          eyes: 'Pupil 3.5 mm isokor reaktif cahaya, TIDAK ada ptosis maupun oftalmoplegia. Konjungtiva anemis ringan.',
+          mouth: 'Tampak PERDARAHAN SPONTAN aktif dari gusi (gingival bleeding) — tanda bahaya koagulopati sistemik berat!',
+          lungs: 'Vesikuler bersih tanpa ronki/wheezing, RR 22 x/menit karena nyeri dan kompensasi hipovolemia.',
+          abdomen: 'Supel, bising usus normal, tidak ada nyeri tekan atau retensi urin.',
+          axilla: 'Suhu 37.3°C, kulit pucat dingin; KGB aksila kiri teraba nyeri (limfadenopati regional).',
+          limbs: 'Lengan bawah kiri BENGKAK PROGRESIF & ekimosis dengan 2 luka tusuk taring (vulnus ictum) merembes darah aktif, ditambah darah merembes dari bekas pungsi IV lengan kanan! Nadi radialis teraba (ΔP >30 mmHg, bukan kompartemen).'
+        },
+        labs: {
+          abg_lactate: 'pH 7.34, Laktat 2.9 mmol/L, Hb 7.8 g/dL (anemia akut akibat perdarahan koagulopati aktif — pertimbangkan transfusi SETELAH antivenom!).',
+          co_ox: 'COHb: 0.8%, MetHb: 0.5% (Normal).',
+          blood_vial: 'Darah dari tempat pungsi vena & gusi terus merembes — perhatikan koagulasi tabung!',
+          ecg_12: 'Sinus Takikardia 118 bpm, QRS 86 ms, QTc 420 ms, tanpa kelainan ST-T.',
+          wbct_20: 'KRITIS! 20WBCT: DARAH TIDAK MEMBEKU setelah 20 menit (koagulopati konsumtif / VICC)! Trombosit 62.000/µL, INR >3.5, Fibrinogen <80 mg/dL.',
+          ck_renal: 'Kalium 4.2 mEq/L, Kreatinin 1.0 mg/dL, CK 240 U/L (fungsi ginjal sementara normal — pantau urin serial).'
+        },
+        hotspots: {
+          eyes: 'Pupil normal 3.5 mm reaktif, tanpa ptosis (bukan sindrom neurotoksik).',
+          mouth: 'Perdarahan gusi spontan aktif — tanda koagulopati konsumtif berat!',
+          lungs: 'Paru bersih, takikardia 118 bpm & TD 94/60 mmHg.',
+          abdomen: 'Abdomen normal, tanpa nyeri tekan.',
+          axilla: 'KGB aksila kiri nyeri tekan (penyebaran bisa limfatik).',
+          limbs: '2 luka tusuk taring + edema progresif + darah terus merembes dari luka & akses IV!'
+        },
+        requiredActions: ['immobilize', 'antivenom', 'transfusion', 'observe'],
+        requiredAtropineDoses: 0,
+        contraindicatedActions: ['tourniquet_incision', 'beta_blocker'],
+        explanation: 'POIN EDUKASI (KEMENKES RI 2023 BAB 2–4 — VIPER HEMOTOKSIK)\n• Trimeresurus albolabris (Ular Hijau Ekor Merah) memicu Sindrom 1–2: edema/ekimosis progresif + venom-induced consumption coagulopathy (perdarahan gusi, oozing akses IV, 20WBCT TIDAK MEMBEKU, Hb turun).\n• Pertolongan awal BENAR: lepas cincin/jam & IMOBILISASI bidai posisi fungsional (JANGAN torniket, insisi, atau fasiotomi dini sebelum koreksi koagulopati & bukti ΔP <30 mmHg!).\n• Pilihan Antivenom: SABU/Biosave polivalen TIDAK mencakup Trimeresurus! Berikan Green Pit Viper Antivenom (GPVAV) IV.\n• Nuansa Transfusi (PRC/FFP): JANGAN berikan FFP/transfusi SEBELUM antivenom karena faktor pembekuan akan langsung habis dikonsumsi bisa bebas! Berikan GPVAV dulu untuk menetralkan bisa, lalu lakukan transfusi bila Hb kritis / perdarahan aktif menetap, dan evaluasi 20WBCT ulang tiap 6 jam.'
+      },
+      {
+        id: 'elapid_neurotoxic',
+        title: 'Kasus 9: Gigitan Ular Neurotoksik (Bungarus candidus / Ular Weling)',
+        mysteryTitle: 'Pasien #I9 • IGD, Kelemahan Progresif Pasca-Gigitan Dini Hari',
+        demographics: 'Pria Dewasa, 26 Thn • Warga Pedesaan Jawa Tengah',
+        scenario: 'Terbangun pukul 03.00 pagi karena tergigit ular belang hitam-putih (Bungarus candidus / weling) di tangan kiri saat tidur di lantai. Luka lokal nyaris tanpa bengkak/nyeri, namun 4 jam kemudian kelopak mata turun bilateral (ptosis), suara sengau, air liur menumpuk, dan napas makin dangkal!',
+        mysteryScenario: 'Pasien datang 4 jam pasca-gigitan ular tak dikenal saat tidur di lantai. Luka di tangan nyaris tak terlihat & tidak bengkak, tetapi kelopak mata turun bilateral, bicara sengau, sulit menelan, dan napas sangat dangkal.',
+        trueDiagnosis: 'elapid_neurotoxic',
+        trueDiagnosisLabel: 'Envenomasi Ular Neurotoksik (Bungarus candidus / Paralisis Napas)',
+        requiresDecon: false,
+        deconNote: 'Tidak perlu hazmat decon; imobilisasi ekstremitas & segera amankan jalan napas!',
+        initialVitals: { hr: 118, sbp: 136, dbp: 86, rr: 9, spo2: 87, temp: 36.7 },
+        visual: {
+          skinType: 'cyanotic',
+          pupilState: 'normal',
+          pupilReactive: true,
+          pupilSizeLabel: '4.0 mm (Reaktif · Ptosis Berat)',
+          diaphoresis: true,
+          salivation: true,
+          lacrimation: false,
+          hyperthermia: false,
+          eyesClosed: false,
+          ptosis: true,
+          biteSwelling: false,
+          biteMinimal: true,
+          tentacleWelts: false,
+          motorAnim: 'none',
+          lungCrackles: false,
+          bowelWaves: false,
+          legendSkin: 'Sianosis Ringan / Pucat',
+          legendMoisture: 'Pooling Saliva (Bulbar)',
+          legendMotor: 'Ptosis & Paralisis Desenden'
+        },
+        exams: {
+          eyes: 'TEMUAN KUNCI: PTOSIS BILATERAL berat (kelopak mata menutup sebagian) & oftalmoplegia eksternal! Pupil 4.0 mm isokor masih reaktif cahaya.',
+          mouth: 'Paralisis bulbar: suara sengau (disfonia), disfagia, refleks muntah melemah, POOLING SALIVA di orofaring (risiko aspirasi & obstruksi airway!).',
+          lungs: 'HIPOVENTILASI BERAT (RR 9 x/menit dangkal, SpO₂ 87%), Single Breath Count (SBC) = 6 (bahaya gagal napas bila <10!). Paru vesikuler lemah.',
+          abdomen: 'Nyeri perut ringan, bising usus normal-hipoaktif, tanpa distensi.',
+          axilla: 'Kulit lembap cemas (stres hipoksia), suhu 36.7°C.',
+          limbs: '2 titik bekas taring SANGAT HALUS di punggung tangan kiri TANPA bengkak/ekimosis (khas Bungarus!). Kelemahan otot leher (broken neck sign) & ekstremitas desenden.'
+        },
+        labs: {
+          abg_lactate: 'KRITIS! pH 7.25, pCO₂ 58 mmHg, PaO₂ 58 mmHg (Gagal Napas Hiperkapnik Akut!), Laktat 2.6 mmol/L.',
+          co_ox: 'COHb: 0.7%, MetHb: 0.5% (Normal).',
+          blood_vial: 'Darah vena gelap akibat hipoventilasi/hipoksemia — segera amankan airway & ventilasi!',
+          ecg_12: 'Sinus Takikardia 118 bpm akibat hipoksia & hiperkapnia, QRS sempit normal.',
+          wbct_20: '20WBCT MEMBEKU NORMAL (<20 menit), trombosit & INR normal (tidak ada koagulopati).',
+          ck_renal: 'Kalium 4.1 mEq/L, Kreatinin 0.9 mg/dL, CK 195 U/L (dalam batas normal).'
+        },
+        hotspots: {
+          eyes: 'Ptosis bilateral berat & oftalmoplegia — tanda dini neurotoksisitas sistemik!',
+          mouth: 'Pooling saliva & suara sengau (paralisis bulbar) — indikasi intubasi dini!',
+          lungs: 'RR 9 x/mnt dangkal, SpO₂ 87%, Single Breath Count = 6 (ancaman henti napas!).',
+          abdomen: 'Bising usus normal-lemah.',
+          axilla: 'Diaforesis cemas akibat hipoksemia.',
+          limbs: 'Bekas gigitan nyaris tak terlihat TANPA bengkak, disertai kelemahan motorik desenden.'
+        },
+        requiredActions: ['intubate', 'immobilize', 'antivenom'],
+        requiredAtropineDoses: 0,
+        contraindicatedActions: ['tourniquet_incision', 'benzo'],
+        explanation: 'POIN EDUKASI (KEMENKES RI 2023 BAB 2–4 — ULAR WELING / SINDROM 3)\n• Bungarus candidus (Ular Weling) sering menggigit malam hari dengan luka lokal MINIMAL/TANPA BENGKAK (sering dikira dry bite!), tetapi 2–6 jam kemudian memicu paralisis desenden fatal: ptosis → oftalmoplegia → paralisis bulbar (pooling saliva) → gagal napas (SBC <10, hiperkapnia).\n• PRIORITAS #1 PENYELAMAT NYAWA: INTUBASI ENDOTRAKEAL & VENTILASI MEKANIK DINI sebelum henti napas! Hindari sedatif/benzodiazepine tanpa proteksi airway.\n• Imobilisasi bidai/PBI mengurangi penyebaran limfatik bisa, dan berikan Antivenom Spesifik IV (Malayan Krait / Bungarus candidus Antivenom — SABU/Biosave tidak mencakup weling!).\n• Konsep kunci: β-bungarotoksin merusak ujung akson presinaps sehingga meski antivenom menetralkan bisa bebas, pasien tetap memerlukan dukungan ventilator ICU beberapa hari hingga regenerasi saraf.'
+      },
+      {
+        id: 'box_jellyfish',
+        title: 'Kasus 10: Sengatan Ubur-Ubur Kotak (Cubozoa / Hewan Laut Berbisa)',
+        mysteryTitle: 'Pasien #J10 • IGD Pesisir, Sengatan Hewan Laut',
+        demographics: 'Pria Dewasa, 24 Thn • Wisatawan Pantai',
+        scenario: 'Berlari keluar dari laut 15 menit lalu sambil menjerit kesakitan ekstrem setelah terlilit tentakel transparan ubur-ubur kotak (Cubozoa) di dada dan lengan kiri. Tampak lesi merah menyala linear seperti bekas cambuk, gelisah berat, kaku otot, takikardia ekstrem, hipotensi, dan mulai terdengar ronki halus (tanda awal edema paru)!',
+        mysteryScenario: 'Wisatawan pantai dibawa 15 menit setelah tersengat hewan laut transparan saat berenang. Nyeri sangat hebat dengan garis merah menyala seperti bekas cambuk di dada & lengan kiri, gelisah, tekanan darah turun, takikardia ekstrem, dan sesak napas progresif.',
+        trueDiagnosis: 'box_jellyfish',
+        trueDiagnosisLabel: 'Envenomasi Ubur-Ubur Kotak (Cubozoa — Kardiotoksin & Risiko Edema Paru)',
+        requiresDecon: false,
+        deconNote: 'Dekontaminasi nematokista dengan Cuka 5% + Air Hangat 42–45°C (JANGAN kompres es atau alkohol!).',
+        initialVitals: { hr: 148, sbp: 84, dbp: 52, rr: 28, spo2: 89, temp: 37.1 },
+        visual: {
+          skinType: 'pale_clammy',
+          pupilState: 'dilated',
+          pupilReactive: true,
+          pupilSizeLabel: '5.5 mm (Nyeri / Simpatis)',
+          diaphoresis: true,
+          salivation: false,
+          lacrimation: false,
+          hyperthermia: false,
+          eyesClosed: false,
+          ptosis: false,
+          biteSwelling: false,
+          biteMinimal: false,
+          tentacleWelts: true,
+          motorAnim: 'agitation',
+          lungCrackles: true,
+          bowelWaves: false,
+          legendSkin: 'Lesi Cambuk Merah Menyala',
+          legendMoisture: 'Diaforesis / Nyeri Ekstrem',
+          legendMotor: 'Gelisah & Kaku Otot'
+        },
+        exams: {
+          eyes: 'Pupil 5.5 mm reaktif cahaya (stres nyeri/katekolamin), tidak ada ptosis.',
+          mouth: 'Airway paten, pasien mengerang kesakitan hebat dan sesak napas.',
+          lungs: 'Takipnea 28 x/menit, SpO₂ 89%, mulai terdengar RONKI BASAH HALUS di basal kedua paru (tanda awal edema paru akut / kardiotoksisitas!).',
+          abdomen: 'Otot perut agak tegang akibat nyeri/spasme, bising usus normal.',
+          axilla: 'Diaforesis basah kuyup; di dada anterior & bahu kiri tampak LESI LINEAR ERITEMATOSA SEPERTI BEKAS CAMBUK (whip-like tentacle marks) dengan sisa filamen tentakel!',
+          limbs: 'Lesi cambuk merah menyala melingkar di lengan kiri, nyeri terbakar ekstrem & kram otot; akral mulai dingin.'
+        },
+        labs: {
+          abg_lactate: 'pH 7.30, PaO₂ 62 mmHg (Hipoksemia), Laktat 4.4 mmol/L (hipoperfusi / stres berat).',
+          co_ox: 'COHb: 0.6%, MetHb: 0.5% (Normal).',
+          blood_vial: 'Warna darah normal (tidak ada koagulopati).',
+          ecg_12: 'KRITIS! Sinus Takikardia 148 bpm dengan PVC multifokal & depresi ST difus — ancaman aritmia maligna & gagal jantung akut (kardiotoksin Cubozoa)!',
+          wbct_20: '20WBCT membeku normal (catatan Bab 5 Kemenkes: 20WBCT hanya dianjurkan untuk gigitan ular, bukan hewan laut!).',
+          ck_renal: 'Kalium 4.6 mEq/L, Troponin I MENINGKAT (cedera miokard akibat kardiotoksin), CK 580 U/L, Kreatinin 1.1 mg/dL.'
+        },
+        hotspots: {
+          eyes: 'Pupil 5.5 mm reaktif karena nyeri ekstrem.',
+          mouth: 'Sesak napas dan nyeri hebat.',
+          lungs: 'Ronki basah halus basal paru (awal edema paru) + lesi cambuk tentakel di dada!',
+          abdomen: 'Spasme otot perut akibat nyeri sistemik.',
+          axilla: 'Diaforesis basah & lesi merah menyala seperti bekas cambuk di dada/bahu.',
+          limbs: 'Lesi linear tentakel melingkar di lengan kiri, akral dingin (TD 84/52 mmHg).'
+        },
+        requiredActions: ['vinegar_warm', 'oxygen', 'mgso4', 'antivenom'],
+        requiredAtropineDoses: 0,
+        contraindicatedActions: ['cooling', 'tourniquet_incision', 'beta_blocker'],
+        explanation: 'POIN EDUKASI (KEMENKES RI 2023 BAB 5 — UBUR-UBUR KOTAK / CUBOZOA)\n• Ubur-ubur kotak (Cubozoa) adalah hewan laut paling mematikan (Kelompok D Kardiotoksin) yang dapat memicu gagal jantung, aritmia maligna, dan edema paru dalam hitungan menit–jam!\n• Pertolongan awal BENAR: siram CUKA 5% + rendam/kompres AIR HANGAT 42–45°C selama 20–40 menit untuk menonaktifkan nematokista & meredakan nyeri, lalu angkat tentakel memakai sarung tangan/pinset. JANGAN gosok pasir, jangan bilas alkohol/air tawar dingin, dan JANGAN kompres es!\n• Terapi IGD: stabilisasi ABCDE + O₂, monitor EKG kontinu, berikan Magnesium Sulfat (MgSO₄) IV serta Antivenom Ubur-Ubur Kotak bila tersedia, dan rawat intensif di ICU/HCU.\n• Jebakan klinis: hindari Propranolol/beta-blocker pada syok & edema paru akut, serta jangan gunakan antivenom ular untuk hewan laut!'
       }
     ];
 
@@ -1047,7 +1333,9 @@
       debriefChecklist: document.getElementById('debrief-checklist'),
       debriefExplanation: document.getElementById('debrief-explanation'),
       btnRetryCase: document.getElementById('btn-retry-case'),
-      btnNextCase: document.getElementById('btn-next-case')
+      btnNextCase: document.getElementById('btn-next-case'),
+      antivenomModal: document.getElementById('antivenom-modal'),
+      btnCloseAvModal: document.getElementById('btn-close-av-modal')
     };
 
     // =========================================================================
@@ -1226,7 +1514,9 @@
         state.actionsTaken.has('naloxone') ||
         state.actionsTaken.has('flumazenil') ||
         state.actionsTaken.has('cyanokit') ||
-        state.actionsTaken.has('methylene_blue')
+        state.actionsTaken.has('methylene_blue') ||
+        state.actionsTaken.has('antivenom') ||
+        state.actionsTaken.has('mgso4')
       );
       pxRect(ctx, 6, 68, 7, 12, hasAntidote ? '#38bdf8' : '#0ea5e9');
       if (hasAntidote) {
@@ -1432,6 +1722,115 @@
         });
       }
 
+      // 8. Viper Hemotoxic Bite: Swollen ecchymotic left forearm + twin fang punctures + animated coagulopathic bleeding
+      if (v.biteSwelling) {
+        // Swollen inflamed ecchymotic left forearm (viewer right: x ~ 118..134, y: 108..146)
+        for (let y = 108; y <= 146; y++) {
+          const prog = (y - 108) / 38;
+          const armCx = Math.round(123 + prog * 5);
+          const bulge = Math.sin(prog * Math.PI) * 3;
+          const hw = Math.round(4.5 + bulge);
+          pxSpan(ctx, armCx, y, hw + 1, '#581c87');
+          pxSpan(ctx, armCx, y, hw, '#991b1b');
+          pxSpan(ctx, armCx, y, Math.max(1, hw - 2), '#dc2626');
+        }
+        pxDither(ctx, 118, 114, 15, 24, '#7f1d1d');
+        // Twin fang marks (vulnus ictum) at wrist/forearm
+        pxRect(ctx, 126, 134, 2, 2, '#1e0606');
+        pxRect(ctx, 130, 136, 2, 2, '#1e0606');
+      }
+
+      // 8B. Active Coagulopathic Bleeding Animation (Gingival bleeding + IV puncture oozing + fang drips)
+      if (v.activeBleeding) {
+        const bleedPhase = Math.floor(t * 4) % 5;
+        const pulse = Math.floor(t * 3) % 2;
+        // 1) Gingival / mouth corner bleeding trickle
+        pxRect(ctx, cx - 5, 41, 2, 2 + (bleedPhase % 2), '#dc2626');
+        pxRect(ctx, cx + 3, 41, 2, 3 + pulse, '#ef4444');
+        pxSet(ctx, cx + 4, 44 + (bleedPhase % 4), '#f87171');
+        // 2) Active oozing blood from twin fang punctures on left wrist
+        pxRect(ctx, 126, 136, 2, 2 + (bleedPhase % 3), '#dc2626');
+        pxSet(ctx, 127, 139 + bleedPhase, '#ef4444');
+        pxRect(ctx, 130, 138, 2, 2 + ((bleedPhase + 1) % 3), '#b91c1c');
+        pxSet(ctx, 131, 141 + ((bleedPhase + 2) % 4), '#f87171');
+        // 3) Classic VICC sign: oozing blood from right forearm IV cannula site (x: 52..57, y: 122..130)
+        pxRect(ctx, 53, 123, 3, 2, '#dc2626');
+        pxSet(ctx, 54, 125 + (bleedPhase % 4), '#ef4444');
+        pxSet(ctx, 55, 126 + pulse, '#b91c1c');
+      }
+
+      // 8C. Bedside Blood Transfusion Bag (PRC / FFP) hanging on IV pole when transfusion applied
+      if (state.actionsTaken && state.actionsTaken.has('transfusion')) {
+        pxRect(ctx, 16, 62, 10, 19, '#1e293b');
+        pxRect(ctx, 17, 63, 8, 17, '#991b1b');
+        pxRect(ctx, 18, 67, 6, 12, '#dc2626');
+        pxRect(ctx, 19, 64, 4, 2, '#f8fafc'); // blood label
+        const bDrip = 81 + Math.floor((t * 8) % 6);
+        pxSet(ctx, 20, bDrip, '#ef4444');
+      }
+
+      // 9. Elapid Neurotoxic Bite (Bungarus): Minimal twin pinpoint dots WITHOUT swelling
+      if (v.biteMinimal) {
+        pxSet(ctx, 128, 143, '#7f1d1d');
+        pxSet(ctx, 130, 144, '#7f1d1d');
+        pxSet(ctx, 129, 143, '#b91c1c');
+      }
+
+      // 10. Box Jellyfish (Cubozoa): Whip-like crimson linear tentacle welts across chest & left arm
+      if (v.tentacleWelts) {
+        const weltColor = (state.actionsTaken && state.actionsTaken.has('vinegar_warm')) ? '#f97316' : '#ef4444';
+        const weltHi = (state.actionsTaken && state.actionsTaken.has('vinegar_warm')) ? '#fdba74' : '#fca5a5';
+        // Whip-like diagonal stripes across anterior chest (cx-14..cx+16, y: 66..102)
+        for (let i = 0; i < 28; i++) {
+          const wx = cx - 12 + i;
+          const wy1 = 68 + Math.round(i * 0.7 + Math.sin(i * 0.5) * 1.5);
+          const wy2 = 76 + Math.round(i * 0.55 - Math.cos(i * 0.4) * 1.5);
+          pxSet(ctx, wx, wy1, weltColor);
+          if (i % 3 === 0) pxSet(ctx, wx, wy1 + 1, weltHi);
+          pxSet(ctx, wx, wy2, weltColor);
+        }
+        // Linear welts wrapping left arm (viewer right: x ~ 118..131, y: 74..136)
+        for (let y = 78; y <= 132; y += 9) {
+          const armCx = Math.round(119 + ((y - 60) / 82) * 12);
+          pxRect(ctx, armCx - 3, y, 7, 1, weltColor);
+          pxRect(ctx, armCx - 2, y + 1, 5, 1, weltHi);
+        }
+      }
+
+      // 11. Immobilization Splint (Bidai / PBI) along left arm
+      if (state.actionsTaken && state.actionsTaken.has('immobilize')) {
+        pxRect(ctx, 117, 102, 2, 46, '#d97706'); // lateral splint board
+        pxRect(ctx, 133, 104, 2, 44, '#d97706'); // medial splint board
+        for (let y = 108; y <= 144; y += 7) {
+          pxRect(ctx, 117, y, 18, 3, '#e2e8f0');
+          pxRect(ctx, 118, y + 1, 16, 1, '#94a3b8');
+        }
+      }
+
+      // 12. Warm Vinegar 5% Compress Overlay
+      if (state.actionsTaken && state.actionsTaken.has('vinegar_warm')) {
+        pxRect(ctx, cx - 11, 70, 22, 18, 'rgba(251, 191, 36, 0.28)');
+        pxRect(ctx, cx - 10, 71, 20, 1, '#fde68a');
+        pxRect(ctx, cx - 10, 87, 20, 1, '#fde68a');
+      }
+
+      // 13. Endotracheal Tube (ETT) & Mechanical Ventilator Circuit
+      if (state.actionsTaken && state.actionsTaken.has('intubate')) {
+        ctx.save();
+        ctx.translate(headX, headY);
+        // Securement tape across cheeks & ETT connector at mouth
+        pxRect(ctx, cx - 8, 39, 16, 2, '#f8fafc');
+        pxRect(ctx, cx - 2, 38, 4, 7, '#0ea5e9');
+        pxRect(ctx, cx - 1, 39, 2, 5, '#e0f2fe');
+        // Corrugated ventilator tubing curving to right side
+        for (let i = 0; i < 28; i++) {
+          const vx = cx + 2 + Math.round(i * 1.4);
+          const vy = 43 + Math.round(Math.sin(i * 0.25) * 4);
+          pxRect(ctx, vx, vy, 2, 2, i % 2 === 0 ? '#38bdf8' : '#0284c7');
+        }
+        ctx.restore();
+      }
+
       ctx.restore();
     }
 
@@ -1613,6 +2012,14 @@
         // Obtunded / Comatose closed eyelids
         pxRect(ctx, cx - 8, 30, 5, 1, ramp.outline);
         pxRect(ctx, cx + 3, 30, 5, 1, ramp.outline);
+      } else if (v.ptosis) {
+        // Bilateral Ptosis (drooping heavy upper eyelids in Elapid neurotoxicity)
+        pxRect(ctx, cx - 8, 29, 5, 2, ramp.shadow2);
+        pxRect(ctx, cx + 3, 29, 5, 2, ramp.shadow2);
+        pxRect(ctx, cx - 8, 31, 5, 1, '#f8fafc');
+        pxRect(ctx, cx + 3, 31, 5, 1, '#f8fafc');
+        pxRect(ctx, cx - 6, 31, 2, 1, '#020617');
+        pxRect(ctx, cx + 4, 31, 2, 1, '#020617');
       } else {
         // Open eyes showing sclera + pupil size cue
         pxRect(ctx, cx - 8, 29, 5, 2, '#f8fafc');
@@ -1765,6 +2172,13 @@
         }
       }
 
+      // Drooping Upper Eyelid Curtain (Bilateral Ptosis in Neurotoxic Envenomation)
+      if (v.ptosis) {
+        pxRect(ctx, 4, 14, 76, 25, '#9e6548');
+        pxDither(ctx, 4, 14, 76, 23, '#8a5337');
+        pxRect(ctx, 6, 39, 72, 2, '#1e1b18'); // heavy upper lash line drooping near pupil
+      }
+
       // Penlight Beam Sweep Effect
       if (penlightBeamProgress >= 0 && penlightBeamProgress <= 1) {
         const beamX = Math.round(10 + penlightBeamProgress * 64);
@@ -1812,7 +2226,7 @@
         el.scenarioBanner.textContent = c.mysteryScenario;
         // Mask dropdown labels in Mystery Mode
         Array.from(el.caseSelector.options).forEach((opt, i) => {
-          opt.textContent = `Kasus Bencana #${i + 1} (Mystery Triage)`;
+          opt.textContent = `Kasus IGD #${i + 1} (Mystery Triage)`;
         });
       } else {
         el.modeTraining.className = 'px-2.5 py-1 rounded-md text-xs font-bold bg-sky-500 text-slate-950 transition';
@@ -1852,15 +2266,16 @@
       el.clinicalLog.innerHTML = '';
       el.hotspotTooltip.classList.add('hidden');
       el.debriefModal.classList.add('hidden');
+      el.antivenomModal.classList.add('hidden');
 
       // Reset Physical Exam Buttons
       const placeholders = {
-        eyes: 'Ukur diameter pupil & lakrimasi',
-        mouth: 'Cek hipersalivasi, mukosa kering, sianosis',
-        lungs: 'Cek bronchorrhea, wheezing, atau bradipnea',
+        eyes: 'Ukur pupil, cek ptosis & lakrimasi',
+        mouth: 'Cek salivasi, gusi berdarah, pooling/sianosis',
+        lungs: 'Cek bronchorrhea, edema paru, SBC / bradipnea',
         abdomen: 'Evaluasi peristaltik & retensi urin',
-        axilla: 'Bedakan diaforesis basah vs kulit kering',
-        limbs: 'Cek fasikulasi, tremor, klonus, atau flaksid'
+        axilla: 'Cek diaforesis, kulit kering, atau lesi sengatan',
+        limbs: 'Cek bekas taring, bengkak/oozing, fasikulasi, refleks'
       };
       document.querySelectorAll('.exam-btn').forEach(btn => {
         btn.classList.remove('border-emerald-500/60', 'bg-emerald-950/20');
@@ -1939,8 +2354,16 @@
       if (v.skinType === 'flushed') tags.push('<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-rose-500/20 border border-rose-500/40 text-rose-300">FLUSHED</span>');
       if (v.skinType === 'cyanotic') tags.push('<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-blue-500/20 border border-blue-500/40 text-blue-300">SIANOSIS</span>');
       if (v.diaphoresis) tags.push('<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-sky-500/20 border border-sky-500/40 text-sky-300">DIAFORESIS</span>');
-      if (v.salivation) tags.push('<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-cyan-500/20 border border-cyan-500/40 text-cyan-300">SLUDGE</span>');
+      if (v.salivation) tags.push('<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-cyan-500/20 border border-cyan-500/40 text-cyan-300">SALIVASI</span>');
       if (v.hyperthermia) tags.push('<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300">HIPERTERMIA</span>');
+      if (v.ptosis) tags.push('<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-violet-500/20 border border-violet-500/40 text-violet-300">PTOSIS</span>');
+      if (v.biteSwelling) tags.push('<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-rose-500/20 border border-rose-500/40 text-rose-300">EDEMA LENGAN</span>');
+      if (v.activeBleeding) tags.push('<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-rose-600/30 border border-rose-400/60 text-rose-200 animate-pulse">PERDARAHAN AKTIF</span>');
+      if (v.biteMinimal) tags.push('<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300">BEKAS GIGITAN HALUS</span>');
+      if (v.tentacleWelts) tags.push('<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-rose-500/20 border border-rose-500/40 text-rose-300">LESI CAMBUK</span>');
+      if (state.actionsTaken && state.actionsTaken.has('immobilize')) tags.push('<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-300">BIDAI TERPASANG</span>');
+      if (state.actionsTaken && state.actionsTaken.has('transfusion')) tags.push('<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-rose-500/20 border border-rose-400/50 text-rose-200">TRANSFUSI PRC/FFP</span>');
+      if (state.actionsTaken && state.actionsTaken.has('intubate')) tags.push('<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-cyan-500/20 border border-cyan-500/40 text-cyan-300">ETT VENTILATOR</span>');
       if (tags.length === 0) {
         tags.push('<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-300">STABIL</span>');
       }
@@ -2046,10 +2469,21 @@
       }
     });
 
+    const defaultLabsByCase = {
+      wbct_20: '20WBCT: Darah membeku normal (<20 menit), faal koagulasi/trombosit dalam batas normal (tidak ada koagulopati).',
+      ck_renal: (c) => (c.id === 'sympathomimetic' || c.id === 'anticholinergic')
+        ? 'Kalium 4.3 mEq/L, Kreatinin 1.1 mg/dL, CK meningkat ringan (780 U/L — pantau risiko rabdomiolisis bila agitasi/hipertermia berlanjut).'
+        : 'Kalium 4.1 mEq/L, Kreatinin 0.9 mg/dL, CK dalam batas normal.'
+    };
+
     document.querySelectorAll('.lab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.lab;
-        const result = state.caseData.labs[key];
+        let result = state.caseData.labs[key];
+        if (!result) {
+          const fb = defaultLabsByCase[key];
+          result = typeof fb === 'function' ? fb(state.caseData) : (fb || 'Dalam batas normal.');
+        }
         state.labsOrdered.add(key);
 
         btn.classList.add('border-emerald-500/60', 'bg-emerald-950/20');
@@ -2082,7 +2516,9 @@
         addLog('KONTAMINASI SEKUNDER! Staf medis terpapar bahan kimia dari kulit/pakaian pasien. Lakukan HAZMAT DECON segera!', 'danger');
       }
 
-      state.actionsTaken.add(action);
+      if (action !== 'antivenom' && action !== 'transfusion') {
+        state.actionsTaken.add(action);
+      }
 
       switch (action) {
         case 'decon':
@@ -2121,6 +2557,10 @@
             vt.hr = Math.min(72, vt.hr + 12);
             state.stability += 12;
             addLog('Ventilasi BVM O₂ 100% menaikkan SpO₂, namun depresi napas sentral membutuhkan Naloxone IV.', 'success');
+          } else if (c.id === 'elapid_neurotoxic') {
+            vt.spo2 = Math.min(93, vt.spo2 + 5);
+            state.stability += 5;
+            addLog('Oksigen NRM/BVM membantu sementara, namun paralisis bulbar (pooling saliva) & gagal napas hiperkapnik membutuhkan INTUBASI ETT segera!', 'warn');
           } else {
             vt.spo2 = Math.min(99, vt.spo2 + 6);
             state.stability += 6;
@@ -2229,9 +2669,16 @@
             state.mistakes.push('Memberikan Benzodiazepine pada depresi napas Opioid.');
             btnEl.classList.add('border-rose-500', 'bg-rose-950/40');
             addLog('BAHAYA! Benzodiazepine memperparah depresi napas pada keracunan Opioid!', 'danger');
+          } else if (c.id === 'elapid_neurotoxic' && !state.actionsTaken.has('intubate')) {
+            vt.rr = Math.max(4, vt.rr - 3);
+            vt.spo2 = Math.max(76, vt.spo2 - 6);
+            state.stability -= 20;
+            state.mistakes.push('Memberikan Benzodiazepine pada paralisis neurotoksik Bungarus tanpa intubasi.');
+            btnEl.classList.add('border-rose-500', 'bg-rose-950/40');
+            addLog('BAHAYA! Sedatif/Benzodiazepine mempercepat henti napas pada paralisis neurotoksik tanpa intubasi!', 'danger');
           } else {
             state.stability += 4;
-            addLog('Benzodiazepine diberikan untuk proteksi kejang.', 'info');
+            addLog('Benzodiazepine diberikan untuk proteksi kejang / kecemasan berat.', 'info');
           }
           break;
 
@@ -2262,7 +2709,14 @@
           break;
 
         case 'cooling':
-          if (vt.temp > 38.0) {
+          if (c.id === 'box_jellyfish') {
+            vt.hr = Math.min(168, vt.hr + 12);
+            vt.sbp = Math.max(70, vt.sbp - 6);
+            state.stability -= 16;
+            state.mistakes.push('Memberikan kompres es/dingin pada sengatan Ubur-Ubur Kotak (seharusnya Cuka 5% + Air Hangat 42–45°C).');
+            btnEl.classList.add('border-rose-500', 'bg-rose-950/40');
+            addLog('KELIRU! Kompres es tidak menonaktifkan toksin ubur-ubur kotak dan memperparah nyeri! Gunakan Cuka 5% + Air Hangat 42–45°C.', 'danger');
+          } else if (vt.temp > 38.0) {
             vt.temp = 37.1;
             state.visual.hyperthermia = false;
             state.visual.diaphoresis = false;
@@ -2312,7 +2766,24 @@
           break;
 
         case 'observe':
-          if (c.id !== 'sedative') {
+          if (c.id === 'viper_hemotoxic') {
+            if (!state.actionsTaken.has('antivenom')) {
+              state.actionsTaken.delete('observe');
+              addLog('Koagulopati aktif (20WBCT tidak membeku & gusi berdarah)! Pilih & berikan Antivenom Spesifik (GPVAV) dulu.', 'warn');
+            } else if (!state.actionsTaken.has('transfusion')) {
+              state.actionsTaken.delete('observe');
+              addLog('Bisa sudah dinetralkan GPVAV, namun Hb 7.8 g/dL & perdarahan aktif masih tampak — lakukan Transfusi Darah (PRC/FFP) dulu sebelum observasi serial!', 'warn');
+            } else {
+              vt.hr = 82;
+              vt.sbp = 120;
+              vt.dbp = 76;
+              vt.rr = 16;
+              state.visual.legendMoisture = '20WBCT Ulang 6 Jam: Membeku!';
+              state.stability += 16;
+              btnEl.classList.add('border-emerald-500', 'bg-emerald-950/40');
+              addLog('Monitoring serial 6 jam: 20WBCT ulangan MEMBEKU normal, perdarahan berhenti, lingkar edema stabil (ΔP >30 mmHg, tidak perlu fasiotomi).', 'success');
+            }
+          } else if (c.id !== 'sedative') {
             addLog('Observasi saja belum cukup pada pasien ini. Cari terapi spesifik.', 'warn');
           } else if (state.flumazenilSeizure && !state.seizureControlled) {
             state.actionsTaken.delete('observe');
@@ -2411,10 +2882,159 @@
             state.mistakes.push('Memberikan Unopposed Beta-Blocker pada Sympathomimetic (memicu vasospasme alfa-adrenergik).');
             btnEl.classList.add('border-rose-500', 'bg-rose-950/40');
             addLog('BAHAYA VASOSPASME! Unopposed Beta-Blocker memblokir reseptor beta-2 vasodilator dan memperparah hipertensi/iskemia!', 'danger');
+          } else if (c.id === 'box_jellyfish') {
+            vt.sbp = Math.max(60, vt.sbp - 18);
+            vt.dbp = Math.max(36, vt.dbp - 12);
+            state.stability -= 20;
+            state.mistakes.push('Memberikan Propranolol pada syok & gagal jantung akut akibat kardiotoksin Ubur-Ubur Kotak.');
+            btnEl.classList.add('border-rose-500', 'bg-rose-950/40');
+            addLog('BAHAYA SYOK KARDIOGENIK! Beta-blocker memperberat hipotensi dan edema paru pada kardiotoksisitas Cubozoa!', 'danger');
           } else {
             vt.hr = Math.max(40, vt.hr - 18);
             state.stability -= 8;
             addLog('Beta-blocker menurunkan denyut jantung tanpa mengatasi penyebab toksisitas.', 'warn');
+          }
+          break;
+
+        case 'immobilize':
+          if (c.id === 'viper_hemotoxic' || c.id === 'elapid_neurotoxic') {
+            state.stability += 12;
+            btnEl.classList.add('border-emerald-500', 'bg-emerald-950/40');
+            addLog(
+              c.id === 'viper_hemotoxic'
+                ? 'Imobilisasi bidai posisi fungsional terpasang, cincin & jam dilepas (tanpa torniket!). Penyebaran bisa limfatik melambat.'
+                : 'Imobilisasi bidai / PBI terpasang pada ekstremitas tergigit untuk memperlambat penyebaran limfatik neurotoksin.',
+              'success'
+            );
+          } else {
+            addLog('Imobilisasi bidai/PBI terutama ditujukan pada gigitan ular berbisa atau neurotoksin laut (Conus/gurita cincin biru).', 'info');
+          }
+          break;
+
+        case 'intubate':
+          if (c.id === 'elapid_neurotoxic') {
+            state.oxygenApplied = true;
+            vt.spo2 = 99;
+            vt.rr = 14;
+            vt.hr = 92;
+            vt.sbp = 122;
+            vt.dbp = 76;
+            state.visual.skinType = 'normal';
+            state.visual.salivation = false;
+            state.visual.diaphoresis = false;
+            state.visual.legendSkin = 'Perfusi & Oksigenasi Pulih';
+            state.visual.legendMoisture = 'Airway Terproteksi (ETT)';
+            state.visual.legendMotor = 'Terventilasi Mekanik';
+            state.stability += 26;
+            btnEl.classList.add('border-emerald-500', 'bg-emerald-950/40');
+            addLog('INTUBASI ETT & VENTILATOR BERHASIL! Airway aman dari aspirasi pooling saliva, SpO₂ naik ke 99% & ventilasi terkendali (RR 14).', 'success');
+          } else if (c.id === 'opioid' || c.id === 'cholinergic' || c.id === 'cyanide') {
+            state.oxygenApplied = true;
+            vt.spo2 = Math.min(99, vt.spo2 + 12);
+            state.stability += 8;
+            btnEl.classList.add('border-emerald-500', 'bg-emerald-950/40');
+            addLog('Intubasi ETT mengamankan jalan napas & oksigenasi, lanjutkan terapi antidotum spesifik.', 'info');
+          } else {
+            state.stability -= 4;
+            addLog('Belum ada indikasi intubasi endotrakeal segera pada pasien ini.', 'warn');
+          }
+          break;
+
+        case 'antivenom':
+          el.antivenomModal.classList.remove('hidden');
+          return;
+
+        case 'transfusion':
+          if (c.id === 'viper_hemotoxic') {
+            if (!state.actionsTaken.has('antivenom')) {
+              state.stability -= 10;
+              state.mistakes.push('Memberikan Transfusi FFP/PRC SEBELUM Antivenom pada gigitan viper (faktor pembekuan langsung habis dikonsumsi bisa bebas!).');
+              btnEl.classList.add('border-rose-500', 'bg-rose-950/40');
+              addLog('PREMATUR! Transfusi PRC/FFP sebelum Antivenom: faktor pembekuan langsung dikonsumsi oleh bisa bebas (VICC)! Berikan Green Pit Viper Antivenom (GPVAV) dulu, baru ulangi transfusi.', 'danger');
+            } else {
+              state.actionsTaken.add('transfusion');
+              state.visual.activeBleeding = false;
+              state.visual.skinType = 'normal';
+              state.visual.legendSkin = 'Edema Terkendali';
+              state.visual.legendMoisture = 'Perdarahan Berhenti (PRC/FFP)';
+              vt.hr = 88;
+              vt.sbp = 116;
+              vt.dbp = 74;
+              vt.rr = 17;
+              state.stability += 20;
+              btnEl.classList.remove('border-rose-500', 'bg-rose-950/40');
+              btnEl.classList.add('border-emerald-500', 'bg-emerald-950/40');
+              addLog('Transfusi PRC/FFP pasca-GPVAV berhasil! Perdarahan gusi & rembesan akses IV berhenti, Hb & hemodinamik pulih. Lanjutkan Observasi & 20WBCT ulang 6 jam.', 'success');
+            }
+          } else {
+            state.stability -= 4;
+            addLog('Tidak ada perdarahan aktif atau koagulopati yang membutuhkan transfusi darah pada kasus ini.', 'warn');
+          }
+          break;
+
+        case 'neostigmine':
+          if (c.id === 'elapid_neurotoxic') {
+            if (!state.actionsTaken.has('intubate')) {
+              state.stability -= 8;
+              addLog('NUANSA KLINIS: Uji Neostigmin + Atropin memberi respons SANGAT MINIMAL pada Bungarus candidus (dominasi β-bungarotoksin presinaps)! JANGAN tunda Intubasi ETT pada SBC 6!', 'warn');
+            } else {
+              addLog('Uji Neostigmin + Atropin IV: respons minimal/sementara — mengonfirmasi kerusakan terminal akson presinaps (β-bungarotoksin) khas Bungarus candidus; tetap pertahankan ventilator ICU.', 'info');
+            }
+          } else if (c.id === 'cholinergic') {
+            vt.hr = Math.max(30, vt.hr - 14);
+            state.stability -= 18;
+            state.mistakes.push('Memberikan Neostigmin (antikolinesterase) pada Krisis Kolinergik organofosfat!');
+            btnEl.classList.add('border-rose-500', 'bg-rose-950/40');
+            addLog('KONTRAINDIKASI! Neostigmin menghambat asetilkolinesterase dan memperparah krisis kolinergik!', 'danger');
+          } else {
+            addLog('Neostigmin + Atropin tidak diindikasikan pada kasus ini.', 'warn');
+          }
+          break;
+
+        case 'vinegar_warm':
+          if (c.id === 'box_jellyfish') {
+            vt.hr = Math.max(108, vt.hr - 18);
+            vt.rr = Math.max(20, vt.rr - 4);
+            state.visual.motorAnim = 'none';
+            state.visual.diaphoresis = false;
+            state.visual.legendMoisture = 'Nematokista Inaktif (Cuka 5%)';
+            state.visual.legendMotor = 'Nyeri Mereda';
+            state.stability += 18;
+            btnEl.classList.add('border-emerald-500', 'bg-emerald-950/40');
+            addLog('Siram Cuka 5% + Air Hangat 42–45°C (20–40 menit) selesai: Nematokista inaktif, sisa tentakel diangkat dengan sarung tangan, nyeri mereda!', 'success');
+          } else {
+            addLog('Cuka 5% + Air Hangat 42–45°C diindikasikan khusus untuk sengatan ubur-ubur / hewan laut berbisa tertentu.', 'info');
+          }
+          break;
+
+        case 'mgso4':
+          if (c.id === 'box_jellyfish') {
+            vt.hr = Math.max(90, vt.hr - 20);
+            vt.sbp = Math.min(118, vt.sbp + 14);
+            vt.dbp = Math.min(74, vt.dbp + 8);
+            vt.spo2 = Math.min(98, vt.spo2 + 6);
+            state.visual.skinType = 'normal';
+            state.visual.lungCrackles = false;
+            state.visual.legendSkin = 'Perfusi Membaik';
+            state.stability += 20;
+            btnEl.classList.add('border-emerald-500', 'bg-emerald-950/40');
+            addLog('Magnesium Sulfat (MgSO₄) IV diberikan: Membantu stabilisasi miokard, menekan aritmia & vasospasme akibat kardiotoksin Cubozoa! Lanjut rawat ICU/HCU.', 'success');
+          } else {
+            state.stability -= 4;
+            addLog('MgSO₄ IV bukan terapi utama untuk kasus ini.', 'warn');
+          }
+          break;
+
+        case 'tourniquet_incision':
+          state.stability -= 22;
+          state.mistakes.push('Melakukan Torniket ketat / Insisi / Fasiotomi dini (KONTRAINDIKASI MUTLAK Kemenkes RI 2023 — risiko iskemia, nekrosis, dan perdarahan hebat!).');
+          btnEl.classList.add('border-rose-500', 'bg-rose-950/40');
+          if (c.id === 'viper_hemotoxic') {
+            vt.hr = Math.min(142, vt.hr + 18);
+            vt.sbp = Math.max(76, vt.sbp - 16);
+            addLog('KONTRAINDIKASI MUTLAK! Torniket/insisi/fasiotomi dini pada gigitan viper koagulopati memicu perdarahan masif, iskemia berat, dan nekrosis jaringan!', 'danger');
+          } else {
+            addLog('KONTRAINDIKASI MUTLAK! Torniket dan insisi luka dilarang pada penanganan gigitan ular maupun sengatan hewan berbisa!', 'danger');
           }
           break;
       }
@@ -2422,6 +3042,80 @@
       updateVisualTagsAndLegend();
       updateVitalsUI();
     }
+
+    function applyAntivenomChoice(avType) {
+      el.antivenomModal.classList.add('hidden');
+      const c = state.caseData;
+      const vt = state.vitals;
+      const avBtn = document.querySelector('.action-btn[data-action="antivenom"]');
+      if (state.dead) return;
+
+      const expectedMap = {
+        viper_hemotoxic: 'gpvav',
+        elapid_neurotoxic: 'krait_av',
+        box_jellyfish: 'cubozoa_av'
+      };
+      const expected = expectedMap[c.id];
+
+      if (!expected) {
+        state.stability -= 8;
+        state.mistakes.push('Memberikan Antivenom pada kasus keracunan non-envenomasi (risiko anafilaksis tanpa indikasi).');
+        if (avBtn) avBtn.classList.add('border-rose-500', 'bg-rose-950/40');
+        addLog('TIDAK TERINDIKASI! Antivenom tidak berguna pada toksidrom obat/kimia dan berisiko memicu anafilaksis.', 'danger');
+      } else if (avType === expected) {
+        state.actionsTaken.add('antivenom');
+        if (avBtn) {
+          avBtn.classList.remove('border-rose-500', 'bg-rose-950/40');
+          avBtn.classList.add('border-emerald-500', 'bg-emerald-950/40');
+        }
+        if (c.id === 'viper_hemotoxic') {
+          vt.hr = 102;
+          vt.sbp = 104;
+          vt.dbp = 66;
+          vt.rr = 19;
+          state.visual.legendMoisture = 'Bisa Netral (GPVAV) · Cek Transfusi';
+          state.stability += 22;
+          addLog('TEPAT! Green Pit Viper Antivenom (GPVAV) IV (monovalen, dengan Epinefrin standby) menetralkan bisa Trimeresurus! Hb 7.8 g/dL & perdarahan aktif — kini aman untuk Transfusi PRC/FFP.', 'success');
+        } else if (c.id === 'elapid_neurotoxic') {
+          state.stability += 18;
+          addLog('TEPAT! Malayan Krait (Bungarus candidus) Antivenom IV diberikan: Bisa bebas dinetralkan! Pertahankan ventilator ICU karena kerusakan presinaps β-bungarotoksin butuh waktu pulih.', 'success');
+        } else if (c.id === 'box_jellyfish') {
+          vt.hr = Math.max(96, vt.hr - 22);
+          vt.sbp = Math.min(114, vt.sbp + 16);
+          vt.dbp = Math.min(72, vt.dbp + 10);
+          state.visual.lungCrackles = false;
+          state.stability += 20;
+          addLog('TEPAT! Box Jellyfish (Cubozoa) Antivenom IV diberikan (bukan antivenom ular!): Kardiotoksin dinetralkan dan hemodinamik membaik.', 'success');
+        }
+      } else {
+        state.stability -= 14;
+        if (avBtn) avBtn.classList.add('border-rose-500', 'bg-rose-950/40');
+        if (avType === 'sabu' && c.id === 'viper_hemotoxic') {
+          state.mistakes.push('Memberikan SABU/Biosave Polivalen untuk Trimeresurus albolabris (tidak tercakup — harus GPVAV!).');
+          addLog('ANTIVENOM KELIRU! SABU/Biosave Polivalen hanya mencakup Naja, B. fasciatus, & Calloselasma — TIDAK efektif untuk Trimeresurus albolabris! Koagulopati & perdarahan tetap berlanjut — pilih GPVAV!', 'danger');
+        } else if (avType === 'sabu' && c.id === 'elapid_neurotoxic') {
+          state.mistakes.push('Memberikan SABU/Biosave Polivalen untuk Bungarus candidus (SABU hanya untuk B. fasciatus — harus Malayan Krait AV!).');
+          addLog('ANTIVENOM KELIRU! SABU/Biosave hanya mencakup Bungarus fasciatus (Welang), TIDAK efektif untuk Bungarus candidus (Weling)! Pilih Malayan Krait Antivenom!', 'danger');
+        } else if (c.id === 'box_jellyfish') {
+          state.mistakes.push('Memberikan antivenom ular untuk sengatan Ubur-Ubur Kotak (dilarang Kemenkes RI 2023 Bab 5!).');
+          addLog('ANTIVENOM KELIRU! Antivenom ular TIDAK boleh diberikan untuk hewan laut berbisa! Pilih Box Jellyfish (Cubozoa) Antivenom.', 'danger');
+        } else {
+          state.mistakes.push('Memilih jenis Antivenom yang tidak sesuai spesies/sindrom klinis pasien.');
+          addLog('ANTIVENOM KELIRU! Jenis antivenom tidak sesuai dengan sindrom & spesies penyebab — evaluasi ulang hasil klinis & 20WBCT!', 'danger');
+        }
+      }
+
+      updateVisualTagsAndLegend();
+      updateVitalsUI();
+    }
+
+    el.btnCloseAvModal.addEventListener('click', () => el.antivenomModal.classList.add('hidden'));
+    el.antivenomModal.addEventListener('click', (e) => {
+      if (e.target === el.antivenomModal) el.antivenomModal.classList.add('hidden');
+    });
+    document.querySelectorAll('.av-choice').forEach(btn => {
+      btn.addEventListener('click', () => applyAntivenomChoice(btn.dataset.av));
+    });
 
     document.querySelectorAll('.action-btn').forEach(btn => {
       btn.addEventListener('click', () => handleTreatmentAction(btn.dataset.action, btn));
@@ -2477,6 +3171,17 @@
           }
           if (c.id === 'cyanide' && !state.actionsTaken.has('cyanokit')) {
             state.vitals.sbp = Math.max(56, state.vitals.sbp - 0.35);
+          }
+          if (c.id === 'viper_hemotoxic' && state.visual.activeBleeding) {
+            state.vitals.sbp = Math.max(74, state.vitals.sbp - 0.3);
+            state.vitals.hr = Math.min(136, state.vitals.hr + 0.25);
+          }
+          if (c.id === 'elapid_neurotoxic' && !state.actionsTaken.has('intubate')) {
+            state.vitals.spo2 = Math.max(72, state.vitals.spo2 - 0.4);
+            state.vitals.rr = Math.max(5, state.vitals.rr - 0.15);
+          }
+          if (c.id === 'box_jellyfish' && !state.actionsTaken.has('mgso4') && !state.actionsTaken.has('antivenom')) {
+            state.vitals.sbp = Math.max(66, state.vitals.sbp - 0.35);
           }
         }
         updateVitalsUI();
@@ -2602,10 +3307,11 @@
 
       // 3. Life-Saving Antidotes & Interventions (45 pts)
       const nonDeconReq = c.requiredActions.filter(a => a !== 'decon');
-      const ptsPerAct = Math.round(45 / Math.max(1, nonDeconReq.length));
+      const basePts = Math.floor(45 / Math.max(1, nonDeconReq.length));
+      const remPts = 45 - basePts * nonDeconReq.length;
       const names = {
         oxygen: c.id === 'sedative' ? 'O₂ Support (NK/SM/NRM/BVM)' : 'Oksigen 100% / BVM',
-        observe: 'Observasi & Monitoring',
+        observe: c.id === 'viper_hemotoxic' ? 'Observasi Serial & 20WBCT 6 Jam' : 'Observasi & Monitoring',
         atropine: `Atropine Titrasi (${state.atropineDoses}/${c.requiredAtropineDoses} dosis)`,
         pralidoxime: 'Pralidoxime (2-PAM) IV',
         benzo: 'Benzodiazepine IV',
@@ -2613,10 +3319,17 @@
         cooling: 'Active Cooling',
         naloxone: 'Naloxone IV',
         cyanokit: 'Hydroxocobalamin (Cyanokit)',
-        methylene_blue: 'Methylene Blue IV'
+        methylene_blue: 'Methylene Blue IV',
+        immobilize: 'Imobilisasi Bidai / PBI',
+        intubate: 'Intubasi ETT & Ventilator',
+        antivenom: c.id === 'viper_hemotoxic' ? 'Green Pit Viper Antivenom (GPVAV) IV' : c.id === 'elapid_neurotoxic' ? 'Malayan Krait (Bungarus) Antivenom IV' : 'Antivenom Ubur-Ubur Kotak IV',
+        transfusion: 'Transfusi PRC/FFP (Pasca-Antivenom)',
+        vinegar_warm: 'Cuka 5% + Air Hangat 42–45°C',
+        mgso4: 'Magnesium Sulfat (MgSO₄) IV'
       };
 
-      nonDeconReq.forEach(act => {
+      nonDeconReq.forEach((act, idx) => {
+        const ptsPerAct = basePts + (idx < remPts ? 1 : 0);
         if (act === 'atropine') {
           if (state.atropineDoses >= c.requiredAtropineDoses) {
             score += ptsPerAct;
