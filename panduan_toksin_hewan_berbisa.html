@@ -888,7 +888,7 @@ td.cx { text-align: center; font-family: var(--font-mono); font-weight: 700; }
   <!-- TOP HUD BAR -->
   <header class="hud-bar">
     <div class="hud-left">
-      <a href="./index.html" class="back-link" title="Kembali ke Portal TOX-SIM">&larr; TOX-SIM</a>
+      <a href="./review_quiz.html" class="back-link" title="Kembali ke Review &amp; Quiz">&larr; Review &amp; Quiz</a>
       <div class="logos">
         <span class="chip irem"><img src="./logoIREM.jpg" alt="Logo IREM FKUI-RSCM" /></span>
         <span class="chip em"><img src="./logoPRODI.jpg" alt="Logo Emergency Medicine UI" /></span>
@@ -1115,8 +1115,8 @@ td.cx { text-align: center; font-family: var(--font-mono); font-weight: 700; }
       <p>Uji pengenalan toksin, interpretasi klinis, dan pengambilan keputusanmu langsung di seri simulasi dan kuis kasus <strong>by dr. Ghanz</strong>.</p>
     </div>
     <div class="bridge-btns">
-      <a href="./simulasi_game_igd_toksikologi_v7.html" class="btn sky">Simulasi Game IGD (v7) &rarr;</a>
-      <a href="./Kuis%20Kasus%20Gigitan%20dan%20Racun_V3.html" class="btn pri">Kuis Gigitan &amp; Racun (v3) &rarr;</a>
+      <a href="./simulasi_game_igd_toksikologi_v7.html?case=3" class="btn sky">Simulasi v7: Tawon Vespa &rarr;</a>
+      <a href="./Kuis%20Kasus%20Gigitan%20dan%20Racun_V3.html?case=ubur" class="btn pri">Kuis v3: Ubur-Ubur Kotak &rarr;</a>
     </div>
   </section>
 
@@ -1712,7 +1712,9 @@ td.cx { text-align: center; font-family: var(--font-mono); font-weight: 700; }
     }
   });
 
-  // INIT
+  // INIT (supports optional ?tab=infographic|cheat|flashcard)
+  const qTab = new URLSearchParams(location.search).get("tab");
+  if (qTab && ["infographic", "cheat", "flashcard"].includes(qTab)) switchView(qTab);
   renderGroupNav();
   renderGroupBoard();
   renderMatrix();

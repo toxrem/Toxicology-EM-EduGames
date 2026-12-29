@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TOX-SIM // Review Materi: Pengenalan Konsep Toxidrome</title>
+<meta name="description" content="Panduan belajar terstruktur pengenalan konsep toxidrome IGD (5 toksidrom klasik + sianida & methemoglobinemia), jembatan keledai, tabel pembeda cepat, dan flashcard kilat." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #050914;
+  --bg-deep: #04070e;
+  --card: #0f172a;
+  --elev: #131c31;
+  --hover: #1b2640;
+  --ink: #e2e8f0;
+  --ink-strong: #ffffff;
+  --mute: #94a3b8;
+  --dim: #64748b;
+  --line: rgba(148, 163, 184, 0.16);
+  --line-strong: rgba(56, 189, 248, 0.42);
+  --sky: #38bdf8;
+  --sky-bg: rgba(56, 189, 248, 0.13);
+  --ok: #10b981;
+  --ok-hi: #34d399;
+  --ok-bg: rgba(16, 185, 129, 0.14);
+  --amber: #f59e0b;
+  --amber-hi: #fbbf24;
+  --amber-bg: rgba(245, 158, 11, 0.14);
+  --rose: #f43f5e;
+  --rose-hi: #fb7185;
+  --rose-bg: rgba(244, 63, 94, 0.14);
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html, body {
+  margin: 0; min-height: 100vh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(860px 460px at 10% 0%, rgba(56, 189, 248, 0.09), transparent 62%),
+    radial-gradient(760px 460px at 92% 100%, rgba(16, 185, 129, 0.08), transparent 60%);
+  background-attachment: fixed;
+  color: var(--ink); font: 15px/1.6 var(--font-sans);
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+::selection { background: var(--ok); color: #020617; }
+h1, h2, h3, h4, p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.hidden { display: none !important; }
+
+.shell { max-width: 1200px; margin: 0 auto; padding: 18px clamp(14px, 3vw, 26px) 44px; }
+
+.hud-bar {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px 18px;
+  background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 16px; padding: 12px 18px; backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+.hud-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.back-link {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 10px;
+  background: var(--elev); border: 1px solid var(--line); color: var(--mute);
+  font-family: var(--font-mono); font-size: 12px; font-weight: 600; transition: all 0.16s ease; white-space: nowrap;
+}
+.back-link:hover { color: #fff; border-color: var(--line-strong); background: var(--hover); }
+.logos { display: flex; align-items: center; gap: 8px; }
+.chip { background: #fff; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.chip.irem { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; }
+.chip.irem img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.34); display: block; }
+.chip.em { height: 40px; border-radius: 10px; padding: 4px 8px; }
+.chip.em img { height: 30px; width: auto; object-fit: contain; display: block; }
+.brand { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
+.brand h1 { font-size: clamp(14px, 1.55vw, 17px); font-weight: 800; letter-spacing: 0.02em; color: #fff; }
+.brand-sub { font-family: var(--font-mono); font-size: 10.5px; color: var(--sky); text-transform: uppercase; letter-spacing: 0.04em; }
+.stat-pill { background: var(--elev); border: 1px solid var(--line); border-radius: 10px; padding: 5px 11px; display: flex; flex-direction: column; min-width: 86px; }
+.stat-pill span { font-family: var(--font-mono); font-size: 9.5px; color: var(--mute); text-transform: uppercase; }
+.stat-pill strong { font-family: var(--font-mono); font-size: 13.5px; color: var(--ok-hi); }
+@media (max-width: 960px) {
+  .hud-bar { grid-template-columns: 1fr; justify-items: center; padding: 14px; }
+  .hud-left { justify-content: center; }
+}
+
+/* CONCEPT PRIMER (DISUAPIN) */
+.primer {
+  margin-top: 14px;
+  background: linear-gradient(150deg, rgba(16, 26, 48, 0.94), rgba(10, 17, 32, 0.96));
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.35fr);
+  gap: 18px;
+  align-items: center;
+}
+@media (max-width: 900px) { .primer { grid-template-columns: 1fr; } }
+.primer h2 { font-size: 18px; font-weight: 800; color: #fff; margin: 6px 0 8px; }
+.primer p { font-size: 13.5px; color: #cbd5e1; line-height: 1.6; }
+.bedside-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+@media (max-width: 520px) { .bedside-4 { grid-template-columns: 1fr; } }
+.b4-item {
+  background: var(--bg-deep); border: 1px solid var(--line); border-radius: 11px; padding: 10px 12px;
+}
+.b4-item span { display: block; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--sky); text-transform: uppercase; margin-bottom: 3px; }
+.b4-item p { font-size: 12.5px; color: #cbd5e1; line-height: 1.45; }
+.b4-item strong { color: #fff; }
+
+/* TABS */
+.tabs-row {
+  margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+}
+.view-tabs {
+  display: inline-flex; background: var(--bg-deep); border: 1px solid var(--line);
+  border-radius: 11px; padding: 4px; gap: 4px; flex-wrap: wrap;
+}
+.vtab {
+  border: none; background: transparent; color: var(--mute); font-size: 12.5px; font-weight: 700;
+  padding: 8px 14px; border-radius: 8px; display: inline-flex; align-items: center; gap: 7px; transition: all 0.16s ease;
+}
+.vtab:hover { color: #fff; background: rgba(148, 163, 184, 0.08); }
+.vtab.active { background: var(--sky); color: #020617; }
+.vtab .cnt { font-family: var(--font-mono); font-size: 10.5px; padding: 1px 6px; border-radius: 999px; background: rgba(15, 23, 42, 0.22); }
+.vtab:not(.active) .cnt { background: var(--elev); color: var(--sky); }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono);
+  font-size: 10.5px; font-weight: 700; padding: 2.5px 8px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--elev); color: #cbd5e1; white-space: nowrap;
+}
+.badge.b-sky { background: var(--sky-bg); color: var(--sky); border-color: rgba(56, 189, 248, 0.3); }
+.badge.b-ok { background: var(--ok-bg); color: var(--ok-hi); border-color: rgba(16, 185, 129, 0.32); }
+.badge.b-amber { background: var(--amber-bg); color: var(--amber-hi); border-color: rgba(245, 158, 11, 0.34); }
+.badge.b-rose { background: var(--rose-bg); color: var(--rose-hi); border-color: rgba(244, 63, 94, 0.34); }
+
+/* VIEW 1: 7 SYNDROMES */
+.tox-nav {
+  margin-top: 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px;
+}
+@media (max-width: 920px) { .tox-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .tox-nav { grid-template-columns: 1fr; } }
+.tbtn {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px;
+  text-align: left; display: flex; flex-direction: column; gap: 3px; transition: all 0.16s ease;
+}
+.tbtn:hover { border-color: var(--line-strong); background: var(--elev); transform: translateY(-1px); }
+.tbtn.active {
+  background: linear-gradient(140deg, rgba(56, 189, 248, 0.16), rgba(15, 23, 42, 0.96));
+  border-color: var(--sky); box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.3);
+}
+.tbtn-k { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--sky); }
+.tbtn strong { font-size: 13.5px; color: #fff; line-height: 1.25; }
+.tbtn small { font-size: 11.5px; color: var(--mute); }
+
+.detail-board { margin-top: 14px; animation: rise 0.2s ease; }
+@keyframes rise { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+.d-hero {
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px;
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; align-items: start;
+}
+@media (max-width: 860px) { .d-hero { grid-template-columns: 1fr; } }
+.d-title { font-size: clamp(20px, 2.3vw, 25px); font-weight: 800; color: #fff; margin: 8px 0 6px; }
+.d-mnem {
+  display: inline-block; margin-top: 8px; padding: 7px 12px; border-radius: 10px;
+  background: var(--amber-bg); border: 1px solid rgba(245, 158, 11, 0.35);
+  color: var(--amber-hi); font-family: var(--font-mono); font-size: 12.5px; font-weight: 700;
+}
+.trap-box {
+  background: rgba(244, 63, 94, 0.08); border: 1px solid rgba(244, 63, 94, 0.32);
+  border-left: 4px solid var(--rose); border-radius: 12px; padding: 14px 16px;
+}
+.trap-hd { font-family: var(--font-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--rose-hi); margin-bottom: 6px; }
+.trap-box p { font-size: 13.5px; color: #ffe4e6; line-height: 1.55; }
+
+.cards-3 { margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 960px) { .cards-3 { grid-template-columns: 1fr; } }
+.scard { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.scard-hd { padding: 12px 16px; border-bottom: 1px solid var(--line); background: rgba(19, 28, 49, 0.6); display: flex; justify-content: space-between; align-items: center; }
+.scard-hd h3 { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.scard-hd.c1 h3 { color: var(--sky); }
+.scard-hd.c2 h3 { color: var(--amber-hi); }
+.scard-hd.c3 h3 { color: var(--ok-hi); }
+.scard-body { padding: 15px 16px; }
+.slist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.slist li { position: relative; padding-left: 14px; font-size: 13.5px; line-height: 1.55; color: #cbd5e1; }
+.slist li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--sky); }
+.slist.amber li::before { background: var(--amber); }
+.slist.ok li::before { background: var(--ok); }
+.slist li strong { color: #fff; }
+
+/* VIEW 2: COMPARISON TABLE + 3 DUELS */
+.panel { margin-top: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.panel-bar { padding: 13px 16px; border-bottom: 1px solid var(--line); background: rgba(19, 28, 49, 0.55); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th, td { padding: 10px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.12); text-align: left; vertical-align: top; }
+th { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; color: var(--sky); background: rgba(11, 17, 32, 0.85); white-space: nowrap; }
+tbody tr:hover { background: rgba(56, 189, 248, 0.05); }
+
+.duels { margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 960px) { .duels { grid-template-columns: 1fr; } }
+.duel { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--amber); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.duel h3 { font-size: 14.5px; color: #fff; }
+.duel p { font-size: 13px; color: #cbd5e1; line-height: 1.55; }
+.duel strong { color: #fff; }
+
+/* VIEW 3: FLASHCARDS */
+.fc-wrap { margin-top: 16px; max-width: 820px; margin-left: auto; margin-right: auto; }
+.fc-prog { height: 6px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+.fc-prog i { display: block; height: 100%; background: linear-gradient(90deg, var(--sky), var(--ok)); width: 0; transition: width 0.3s ease; }
+.flashcard {
+  width: 100%; min-height: 290px;
+  background: linear-gradient(160deg, rgba(16, 26, 48, 0.96), rgba(10, 17, 32, 0.98));
+  border: 1px solid rgba(56, 189, 248, 0.34); border-radius: 20px; padding: clamp(22px, 3vw, 32px);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5); cursor: pointer; transition: border-color 0.18s ease;
+}
+.flashcard.flipped { background: linear-gradient(160deg, rgba(12, 34, 34, 0.96), rgba(10, 17, 32, 0.98)); border-color: rgba(16, 185, 129, 0.5); }
+.fc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.fc-q { font-size: clamp(18px, 2.3vw, 22px); font-weight: 800; color: #fff; line-height: 1.38; }
+.fc-clue { font-size: 14px; color: var(--mute); margin-top: 8px; }
+.fc-ans { font-size: 16px; font-weight: 700; color: var(--ok-hi); line-height: 1.5; margin-bottom: 10px; }
+.fc-detail { font-size: 14px; color: #e2e8f0; line-height: 1.6; }
+.fc-foot { display: flex; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 11.5px; color: var(--mute); }
+.fc-actions { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  border: 1px solid var(--line); background: var(--elev); color: var(--ink);
+  border-radius: 11px; padding: 10px 16px; min-height: 42px; font-size: 13.5px; font-weight: 600; transition: all 0.16s ease;
+}
+.btn:hover:not(:disabled) { border-color: var(--line-strong); background: var(--hover); color: #fff; }
+.btn:disabled { opacity: 0.42; cursor: not-allowed; }
+.btn.pri { background: var(--ok); border-color: var(--ok); color: #020617; font-weight: 700; }
+.btn.pri:hover { background: var(--ok-hi); border-color: var(--ok-hi); color: #020617; }
+.btn.sky { background: var(--sky); border-color: var(--sky); color: #020617; font-weight: 700; }
+.btn.sky:hover { background: #7dd3fc; border-color: #7dd3fc; color: #020617; }
+.btn.amber { background: var(--amber-bg); border-color: rgba(245, 158, 11, 0.4); color: var(--amber-hi); }
+
+.bridge {
+  margin-top: 24px;
+  background: linear-gradient(145deg, rgba(16, 26, 48, 0.92), rgba(10, 17, 32, 0.96));
+  border: 1px solid rgba(16, 185, 129, 0.34); border-radius: 16px; padding: 18px 20px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+}
+.bridge h3 { font-size: 16px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+.bridge p { font-size: 13px; color: var(--mute); max-width: 58ch; }
+.bridge-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.foot { max-width: 1200px; margin: 0 auto; padding: 16px clamp(14px, 3vw, 26px) 28px; border-top: 1px solid rgba(148, 163, 184, 0.12); text-align: center; color: var(--dim); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="hud-bar">
+    <div class="hud-left">
+      <a href="./review_quiz.html" class="back-link">&larr; Review &amp; Quiz</a>
+      <div class="logos">
+        <span class="chip irem"><img src="./logoIREM.jpg" alt="Logo IREM FKUI-RSCM" /></span>
+        <span class="chip em"><img src="./logoPRODI.jpg" alt="Logo Emergency Medicine UI" /></span>
+      </div>
+    </div>
+    <div class="brand">
+      <h1>REVIEW MATERI // PENGENALAN KONSEP TOXIDROME</h1>
+      <div class="brand-sub">5 Toksidrom Klasik + 2 Toksin Kritis IGD &middot; Cara Cepat Mengenali di Bedside</div>
+    </div>
+    <div class="stat-pill">
+      <span>Flashcard</span>
+      <strong id="hud-fc">0 / 12</strong>
+    </div>
+  </header>
+
+  <!-- GUIDED CONCEPT PRIMER -->
+  <section class="primer" aria-label="Konsep dasar toxidrome">
+    <div>
+      <span class="badge b-sky">STEP 0 &middot; PAHAMI POLANYA DULU</span>
+      <h2>Apa itu Toxidrome?</h2>
+      <p>
+        <strong>Toxidrome</strong> (<em>toxic syndrome</em>) adalah kumpulan tanda vital dan temuan pemeriksaan fisik yang khas untuk satu golongan racun. Di IGD, kita sering <strong>tidak tahu pasien menelan apa</strong> &mdash; jadi cukup baca <strong>4 kunci bedside dalam 60 detik</strong> di samping ini untuk langsung menyempitkan diagnosis dan memilih antidotum penyelamat nyawa!
+      </p>
+    </div>
+    <div class="bedside-4">
+      <div class="b4-item">
+        <span>1. Pupil Mata</span>
+        <p><strong>Miosis (pinpoint):</strong> Opioid &amp; Kolinergik.<br><strong>Midriasis (lebar):</strong> Antikolinergik &amp; Simpatomimetik.</p>
+      </div>
+      <div class="b4-item">
+        <span>2. Kulit &amp; Aksila</span>
+        <p><strong>Basah / berkeringat:</strong> Simpatomimetik &amp; Kolinergik.<br><strong>Kering kerontang:</strong> Antikolinergik!</p>
+      </div>
+      <div class="b4-item">
+        <span>3. Bising Usus &amp; Urin</span>
+        <p><strong>Hiperaktif / diare:</strong> Kolinergik.<br><strong>Menghilang + retensi urin:</strong> Antikolinergik.</p>
+      </div>
+      <div class="b4-item">
+        <span>4. Tanda Vital &amp; SpO₂</span>
+        <p><strong>RR sangat rendah:</strong> Opioid.<br><strong>SpO₂ ~85% membandel:</strong> MetHb. <strong>SpO₂ 99% + laktat &gt;10:</strong> Sianida.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="tabs-row">
+    <nav class="view-tabs" role="tablist">
+      <button type="button" class="vtab active" data-view="explore" role="tab">1. Peta 7 Toksidrom <span class="cnt">7</span></button>
+      <button type="button" class="vtab" data-view="compare" role="tab">2. Tabel Pembeda &amp; 3 Duel IGD</button>
+      <button type="button" class="vtab" data-view="flashcard" role="tab">3. Flashcard Kilat <span class="cnt">12</span></button>
+    </nav>
+    <a href="./Toxidrome%20ER_%20Booth%20PPDS%20Emergency%20Medicine%20CLAUDE.html" class="btn sky" style="min-height:38px;padding:7px 14px;font-size:12.5px">Langsung Quiz: Demo Pemula &rarr;</a>
+  </div>
+
+  <!-- VIEW 1: 7 SYNDROMES -->
+  <section id="view-explore">
+    <div class="tox-nav" id="tox-nav"></div>
+    <div class="detail-board" id="tox-board"></div>
+  </section>
+
+  <!-- VIEW 2: COMPARISON TABLE + 3 DUELS -->
+  <section id="view-compare" class="hidden">
+    <div class="panel">
+      <div class="panel-bar">
+        <strong style="font-size:14px;color:#fff">Tabel Pembeda Cepat Bedside (5 Toksidrom Klasik + 2 Toksin Seluler)</strong>
+        <span class="badge b-sky">Cheat Sheet Jaga IGD</span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sindrom</th>
+              <th>Pupil</th>
+              <th>Kulit / Aksila</th>
+              <th>Bising Usus</th>
+              <th>HR / TD / Suhu</th>
+              <th>RR / SpO₂</th>
+              <th>Terapi / Antidotum Kunci</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1. Kolinergik</strong></td><td>Pinpoint (&lt;2 mm)</td><td>Basah kuyup (diaforesis + SLUDGE)</td><td>Hiperaktif</td><td>Bradikardia, hipotensi</td><td>Sesak (bronchorrhea)</td><td><strong>HAZMAT Decon + Atropin IV titrasi + Pralidoxime</strong></td></tr>
+            <tr><td><strong>2. Antikolinergik</strong></td><td>Midriasis (lambat)</td><td><strong>Kering</strong>, merah, panas</td><td><strong>Menurun / ileus</strong> (+ retensi urin)</td><td>Takikardia, demam</td><td>Normal / cepat</td><td><strong>Benzodiazepin IV + cooling + kateter urin</strong> (Physostigmine opsional bila QRS sempit)</td></tr>
+            <tr><td><strong>3. Simpatomimetik</strong></td><td>Midriasis (reaktif)</td><td><strong>Basah kuyup</strong> (diaforesis)</td><td>Normal / meningkat</td><td>Takikardia berat, hipertensi, hipertermia</td><td>Cepat</td><td><strong>Benzodiazepin IV + cooling</strong> (Hindari beta-blocker tunggal!)</td></tr>
+            <tr><td><strong>4. Opioid</strong></td><td>Pinpoint (&lt;2 mm)</td><td>Dingin / sianosis</td><td>Menurun</td><td>Bradikardia ringan</td><td><strong>Bradipnea / apnea</strong></td><td><strong>Ventilasi BVM + lepas plester + Nalokson IV titrasi kecil</strong></td></tr>
+            <tr><td><strong>5. Sedatif-Hipnotik</strong></td><td>Normal / sedang</td><td>Normal</td><td>Normal / turun</td><td>Relatif normal</td><td>Normal / turun ringan</td><td><strong>Suportif airway &amp; observasi</strong> (Hindari flumazenil rutin!)</td></tr>
+            <tr><td><strong>6. Sianida</strong></td><td>Normal / midriasis</td><td>Darah vena <strong>merah terang</strong></td><td>Normal</td><td>Syok, takikardia</td><td><strong>SpO₂ 99% menipu</strong> + laktat &gt;10</td><td><strong>O₂ 100% + Hydroxocobalamin (Cyanokit) IV</strong></td></tr>
+            <tr><td><strong>7. Methemoglobinemia</strong></td><td>Normal</td><td>Sianosis abu-abu, darah <strong>cokelat gelap</strong></td><td>Normal</td><td>Takikardia</td><td><strong>SpO₂ tertahan ~85%</strong> (PaO₂ tinggi)</td><td><strong>Decon kulit + O₂ 100% + Methylene Blue IV</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="duels">
+      <article class="duel">
+        <span class="badge b-amber">DUEL 1 · PALING SERING TERTUKAR</span>
+        <h3>Antikolinergik vs Simpatomimetik</h3>
+        <p>Keduanya sama-sama <strong>agitasi, takikardia, panas, dan pupil midriasis</strong>. Cara membedakan dalam 3 detik: <strong>raba aksila &amp; dengarkan perut!</strong></p>
+        <p><strong>Aksila KERING + bising usus hilang + kandung kemih penuh</strong> = <strong>Antikolinergik</strong>.<br><strong>Aksila BASAH kuyup + bising usus normal</strong> = <strong>Simpatomimetik</strong>.</p>
+      </article>
+      <article class="duel">
+        <span class="badge b-sky">DUEL 2 · SAMA-SAMA PINPOINT</span>
+        <h3>Kolinergik vs Opioid</h3>
+        <p>Keduanya punya <strong>pupil pinpoint</strong> dan sesak/hipoksia. Bedanya mencolok: <strong>Kolinergik itu "banjir cairan"</strong> (air mata, ludah berbusa, bronchorrhea basah, keringat, diare, fasikulasi otot), sedangkan <strong>Opioid itu "tenang &amp; napas lambat"</strong> (koma, RR &lt;8x/m, tanpa banjir sekret).</p>
+      </article>
+      <article class="duel">
+        <span class="badge b-rose">DUEL 3 · SAMA-SAMA HIPOKSIA ANEH</span>
+        <h3>Sianida vs Methemoglobinemia</h3>
+        <p><strong>Sianida (kebakaran plastik):</strong> SpO₂ tampak 99% normal, darah vena <strong>merah terang</strong>, syok &amp; <strong>laktat &gt;10</strong> &rarr; <strong>Hydroxocobalamin</strong>.<br><strong>MetHb (anilin/nitrit):</strong> Sianosis tak mempan O₂, SpO₂ terkunci di <strong>~85%</strong> padahal PaO₂ tinggi, darah <strong>cokelat gelap</strong> &rarr; <strong>Methylene Blue</strong>.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- VIEW 3: FLASHCARDS -->
+  <section id="view-flashcard" class="hidden">
+    <div class="fc-wrap">
+      <div class="fc-prog"><i id="fc-fill"></i></div>
+      <div id="fc-stage"></div>
+      <div class="fc-actions">
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn" id="fc-prev">&larr; Sebelumnya</button>
+          <button type="button" class="btn" id="fc-next">Berikutnya &rarr;</button>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn amber" id="fc-again">Ulangi Lagi</button>
+          <button type="button" class="btn pri" id="fc-know">Paham &check;</button>
+        </div>
+      </div>
+      <p class="mono" style="text-align:center;font-size:11px;color:var(--dim);margin-top:10px">Pintasan: Spasi = balik kartu &middot; Panah Kiri/Kanan = pindah kartu</p>
+    </div>
+  </section>
+
+  <section class="bridge">
+    <div>
+      <h3>Sudah paham konsep dasar Toxidrome? Saatnya uji di praktik!</h3>
+      <p>Mulai dari <strong>Demo Pemula</strong> untuk latihan terarah, lalu tantang diri kamu di <strong>Simulasi Utama TOX-SIM</strong> (Mode Mystery).</p>
+    </div>
+    <div class="bridge-btns">
+      <a href="./Toxidrome%20ER_%20Booth%20PPDS%20Emergency%20Medicine%20CLAUDE.html" class="btn sky">Quiz: Toxidrome Demo Pemula &rarr;</a>
+      <a href="./tox_sim_disaster_toxicology_simulatorGemini.html" class="btn pri">Masuk Simulasi Utama TOX-SIM &rarr;</a>
+    </div>
+  </section>
+</div>
+
+<footer class="foot">
+  TOX-SIM // Review Materi Pengenalan Konsep Toxidrome &middot; Prodi Emergency Medicine UI &amp; IREM FKUI-RSCM
+</footer>
+
+<script>
+(() => {
+  const SYNDROMES = [
+    {
+      id: "chol", num: "01", name: "Cholinergic (Kolinergik)", short: "Banjir sekret + fasikulasi otot",
+      mnem: "Jembatan Keledai: SLUDGE / DUMBBELLS + Killer B's (Bronchorrhea, Bronchospasm, Bradycardia)",
+      desc: "Pestisida organofosfat/karbamat menghambat enzim asetilkolinesterase sehingga asetilkolin menumpuk di reseptor muskarinik (banjir cairan) dan nikotinik (fasikulasi & kelemahan otot).",
+      trap: "WAJIB HAZMAT DECON (lepas pakaian & bilas dengan APD) dulu agar tim IGD tidak ikut keracunan (secondary exposure)! Jangan pernah memberi physostigmine.",
+      triggers: ["<strong>Pestisida organofosfat &amp; karbamat</strong> (bau bawang putih khas)", "Gas saraf (sarin, VX)", "Jamur muskarinik tertentu"],
+      signs: ["<strong>Pupil pinpoint</strong> + lakrimasi &amp; hipersalivasi (busa mulut)", "<strong>Bronchorrhea masif</strong> (ronki basah difus) + bradikardia", "Diaforesis basah kuyup, hiperperistaltik/diare, <strong>fasikulasi otot</strong>"],
+      tx: ["<strong>1. Dekontaminasi eksternal</strong> + APD lengkap", "<strong>2. Oksigenasi &amp; airway</strong>", "<strong>3. Atropin IV titrasi berulang</strong> hingga sekret bronkus mengering (bukan target pupil!)", "<strong>4. Pralidoxime (2-PAM)</strong> IV sebelum terjadi <em>aging</em>"]
+    },
+    {
+      id: "anti", num: "02", name: "Anticholinergic", short: "Panas, merah, kering & delirium",
+      mnem: "Jembatan Keledai: Red as a beet · Dry as a bone · Hot as a hare · Blind as a bat · Mad as a hatter",
+      desc: "Blokade reseptor muskarinik sentral & perifer oleh antihistamin generasi-1 (CTM, difenhidramin), kecubung (Brugmansia/Datura), atau antidepresan trisiklik.",
+      trap: "Hindari antipsikotik (haloperidol) karena memperberat efek antikolinergik & QTc. Physostigmine BUKAN lini pertama — hanya opsional untuk kasus murni refrakter dengan QRS sempit (haram bila curiga TCA / QRS lebar / kejang!).",
+      triggers: ["<strong>Antihistamin generasi-1</strong> (CTM/klorfeniramin, difenhidramin)", "<strong>Tumbuhan kecubung</strong> (<em>Brugmansia / Datura</em>)", "Atropin, skopolamin, TCA"],
+      signs: ["Delirium agitatif, <strong>memetik-metik udara</strong> (<em>carphologia</em>)", "Wajah merah, demam, pupil <strong>midriasis</strong>", "Pembeda kunci: <strong>aksila KERING, bising usus hilang, retensi urin</strong>"],
+      tx: ["<strong>1. Benzodiazepin IV titrasi</strong> (lini pertama agitasi, takikardia &amp; kejang)", "<strong>2. Pendinginan aktif</strong> + monitor EKG (cek lebar QRS)", "<strong>3. Kateter urin</strong> (mengosongkan kandung kemih sering meredakan agitasi)", "<strong>4. Cek kadar parasetamol</strong> bila obat flu kombinasi"]
+    },
+    {
+      id: "symp", num: "03", name: "Sympathomimetic", short: "Badai katekolamin + keringat basah",
+      mnem: "Kunci Hafal: Mirip Antikolinergik, TAPI KULIT BASAH KUYUP (Diaforesis) + Pupil Masih Reaktif!",
+      desc: "Pelepasan masif katekolamin (norepinefrin, dopamin, epinefrin) memicu agitasi ekstrem, hipertensi berat, takikardia, dan hipertermia.",
+      trap: "HINDARI beta-blocker tunggal (terutama propranolol) sebagai lini pertama karena dapat memicu vasokonstriksi alfa tak terlawan (unopposed alpha stimulation) yang memperburuk hipertensi & iskemia koroner!",
+      triggers: ["<strong>Amfetamin / metamfetamin (sabu)</strong>, ekstasi (MDMA)", "<strong>Kokain</strong>", "Dekongestan / stimulan dosis berlebih"],
+      signs: ["Agitasi berat, paranoia, tremor, kejang", "Hipertensi berat, takikardia &gt;140x/m, <strong>hipertermia</strong>", "<strong>Diaforesis basah kuyup</strong> + pupil midriasis reaktif cahaya"],
+      tx: ["<strong>1. Benzodiazepin IV titrasi</strong> (lini pertama: aman menurunkan agitasi, HR, dan TD)", "<strong>2. Active cooling</strong> segera bila hipertermia berat", "<strong>3. Resusitasi cairan IV</strong> &amp; pantau CK (risiko rhabdomiolisis)"]
+    },
+    {
+      id: "opi", num: "04", name: "Opioid Toxidrome", short: "Triad koma + miosis + depresi napas",
+      mnem: "Triad Klasik Opioid: Koma/Somnolen + Pupil Pinpoint + Bradipnea (RR <12x/m)",
+      desc: "Stimulasi reseptor μ-opioid menekan pusat pernapasan di batang otak. Waspadai plester fentanyl transdermal yang absorpsinya melonjak bila terpapar panas (selimut hangat/demam).",
+      trap: "Pada pengguna opioid kronik/kanker, JANGAN langsung bolus nalokson besar (2 mg) agar tidak memicu withdrawal berat & krisis nyeri! Titrasi dosis kecil (0,04–0,1 mg) dengan target ventilasi adekuat, bukan sadar penuh.",
+      triggers: ["<strong>Plester fentanyl transdermal</strong>, morfin, tramadol, kodein", "Heroin, metadon"],
+      signs: ["Penurunan kesadaran / koma", "<strong>Pupil pinpoint</strong> (&lt;2 mm)", "<strong>Depresi napas berat</strong> (RR 4–8x/m, SpO₂ turun), bising usus turun"],
+      tx: ["<strong>1. Buka airway + ventilasi BVM O₂</strong> segera (prioritas #1!)", "<strong>2. Lepas SEMUA plester</strong> &amp; singkirkan sumber panas", "<strong>3. Nalokson IV titrasi kecil</strong> (0,04–0,1 mg tiap 2–3 menit)", "<strong>4. Infus nalokson &amp; observasi ≥24 jam</strong> untuk fentanyl transdermal (efek depot kulit)"]
+    },
+    {
+      id: "sed", num: "05", name: "Sedative-Hypnotic", short: "Depresi SSP tenang, vital relatif stabil",
+      mnem: "Kunci Hafal: 'Ngantuk Tenang' — Tanda Vital & Pupil Relatif Normal (bila tunggal)",
+      desc: "Peningkatan inhibisi GABA (benzodiazepin, barbiturat, zolpidem, etanol). Overdosis benzodiazepin tunggal jarang menyebabkan henti napas berat — bila depresi napas berat, cari ko-ingestan!",
+      trap: "JANGAN berikan Flumazenil secara rutin! Pada pengguna benzodiazepin kronik (atau ko-ingestan TCA/epilepsi), flumazenil dapat mencetuskan withdrawal akut dan status epileptikus refrakter yang fatal.",
+      triggers: ["<strong>Benzodiazepin</strong> (alprazolam, diazepam, lorazepam)", "Barbiturat, etanol, obat tidur non-benzo"],
+      signs: ["Somnolen hingga koma, bicara pelo (<em>slurred speech</em>), ataksia", "Pupil umumnya normal/sedang", "Tanda vital relatif stabil pada overdosis benzo murni"],
+      tx: ["<strong>1. Terapi utama SUPORTIF:</strong> proteksi airway, O₂ sesuai kebutuhan, monitor SpO₂/kapnografi", "<strong>2. Observasi minimal 6 jam</strong> sampai sadar penuh", "<strong>3. Cek parasetamol</strong> &amp; asesmen psikiatri sebelum pulang", "<strong>4. Flumazenil</strong> hanya <em>rescue</em> oversedasi prosedural pada pasien naif benzo"]
+    },
+    {
+      id: "cya", num: "06", name: "Cyanide Toxicity", short: "Kebakaran plastik, laktat >10 & syok",
+      mnem: "Kunci Hafal: Korban Kebakaran Plastik + Syok + SpO₂ 99% Menipu + Laktat >10 mmol/L!",
+      desc: "Gas HCN dari pembakaran plastik/poliuretan memblokade sitokrom c oksidase mitokondria. Sel tidak bisa memakai oksigen (hipoksia histotoksik) sehingga darah vena tetap penuh oksigen (merah terang).",
+      trap: "Jangan tertipu oleh SpO₂ 99%! Sianida membunuh dalam hitungan menit lewat asidosis laktat berat & henti jantung — segera beri Hydroxocobalamin tanpa menunggu kadar sianida darah.",
+      triggers: ["<strong>Inhalasi asap kebakaran</strong> plastik / busa / poliuretan", "Paparan garam sianida industri / laboratorium"],
+      signs: ["Koma mendadak, kejang, <strong>syok berat</strong>", "<strong>SpO₂ tampak normal (99%)</strong> &amp; darah vena <strong>merah terang</strong>", "Asidosis metabolik berat dengan <strong>laktat &gt;10 mmol/L</strong>"],
+      tx: ["<strong>1. Oksigen 100%</strong> (high-flow / intubasi)", "<strong>2. Antidotum spesifik: Hydroxocobalamin (Cyanokit) IV</strong> (mengikat sianida jadi vitamin B12 aman)", "<strong>3. Resusitasi hemodinamik</strong> &amp; pertimbangkan juga keracunan CO bersamaan"]
+    },
+    {
+      id: "methb", num: "07", name: "Methemoglobinemia", short: "Saturation gap ~85% & darah cokelat",
+      mnem: "Kunci Hafal: Sianosis Tak Mempan O₂ + SpO₂ Terkunci ~85% + Darah Cokelat Gelap!",
+      desc: "Zat pengoksidasi (anilin, nitrit, benzokain, dapson) mengubah besi hemoglobin Fe²⁺ menjadi Fe³⁺ (MetHb) yang tidak mampu mengikat dan melepas oksigen ke jaringan.",
+      trap: "Oksigen saja tidak cukup memperbaiki sianosis karena hemoglobinnya teroksidasi! Wajib dekontaminasi kulit (bila paparan anilin) dan berikan Methylene Blue IV.",
+      triggers: ["<strong>Tumpahan anilin / pewarna tekstil</strong>, nitrit/nitrat", "Anestesi topikal (benzokain/lidokain), dapson"],
+      signs: ["Sianosis sentral abu-abu kebiruan <strong>tidak membaik dengan O₂ 100%</strong>", "<strong>Saturation gap:</strong> SpO₂ tertahan ~85% padahal PaO₂ di AGD tinggi", "<strong>Darah berwarna cokelat gelap</strong> (chocolate-brown blood)"],
+      tx: ["<strong>1. Dekontaminasi kulit</strong> bila paparan topikal/industri", "<strong>2. Oksigen 100%</strong>", "<strong>3. Antidotum spesifik: Methylene Blue IV</strong> (mereduksi Fe³⁺ kembali ke Fe²⁺)"]
+    }
+  ];
+
+  const FLASHCARDS = [
+    { id: 1, tag: "Pembeda Kunci", q: "Pasien agitasi, panas, takikardia, pupil midriasis. Bagaimana membedakan Antikolinergik vs Simpatomimetik dalam 3 detik?", clue: "Raba 1 bagian tubuh + dengarkan 1 organ.", ans: "Raba AKSILA & dengarkan BISING USUS!", detail: "Antikolinergik = aksila KERING, bising usus menurun/ileus, retensi urin. Simpatomimetik = aksila BASAH kuyup (diaforesis), bising usus normal/meningkat." },
+    { id: 2, tag: "Cholinergic", q: "Pasien keracunan pestisida organofosfat pakaian basah datang dengan bronchorrhea. Apa langkah #1 sebelum periksa lebih jauh, dan apa target titrasi Atropin?", clue: "Ingat keselamatan staf IGD + Killer B's.", ans: "1) HAZMAT Decon + APD dulu; 2) Target Atropin adalah MENGERINGKAN sekret paru (bronchorrhea), bukan pupil!", detail: "Berikan Atropin IV berulang hingga ronki basah/sekret jalan napas kering, diikuti Pralidoxime (2-PAM) sebelum terjadi aging." },
+    { id: 3, tag: "Anticholinergic", q: "Apa terapi lini pertama yang paling aman untuk delirium antikolinergik (CTM / kecubung), dan kapan Physostigmine boleh dipertimbangkan?", clue: "Bukan antipsikotik, bukan physostigmine rutin.", ans: "Lini pertama: Benzodiazepin IV titrasi + pendinginan aktif + kateter urin.", detail: "Physostigmine hanya opsional untuk delirium antikolinergik murni refrakter dengan QRS SEMPIT, tanpa kejang, dan tanpa dugaan TCA." },
+    { id: 4, tag: "Sympathomimetic", q: "Mengapa beta-blocker non-selektif tunggal DIHINDARI pada badai simpatomimetik (kokain/amfetamin)?", clue: "Ingat reseptor alfa vs beta pembuluh darah.", ans: "Berisiko memicu unopposed alpha-adrenergic vasoconstriction (hipertensi memburuk & vasospasme koroner).", detail: "Gunakan Benzodiazepin IV titrasi sebagai lini pertama untuk menurunkan luaran simpatis sentral dengan aman + pendinginan aktif." },
+    { id: 5, tag: "Opioid", q: "Pasien kanker dengan 2 plester fentanyl di bawah selimut penghangat datang koma & RR 6x/m. Apa 3 langkah prioritas dan berapa target nalokson?", clue: "Jangan langsung bolus 2 mg!", ans: "1) Ventilasi BVM O₂; 2) Lepas SEMUA plester & sumber panas; 3) Titrasi nalokson dosis kecil (0,04–0,1 mg) dengan target VENTILASI ADEKUAT.", detail: "Target bukan sadar penuh agar tidak memicu withdrawal/krisis nyeri, dan wajib observasi/infus ≥24 jam karena efek depot kulit fentanyl." },
+    { id: 6, tag: "Sedative-Hypnotic", q: "Pasien pengguna alprazolam kronik datang somnolen (GCS 10, vital stabil). Bolehkah diberi Flumazenil agar cepat bangun?", clue: "Ini jebakan klasik di simulasi TOX-SIM Kasus 7!", ans: "TIDAK! Flumazenil pada pengguna benzodiazepin kronik dapat mencetuskan withdrawal akut dan status epileptikus refrakter.", detail: "Terapi utama overdosis benzodiazepin adalah suportif (airway, O₂ sesuai kebutuhan, monitor, observasi minimal 6 jam, cek parasetamol)." },
+    { id: 7, tag: "Cyanide", q: "Korban kebakaran pabrik plastik datang syok & koma, tapi SpO₂ 99%, darah vena merah terang, laktat 12,8 mmol/L. Apa diagnosis & antidotumnya?", clue: "Sel gagal memakai oksigen (hipoksia histotoksik).", ans: "Keracunan Sianida (HCN) — berikan O₂ 100% + Hydroxocobalamin (Cyanokit) IV!", detail: "Sianida menghambat sitokrom c oksidase mitokondria sehingga oksigen tidak terpakai oleh sel dan darah vena tetap merah terang." },
+    { id: 8, tag: "MetHb", q: "Pekerja terkena anilin datang sianosis abu-abu tak mempan O₂ NRM, SpO₂ tertahan 85% walau PaO₂ 215 mmHg, darah cokelat gelap. Apa diagnosis & terapinya?", clue: "Ingat 'saturation gap' & oksidasi Fe²⁺ → Fe³⁺.", ans: "Methemoglobinemia akut — dekontaminasi kulit + O₂ 100% + Methylene Blue IV!", detail: "Methylene Blue mereduksi besi hemoglobin Fe³⁺ (MetHb) kembali menjadi Fe²⁺ agar bisa mengikat oksigen lagi." },
+    { id: 9, tag: "Pembeda Pinpoint", q: "Dua toksidrom sama-sama menyebabkan pupil pinpoint. Sebutkan keduanya dan 1 pembeda tercepat!", clue: "Banjir sekret vs tenang bradipnea.", ans: "Kolinergik vs Opioid. Kolinergik 'banjir cairan' (SLUDGE, bronchorrhea, diaforesis, fasikulasi); Opioid 'tenang' (koma & RR sangat lambat).", detail: "Atropin untuk kolinergik; ventilasi BVM + nalokson titrasi untuk opioid." },
+    { id: 10, tag: "Anticholinergic", q: "Mengapa pemasangan kateter urin sering membuat pasien delirium antikolinergik jauh lebih tenang?", clue: "Ingat salah satu tanda klasik blokade muskarinik di pelvis.", ans: "Karena retensi urin akut (kandung kemih penuh & nyeri) adalah pemicu besar agitasi pada toksidrom antikolinergik!", detail: "Dekompresi kandung kemih dengan kateter + benzodiazepin IV adalah kombinasi sangat efektif." },
+    { id: 11, tag: "Sedative-Hypnotic", q: "Kapan Flumazenil sebenarnya memiliki tempat penggunaan yang aman di IGD?", clue: "Bukan pengguna kronik, bukan overdosis campuran.", ans: "Sebagai rescue pada oversedasi iatrogenik (mis. pasca-sedasi prosedural) pada pasien NAIF benzodiazepin tanpa risiko kejang/TCA.", detail: "Perhatikan juga durasi kerja flumazenil yang singkat sehingga tetap perlu pantau risiko resedasi." },
+    { id: 12, tag: "Prinsip Emas IGD", q: "Pada pasien overdosis obat bebas/kombinasi (mis. obat flu CTM atau overdosis disengaja), pemeriksaan lab tambahan apa yang hampir selalu wajib dicek?", clue: "Racun terselubung yang sering diam-diam merusak hati.", ans: "Kadar Parasetamol (Acetaminophen) + glukosa darah (GDS) & EKG 12 sadapan!", detail: "Banyak obat batuk-pilek/nyeri berbentuk kombinasi dengan parasetamol; GDS menyingkirkan hipoglikemia, dan EKG mendeteksi pelebaran QRS/QTc." }
+  ];
+
+  const $ = id => document.getElementById(id);
+  let activeId = "chol";
+  let fcIdx = 0;
+  let fcFlipped = false;
+  const fcMastered = new Set();
+
+  function switchView(v) {
+    document.querySelectorAll(".vtab").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+    $("view-explore").classList.toggle("hidden", v !== "explore");
+    $("view-compare").classList.toggle("hidden", v !== "compare");
+    $("view-flashcard").classList.toggle("hidden", v !== "flashcard");
+  }
+  document.querySelectorAll(".vtab").forEach(b => b.onclick = () => switchView(b.dataset.view));
+
+  function renderNav() {
+    $("tox-nav").innerHTML = SYNDROMES.map(s => `
+      <button type="button" class="tbtn ${s.id === activeId ? "active" : ""}" data-id="${s.id}">
+        <span class="tbtn-k">SINDROM ${s.num}</span>
+        <strong>${s.name}</strong>
+        <small>${s.short}</small>
+      </button>
+    `).join("");
+  }
+
+  function renderBoard() {
+    const s = SYNDROMES.find(x => x.id === activeId);
+    $("tox-board").innerHTML = `
+      <div class="d-hero">
+        <div>
+          <span class="badge b-sky">TOKSIDROM ${s.num} / 07</span>
+          <h2 class="d-title">${s.name}</h2>
+          <p style="font-size:14px;color:#cbd5e1;line-height:1.6">${s.desc}</p>
+          <div class="d-mnem">${s.mnem}</div>
+        </div>
+        <div class="trap-box">
+          <div class="trap-hd">Jebakan Klinis / Yang Jangan Dilakukan</div>
+          <p>${s.trap}</p>
+        </div>
+      </div>
+      <div class="cards-3">
+        <article class="scard">
+          <div class="scard-hd c1"><h3>Penyebab / Agen Klasik</h3><span class="badge b-sky">Etiologi</span></div>
+          <div class="scard-body"><ul class="slist">${s.triggers.map(x => `<li>${x}</li>`).join("")}</ul></div>
+        </article>
+        <article class="scard">
+          <div class="scard-hd c2"><h3>Tanda Bedside Khas</h3><span class="badge b-amber">Kenali Cepat</span></div>
+          <div class="scard-body"><ul class="slist amber">${s.signs.map(x => `<li>${x}</li>`).join("")}</ul></div>
+        </article>
+        <article class="scard">
+          <div class="scard-hd c3"><h3>Resusitasi &amp; Antidotum</h3><span class="badge b-ok">Tindakan</span></div>
+          <div class="scard-body"><ul class="slist ok">${s.tx.map(x => `<li>${x}</li>`).join("")}</ul></div>
+        </article>
+      </div>
+    `;
+  }
+
+  $("tox-nav").addEventListener("click", e => {
+    const b = e.target.closest(".tbtn");
+    if (!b) return;
+    activeId = b.dataset.id;
+    renderNav();
+    renderBoard();
+  });
+
+  function renderFc() {
+    $("hud-fc").textContent = `${fcMastered.size} / ${FLASHCARDS.length}`;
+    $("fc-fill").style.width = `${(fcMastered.size / FLASHCARDS.length) * 100}%`;
+    const c = FLASHCARDS[fcIdx];
+    const ok = fcMastered.has(c.id);
+    $("fc-stage").innerHTML = `
+      <div class="flashcard ${fcFlipped ? "flipped" : ""}" id="fc-card" role="button" tabindex="0">
+        <div class="fc-top">
+          <div style="display:flex;gap:7px;flex-wrap:wrap">
+            <span class="badge b-sky">${c.tag}</span>
+            <span class="badge ${fcFlipped ? "b-ok" : "b-amber"}">${fcFlipped ? "JAWABAN & KONSEP" : "PERTANYAAN RECALL"}</span>
+            ${ok ? '<span class="badge b-ok">Dikuasai &check;</span>' : ""}
+          </div>
+          <span class="mono" style="font-size:12px;color:var(--mute)">Kartu ${fcIdx + 1} / ${FLASHCARDS.length}</span>
+        </div>
+        <div>
+          ${!fcFlipped
+            ? `<div class="fc-q">${c.q}</div><p class="fc-clue">${c.clue}</p>`
+            : `<div class="fc-ans">${c.ans}</div><p class="fc-detail">${c.detail}</p>`
+          }
+        </div>
+        <div class="fc-foot">
+          <span>${fcFlipped ? "Klik kartu untuk kembali ke pertanyaan" : "Klik kartu (atau Spasi) untuk lihat jawaban"}</span>
+          <span>${fcMastered.size}/${FLASHCARDS.length} dikuasai</span>
+        </div>
+      </div>
+    `;
+    const flip = () => { fcFlipped = !fcFlipped; renderFc(); };
+    $("fc-card").onclick = flip;
+    $("fc-card").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } };
+    $("fc-prev").disabled = fcIdx === 0;
+    $("fc-next").disabled = fcIdx === FLASHCARDS.length - 1;
+  }
+
+  $("fc-prev").onclick = () => { if (fcIdx > 0) { fcIdx--; fcFlipped = false; renderFc(); } };
+  $("fc-next").onclick = () => { if (fcIdx < FLASHCARDS.length - 1) { fcIdx++; fcFlipped = false; renderFc(); } };
+  $("fc-know").onclick = () => { fcMastered.add(FLASHCARDS[fcIdx].id); if (fcIdx < FLASHCARDS.length - 1) { fcIdx++; fcFlipped = false; } else fcFlipped = true; renderFc(); };
+  $("fc-again").onclick = () => { fcMastered.delete(FLASHCARDS[fcIdx].id); if (fcIdx < FLASHCARDS.length - 1) { fcIdx++; fcFlipped = false; } else fcFlipped = false; renderFc(); };
+  document.addEventListener("keydown", e => {
+    if ($("view-flashcard").classList.contains("hidden")) return;
+    if (e.code === "Space" && document.activeElement !== $("fc-card")) { e.preventDefault(); fcFlipped = !fcFlipped; renderFc(); }
+    else if (e.key === "ArrowRight" && fcIdx < FLASHCARDS.length - 1) { fcIdx++; fcFlipped = false; renderFc(); }
+    else if (e.key === "ArrowLeft" && fcIdx > 0) { fcIdx--; fcFlipped = false; renderFc(); }
+  });
+
+  const qTab = new URLSearchParams(location.search).get("tab");
+  if (qTab && ["explore", "compare", "flashcard"].includes(qTab)) switchView(qTab);
+  renderNav(); renderBoard(); renderFc();
+})();
+</script>
+</body>
+</html>

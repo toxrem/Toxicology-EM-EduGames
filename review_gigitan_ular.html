@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TOX-SIM // Review Materi: Gigitan Ular Berbisa (Kemenkes RI 2023)</title>
+<meta name="description" content="Panduan belajar kilat gigitan ular berbisa Indonesia berdasarkan Pedoman Kemenkes RI 2023 (Bab 2–4): 5 sindrom klinis, RPP & 20WBCT, 8 antivenom, P3K, venom oftalmia, dan flashcard." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #050914; --bg-deep: #04070e; --card: #0f172a; --elev: #131c31; --hover: #1b2640;
+  --ink: #e2e8f0; --ink-strong: #ffffff; --mute: #94a3b8; --dim: #64748b;
+  --line: rgba(148, 163, 184, 0.16); --line-strong: rgba(56, 189, 248, 0.42);
+  --sky: #38bdf8; --sky-bg: rgba(56, 189, 248, 0.13);
+  --ok: #10b981; --ok-hi: #34d399; --ok-bg: rgba(16, 185, 129, 0.14);
+  --amber: #f59e0b; --amber-hi: #fbbf24; --amber-bg: rgba(245, 158, 11, 0.14);
+  --rose: #f43f5e; --rose-hi: #fb7185; --rose-bg: rgba(244, 63, 94, 0.14);
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html, body {
+  margin: 0; min-height: 100vh; background-color: var(--bg);
+  background-image:
+    radial-gradient(860px 460px at 10% 0%, rgba(16, 185, 129, 0.08), transparent 62%),
+    radial-gradient(760px 460px at 92% 100%, rgba(56, 189, 248, 0.08), transparent 60%);
+  background-attachment: fixed; color: var(--ink); font: 15px/1.6 var(--font-sans);
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+::selection { background: var(--ok); color: #020617; }
+h1, h2, h3, h4, p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.hidden { display: none !important; }
+.shell { max-width: 1200px; margin: 0 auto; padding: 18px clamp(14px, 3vw, 26px) 44px; }
+
+.hud-bar {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px 18px;
+  background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 16px; padding: 12px 18px; backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+.hud-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.back-link {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 10px;
+  background: var(--elev); border: 1px solid var(--line); color: var(--mute);
+  font-family: var(--font-mono); font-size: 12px; font-weight: 600; transition: all 0.16s ease; white-space: nowrap;
+}
+.back-link:hover { color: #fff; border-color: var(--line-strong); background: var(--hover); }
+.logos { display: flex; align-items: center; gap: 8px; }
+.chip { background: #fff; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.chip.irem { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; }
+.chip.irem img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.34); display: block; }
+.chip.em { height: 40px; border-radius: 10px; padding: 4px 8px; }
+.chip.em img { height: 30px; width: auto; object-fit: contain; display: block; }
+.brand { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
+.brand h1 { font-size: clamp(14px, 1.55vw, 17px); font-weight: 800; letter-spacing: 0.02em; color: #fff; }
+.brand-sub { font-family: var(--font-mono); font-size: 10.5px; color: var(--ok-hi); text-transform: uppercase; letter-spacing: 0.04em; }
+.stat-pill { background: var(--elev); border: 1px solid var(--line); border-radius: 10px; padding: 5px 11px; display: flex; flex-direction: column; min-width: 86px; }
+.stat-pill span { font-family: var(--font-mono); font-size: 9.5px; color: var(--mute); text-transform: uppercase; }
+.stat-pill strong { font-family: var(--font-mono); font-size: 13.5px; color: var(--ok-hi); }
+@media (max-width: 960px) { .hud-bar { grid-template-columns: 1fr; justify-items: center; padding: 14px; } .hud-left { justify-content: center; } }
+
+.intro-strip {
+  margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  background: rgba(15, 23, 42, 0.8); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px;
+}
+.intro-copy { max-width: 66ch; font-size: 13px; color: #cbd5e1; line-height: 1.5; }
+.intro-copy strong { color: #fff; }
+.view-tabs { display: inline-flex; background: var(--bg-deep); border: 1px solid var(--line); border-radius: 11px; padding: 4px; gap: 4px; flex-wrap: wrap; }
+.vtab {
+  border: none; background: transparent; color: var(--mute); font-size: 12.5px; font-weight: 700;
+  padding: 8px 14px; border-radius: 8px; display: inline-flex; align-items: center; gap: 7px; transition: all 0.16s ease;
+}
+.vtab:hover { color: #fff; background: rgba(148, 163, 184, 0.08); }
+.vtab.active { background: var(--ok); color: #020617; }
+.vtab .cnt { font-family: var(--font-mono); font-size: 10.5px; padding: 1px 6px; border-radius: 999px; background: rgba(15, 23, 42, 0.22); }
+.vtab:not(.active) .cnt { background: var(--elev); color: var(--ok-hi); }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono);
+  font-size: 10.5px; font-weight: 700; padding: 2.5px 8px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--elev); color: #cbd5e1; white-space: nowrap;
+}
+.badge.b-sky { background: var(--sky-bg); color: var(--sky); border-color: rgba(56, 189, 248, 0.3); }
+.badge.b-ok { background: var(--ok-bg); color: var(--ok-hi); border-color: rgba(16, 185, 129, 0.32); }
+.badge.b-amber { background: var(--amber-bg); color: var(--amber-hi); border-color: rgba(245, 158, 11, 0.34); }
+.badge.b-rose { background: var(--rose-bg); color: var(--rose-hi); border-color: rgba(244, 63, 94, 0.34); }
+
+/* VIEW 1: 5 CLINICAL SYNDROMES */
+.syn-nav { margin-top: 14px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; }
+@media (max-width: 980px) { .syn-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .syn-nav { grid-template-columns: 1fr; } }
+.sbtn {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px;
+  text-align: left; display: flex; flex-direction: column; gap: 4px; transition: all 0.16s ease;
+}
+.sbtn:hover { border-color: var(--line-strong); background: var(--elev); }
+.sbtn.active { background: linear-gradient(140deg, rgba(16, 185, 129, 0.16), rgba(15, 23, 42, 0.96)); border-color: var(--ok); }
+.sbtn-k { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--ok-hi); }
+.sbtn strong { font-size: 13px; color: #fff; line-height: 1.25; }
+.sbtn small { font-size: 11px; color: var(--mute); }
+
+.board { margin-top: 14px; display: grid; gap: 14px; }
+.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
+.three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 960px) { .three-col { grid-template-columns: 1fr; } }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.card-hd { padding: 12px 16px; border-bottom: 1px solid var(--line); background: rgba(19, 28, 49, 0.58); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.card-hd h3 { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--sky); }
+.card-hd.ok h3 { color: var(--ok-hi); }
+.card-hd.amber h3 { color: var(--amber-hi); }
+.card-hd.rose h3 { color: var(--rose-hi); }
+.card-body { padding: 16px; }
+
+.slist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.slist li { position: relative; padding-left: 14px; font-size: 13.5px; line-height: 1.55; color: #cbd5e1; }
+.slist li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--sky); }
+.slist.ok li::before { background: var(--ok); }
+.slist.rose li::before { background: var(--rose); }
+.slist.amber li::before { background: var(--amber); }
+.slist li strong { color: #fff; }
+
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th, td { padding: 10px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.12); text-align: left; vertical-align: top; }
+th { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; color: var(--sky); background: rgba(11, 17, 32, 0.85); white-space: nowrap; }
+tbody tr:hover { background: rgba(56, 189, 248, 0.05); }
+
+/* FLASHCARD */
+.fc-wrap { margin-top: 16px; max-width: 820px; margin-left: auto; margin-right: auto; }
+.fc-prog { height: 6px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+.fc-prog i { display: block; height: 100%; background: linear-gradient(90deg, var(--sky), var(--ok)); width: 0; transition: width 0.3s ease; }
+.flashcard {
+  width: 100%; min-height: 290px; background: linear-gradient(160deg, rgba(16, 26, 48, 0.96), rgba(10, 17, 32, 0.98));
+  border: 1px solid rgba(56, 189, 248, 0.34); border-radius: 20px; padding: clamp(22px, 3vw, 32px);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5); cursor: pointer;
+}
+.flashcard.flipped { background: linear-gradient(160deg, rgba(12, 34, 34, 0.96), rgba(10, 17, 32, 0.98)); border-color: rgba(16, 185, 129, 0.5); }
+.fc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.fc-q { font-size: clamp(18px, 2.3vw, 22px); font-weight: 800; color: #fff; line-height: 1.38; }
+.fc-clue { font-size: 14px; color: var(--mute); margin-top: 8px; }
+.fc-ans { font-size: 16px; font-weight: 700; color: var(--ok-hi); line-height: 1.5; margin-bottom: 10px; }
+.fc-detail { font-size: 14px; color: #e2e8f0; line-height: 1.6; }
+.fc-foot { display: flex; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 11.5px; color: var(--mute); }
+.fc-actions { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  border: 1px solid var(--line); background: var(--elev); color: var(--ink);
+  border-radius: 11px; padding: 10px 16px; min-height: 42px; font-size: 13.5px; font-weight: 600; transition: all 0.16s ease;
+}
+.btn:hover:not(:disabled) { border-color: var(--line-strong); background: var(--hover); color: #fff; }
+.btn:disabled { opacity: 0.42; cursor: not-allowed; }
+.btn.pri { background: var(--ok); border-color: var(--ok); color: #020617; font-weight: 700; }
+.btn.pri:hover { background: var(--ok-hi); border-color: var(--ok-hi); color: #020617; }
+.btn.sky { background: var(--sky); border-color: var(--sky); color: #020617; font-weight: 700; }
+.btn.sky:hover { background: #7dd3fc; border-color: #7dd3fc; color: #020617; }
+.btn.amber { background: var(--amber-bg); border-color: rgba(245, 158, 11, 0.4); color: var(--amber-hi); }
+
+.bridge {
+  margin-top: 24px; background: linear-gradient(145deg, rgba(16, 26, 48, 0.92), rgba(10, 17, 32, 0.96));
+  border: 1px solid rgba(16, 185, 129, 0.34); border-radius: 16px; padding: 18px 20px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+}
+.bridge h3 { font-size: 16px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+.bridge p { font-size: 13px; color: var(--mute); max-width: 58ch; }
+.bridge-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.foot { max-width: 1200px; margin: 0 auto; padding: 16px clamp(14px, 3vw, 26px) 28px; border-top: 1px solid rgba(148, 163, 184, 0.12); text-align: center; color: var(--dim); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="hud-bar">
+    <div class="hud-left">
+      <a href="./review_quiz.html" class="back-link">&larr; Review &amp; Quiz</a>
+      <div class="logos">
+        <span class="chip irem"><img src="./logoIREM.jpg" alt="Logo IREM FKUI-RSCM" /></span>
+        <span class="chip em"><img src="./logoPRODI.jpg" alt="Logo Emergency Medicine UI" /></span>
+      </div>
+    </div>
+    <div class="brand">
+      <h1>REVIEW MATERI // GIGITAN ULAR BERBISA INDONESIA</h1>
+      <div class="brand-sub">Pedoman Kemenkes RI 2023 (Bab 2&ndash;4) &middot; 5 Sindrom Klinis, 20WBCT &amp; 8 Antivenom</div>
+    </div>
+    <div class="stat-pill">
+      <span>Flashcard</span>
+      <strong id="hud-fc">0 / 12</strong>
+    </div>
+  </header>
+
+  <div class="intro-strip">
+    <p class="intro-copy">
+      <strong>Ringkasan klinis IGD sebelum kuis kasus ular:</strong> Mengenal luka gigitan berbisa vs tidak berbisa, <strong>5 Sindrom Klinis WHO/Kemenkes</strong>, P3K imobilisasi vs tindakan terlarang, pemeriksaan <strong>RPP &amp; 20WBCT</strong>, dan <strong>8 antivenom</strong> (jangan salah anggap SABU/Biosave untuk semua ular!).
+    </p>
+    <nav class="view-tabs" role="tablist">
+      <button type="button" class="vtab active" data-view="syndromes" role="tab">1. 5 Sindrom &amp; Identifikasi <span class="cnt">5</span></button>
+      <button type="button" class="vtab" data-view="tx" role="tab">2. P3K, 20WBCT &amp; 8 Antivenom <span class="cnt">8</span></button>
+      <button type="button" class="vtab" data-view="flashcard" role="tab">3. Flashcard Kilat <span class="cnt">12</span></button>
+    </nav>
+  </div>
+
+  <!-- VIEW 1: 5 SYNDROMES & IDENTIFICATION -->
+  <section id="view-syndromes">
+    <div class="syn-nav" id="syn-nav"></div>
+    <div class="board" id="syn-board"></div>
+
+    <div class="two-col" style="margin-top:14px">
+      <article class="card">
+        <div class="card-hd"><h3>Membedakan Luka Gigitan &amp; Toksin Neurotoksin</h3><span class="badge b-sky">Bab 2 · hlm. 41–44</span></div>
+        <div class="card-body">
+          <ul class="slist">
+            <li><strong>Ular Berbisa:</strong> Luka tusukan taring (<em>vulnus ictum</em>), jumlah bisa 1 sampai &gt;7 tusukan (variasi taring/mengunyah).</li>
+            <li><strong>Ular Tidak Berbisa:</strong> Luka robekan / babras (<em>vulnus abrasio</em>) berbentuk lengkungan gigi halus.</li>
+            <li><strong>Neurotoksin Postsinaps (α):</strong> Mis. kobra (<em>cobrotoxin</em>) &mdash; mengikat reseptor ACh di motor endplate (lebih responsif terhadap antikolinesterase).</li>
+            <li><strong>Neurotoksin Presinaps (β):</strong> Mis. <strong><em>Bungarus candidus</em> (weling)</strong> &mdash; merusak ujung terminal akson; butuh dukungan <strong>ventilator ICU</strong> sampai regenerasi ujung saraf!</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-hd amber"><h3>Tabel Efek Lokal Khas per Spesies (Suda, 2017)</h3><span class="badge b-amber">hlm. 44–46</span></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Pola Efek Lokal</th><th>Spesies Ular Khas</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Minimal / tidak ada (<em>dry bite</em>)</strong></td><td><em>Bungarus</em> (weling, welang), <em>Rhabdophis</em> (picung)</td></tr>
+              <tr><td><strong>Nyeri ringan &amp; bengkak</strong></td><td>Russell's viper (<em>Daboia siamensis</em>)</td></tr>
+              <tr><td><strong>Nyeri berat, bengkak, merah, hangat, nekrosis</strong></td><td>Kobra (<em>Naja</em>) &amp; King Cobra</td></tr>
+              <tr><td><strong>Banyak blister hemoragik + ekimosis</strong></td><td>Ular tanah (<em>Calloselasma rhodostoma</em>)</td></tr>
+              <tr><td><strong>Bengkak nyata, sedikit blister, limfangitis</strong></td><td>Green pit viper (<em>Trimeresurus albolabris</em>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- VIEW 2: P3K, 20WBCT, COMPARTMENT, VENOM OPHTHALMIA & 8 ANTIVENOMS -->
+  <section id="view-tx" class="hidden">
+    <div class="two-col" style="margin-top:14px">
+      <article class="card">
+        <div class="card-hd ok"><h3>P3K yang Direkomendasikan (Bab 3 · hlm. 48–52)</h3><span class="badge b-ok">LAKUKAN</span></div>
+        <div class="card-body">
+          <ul class="slist ok">
+            <li><strong>Imobilisasi (Splint / Sling):</strong> Buat ekstremitas tidak bergerak dengan bidai rigid (kayu/bambu/kardus) &amp; mitella. Kontraksi otot mempercepat penyerapan venom!</li>
+            <li><strong>Elapid (Kobra, Weling, Ular Laut):</strong> Sangat dianjurkan <strong>PBI</strong> (<em>Pressure Bandage Immobilization</em> dengan <em>elastic bandage</em> + bidai).</li>
+            <li><strong>Daboia (Russell's Viper):</strong> Imobilisasi dengan <em>pad pressure</em> + <em>elastic bandage</em> + spalk.</li>
+            <li><strong>Rapid Transportation (PSC 119):</strong> Bawa segera ke fasyankes dengan seminimal mungkin gerakan pasien.</li>
+            <li><strong>Observasi Asimtomatik:</strong> <strong>24&ndash;48 jam</strong> (Elapid &amp; Russell's viper wajib rawat inap observasi ketat minimal 24 jam dengan alat intubasi siap!).</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-hd rose"><h3>Tindakan P3K yang DILARANG Tegas</h3><span class="badge b-rose">JANGAN DILAKUKAN</span></div>
+        <div class="card-body">
+          <ul class="slist rose">
+            <li><strong>JANGAN mengikat ketat / torniket arteri</strong> (memperberat iskemia &amp; nekrosis jaringan).</li>
+            <li><strong>JANGAN menyayat, menusuk jarum, atau menyedot darah</strong> dari luka gigitan.</li>
+            <li><strong>JANGAN memijat</strong> ekstremitas (mempercepat penyebaran bisa ke sirkulasi sistemik).</li>
+            <li><strong>JANGAN mengompres dengan es</strong>, memberi batu hitam, kejutan listrik, bahan kimia, atau ramuan herbal/tanah.</li>
+            <li><strong>JANGAN fasiotomi profilaksis</strong> tanpa konfirmasi sindrom kompartemen &amp; koreksi koagulopati!</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <div class="three-col" style="margin-top:14px">
+      <article class="card">
+        <div class="card-hd"><h3>RPP &amp; 20WBCT (Bab 4 · hlm. 61)</h3><span class="badge b-sky">Diagnostik</span></div>
+        <div class="card-body">
+          <ul class="slist">
+            <li><strong>RPP (Rapid Proximal Progressive):</strong> Ukur batas proksimal bengkak tiap 2 jam. Jika meningkat <strong>&ge;2&times; lipat</strong> dalam 2 jam &rarr; segera beri antivenom.</li>
+            <li><strong>20WBCT:</strong> Ambil <strong>2 cc darah</strong> ke botol kaca bersih &amp; kering, diamkan <strong>20 menit</strong>. Jika <strong>encer / tidak membeku</strong> &rarr; koagulopati sistemik (VICC) &rarr; indikasi absolut <strong>antivenom IV</strong> (ulang tiap 6 jam!).</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-hd amber"><h3>Sindrom Kompartemen &amp; Luka</h3><span class="badge b-amber">hlm. 59–62</span></div>
+        <div class="card-body">
+          <ul class="slist amber">
+            <li><strong>Indikasi Fasiotomi:</strong> Hanya jika <strong>delta pressure (TD Diastolik &minus; IP) &lt; 30 mmHg</strong>.</li>
+            <li><strong>USG Bedside (Ho, 2018):</strong> <em>Cobblestone-like appearance</em>, DRAF (<em>Diastolic Retrograde Arterial Flow</em>), dan RPP.</li>
+            <li><strong>Perawatan Luka:</strong> Kobra (debridemen bedah + <em>modern dressing</em>); Viper (rawat seperti luka bakar, aspirasi blister, <em>modern dressing</em>).</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-hd rose"><h3>Venom Oftalmia (Semburan Kobra)</h3><span class="badge b-rose">hlm. 58–59</span></div>
+        <div class="card-body">
+          <ul class="slist rose">
+            <li><strong>Irigasi masif segera:</strong> RL atau NaCl 0,9% sebanyak <strong>3&ndash;6 liter</strong>!</li>
+            <li><strong>Tetes mata:</strong> Tetrakain 0,5% / adrenalin (nyeri), antibiotika tetes mata, sikloplegik topikal, dan <strong>konsul Sp.M</strong> bila curiga ulkus/abrasi kornea.</li>
+            <li><strong>PENTING:</strong> <strong>TIDAK dibutuhkan</strong> pemberian antibisa ular (SABU/Biosave)!</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="card-hd">
+        <h3>8 Jenis Antivenom Ular dalam Pedoman Kemenkes RI 2023 (hlm. 53&ndash;56)</h3>
+        <span class="badge b-amber">Biosave HANYA 3 Spesies!</span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Antivenom</th><th>Cakupan Spesies</th><th>Dosis Awal</th><th>Sediaan &amp; Penyimpanan</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">1</td><td><strong>Biosave (SABU RI)</strong></td><td><strong>Hanya 3 spesies:</strong> <em>C. rhodostoma</em> (ular tanah), <em>B. fasciatus</em> (welang), <em>N. sputatrix</em> (kobra jawa)</td><td>2 vial dalam RL/NaCl (habis 5&ndash;6 jam; ulang tiap 6 jam)</td><td>Liquid, 4&ndash;8 &deg;C (exp 2 th). Siapkan adrenalin bila anafilaksis!</td></tr>
+            <tr><td class="mono">2</td><td><strong>King Cobra Monovalen</strong></td><td><em>Ophiophagus hannah</em> (King Cobra)</td><td>10 vial (10 mg/vial) dalam 500 cc cairan</td><td>Powder, 25&ndash;29 &deg;C (exp 5 th)</td></tr>
+            <tr><td class="mono">3</td><td><strong>Green Pit Viper (GPVAV)</strong></td><td>Ular hijau / <em>Trimeresurus spp.</em> (bukan Biosave!)</td><td>3&ndash;5 vial (10 mg/vial) dalam cairan infus</td><td>Powder, 25&ndash;29 &deg;C (exp 5 th)</td></tr>
+            <tr><td class="mono">4</td><td><strong>Daboia siamensis</strong></td><td>Russell's viper / Bandotan puspo (<em>Daboia siamensis</em>)</td><td>3&ndash;5 vial (10 mg/vial) dalam cairan infus</td><td>Powder, 25&ndash;29 &deg;C (exp 5 th)</td></tr>
+            <tr><td class="mono">5</td><td><strong>Neuropolivalen Thailand</strong></td><td>King Cobra, Weling (<em>B. candidus</em>), Welang, Kobra (<em>N. kaouthia</em>)</td><td>10 vial (10 mg/vial)</td><td>Powder, 25&ndash;29 &deg;C (exp 5 th)</td></tr>
+            <tr><td class="mono">6</td><td><strong>Hematopolivalen Thailand</strong></td><td><em>C. rhodostoma</em>, <em>T. albolabris</em>, <em>Daboia siamensis</em></td><td>3 vial (10 mg/vial) dalam 500 cc cairan</td><td>Powder, 25&ndash;29 &deg;C (exp 5 th)</td></tr>
+            <tr><td class="mono">7</td><td><strong>Neuropolivalen Australia</strong></td><td>Elapid Papua &amp; Australia (Black, Tiger, Brown, Taipan, Death adder)</td><td>1&ndash;3 vial (50 cc/vial)</td><td>Liquid, 4&ndash;8 &deg;C (exp 2 th)</td></tr>
+            <tr><td class="mono">8</td><td><strong>Sea Snake Antivenom</strong></td><td>Ular laut (<em>Hydrophiinae / Laticauda</em>)</td><td>1&ndash;10 vial (1000 U/vial)</td><td>Liquid, 4&ndash;8 &deg;C (exp 2 th)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: FLASHCARDS -->
+  <section id="view-flashcard" class="hidden">
+    <div class="fc-wrap">
+      <div class="fc-prog"><i id="fc-fill"></i></div>
+      <div id="fc-stage"></div>
+      <div class="fc-actions">
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn" id="fc-prev">&larr; Sebelumnya</button>
+          <button type="button" class="btn" id="fc-next">Berikutnya &rarr;</button>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn amber" id="fc-again">Ulangi Lagi</button>
+          <button type="button" class="btn pri" id="fc-know">Paham &check;</button>
+        </div>
+      </div>
+      <p class="mono" style="text-align:center;font-size:11px;color:var(--dim);margin-top:10px">Pintasan: Spasi = balik kartu &middot; Panah Kiri/Kanan = pindah kartu</p>
+    </div>
+  </section>
+
+  <section class="bridge">
+    <div>
+      <h3>Siap uji kemampuan kasus Gigitan Ular (by dr. Ghanz)?</h3>
+      <p>Langsung praktikkan kasus <strong>Ular Tanah</strong>, <strong>Ular Weling</strong>, <strong>Viper Pohon Hijau</strong>, dan <strong>Ular Laut</strong> di kuis &amp; simulasi dr. Ghanz!</p>
+    </div>
+    <div class="bridge-btns">
+      <a href="./Kuis%20Kasus%20Gigitan%20dan%20Racun_V3.html?case=hijau" class="btn pri">Kuis Kasus Ular (v3) &rarr;</a>
+      <a href="./simulasi_game_igd_toksikologi_v7.html?case=1" class="btn sky">Simulasi IGD Ular (v7) &rarr;</a>
+    </div>
+  </section>
+</div>
+
+<footer class="foot">
+  TOX-SIM // Review Materi Gigitan Ular &middot; Sumber: Buku Pedoman Kemenkes RI 2023 (Bab 2&ndash;4)
+</footer>
+
+<script>
+(() => {
+  const SYNDROMES = [
+    {
+      num: "1", title: "Sindrom Klinis 1", short: "Lokal (bengkak) + Perdarahan",
+      species: "Semua famili Viper (mis. Calloselasma rhodostoma / ular tanah, Trimeresurus albolabris / viper pohon hijau)",
+      clinic: ["Pembengkakan progresif lokal, nyeri berdenyut, ekimosis, dan blister hemoragik (banyak pada ular tanah; limfangitis & sedikit blister pada green pit viper).", "Perdarahan sistemik (gusi, epistaksis, luka merembes) + koagulopati (VICC): 20WBCT tidak membeku, trombosit turun, PT/APTT/INR memanjang."],
+      action: ["Imobilisasi bidai posisi fungsional (tanpa torniket/insisi), lepas cincin, tandai batas edema (RPP tiap 2 jam), analgesik non-NSAID.", "Antivenom sesuai spesies: <strong>Biosave</strong> untuk <em>C. rhodostoma</em>; <strong>Green Pit Viper Antivenom 3–5 vial</strong> untuk <em>T. albolabris</em> (bukan Biosave!). Ulang 20WBCT 6 jam pasca-dosis awal; cek pembekuan harian ±3 hari."]
+    },
+    {
+      num: "2", title: "Sindrom Klinis 2", short: "Lokal + Perdarahan + Gagal Ginjal Akut",
+      species: "Russell's viper / Bandotan puspo (Daboia siamensis)",
+      clinic: ["Nyeri ringan dan bengkak lokal + koagulopati/DIC + <strong>gagal ginjal akut (AKI)</strong>.", "Kadang disertai perdarahan konjungtiva, <em>low back pain</em> (iskemia renal akut), dan <em>acute pituitary insufficiency</em>."],
+      action: ["P3K khusus Daboia: imobilisasi dengan <em>pad pressure</em> + <em>elastic bandage</em> + spalk.", "Rawat inap observasi ketat walaupun tanpa gejala awal; pantau koagulasi, hidrasi, dan pencatatan produksi urin; antivenom spesifik <strong>Daboia siamensis (3–5 vial)</strong> atau Hematopolivalen Thailand."]
+    },
+    {
+      num: "3", title: "Sindrom Klinis 3", short: "Lokal Berat/Nekrosis + Paralisis",
+      species: "Kobra (Naja sputatrix) & King Cobra (Ophiophagus hannah)",
+      clinic: ["Luka lokal nyeri berat, bengkak, merah, hangat, cepat menjadi <strong>nekrosis</strong>.", "Diikuti paralisis neurotoksik (ptosis, oftalmoplegia, disfagia, gagal napas) dengan onset rata-rata 5 jam (0,5–16 jam)."],
+      action: ["PBI (<em>elastic bandage</em> + bidai), siapkan intubasi/ventilator, antikolinesterase (neostigmin 1–2 mg IV pelan + siaga atropin) dapat membantu pada neurotoksin postsinaps.", "Antivenom: <strong>Biosave</strong> untuk <em>N. sputatrix</em>; <strong>King Cobra Monovalen (10 vial)</strong> untuk <em>O. hannah</em>. Nekrosis ditangani debridemen bedah + <em>modern dressing</em>."]
+    },
+    {
+      num: "4", title: "Sindrom Klinis 4", short: "Paralisis Minimal/Tanpa Tanda Lokal",
+      species: "Bungarus spp. (weling/welang — riwayat tidur di tanah), Ular Laut (Laticauda — laut/pantai), Elapid Papua/Australia",
+      clinic: ["<strong>Jebakan fatal:</strong> luka lokal minimal/tidak nyeri (tampak seperti <em>dry bite</em>) sehingga sering diremehkan!", "Muncul ptosis bilateral, oftalmoplegia, suara sengau, <em>pooling saliva</em>, leher lemah (<em>broken neck sign</em>), SBC &lt;10, hingga henti napas. Pada ular laut: nyeri otot proksimal &amp; pseudotrismus."],
+      action: ["PBI segera + rawat inap observasi ketat minimal 24 jam dengan alat intubasi siap.", "<strong>Intubasi &amp; ventilasi mekanik dini</strong> adalah penyelamat nyawa #1! <em>Bungarus candidus</em> merusak terminal akson presinaps &rarr; butuh dukungan ventilator ICU. (Ingat: Biosave hanya untuk <em>B. fasciatus</em>, bukan <em>B. candidus</em> atau ular laut!)"]
+    },
+    {
+      num: "5", title: "Sindrom Klinis 5", short: "Paralisis + Urin Gelap + Gagal Ginjal Akut",
+      species: "Daboia siamensis (Russell's viper), Bungarus spp. (tidur di tanah), dan Ular Laut (pantai/laut/danau)",
+      clinic: ["Kombinasi paralisis neuromuskular + <strong>rabdomiolisis berat</strong> (nyeri otot hebat, <strong>mioglobinuria / urin cokelat gelap</strong> muncul setelah ~3 jam) + hiperkalemia + <strong>gagal ginjal akut (AKI)</strong>.", "Ingat: pada ular laut, <strong>20WBCT bisa normal</strong> — tidak menyingkirkan envenomasi berbahaya!"],
+      action: ["Prioritas: O₂ &amp; siaga intubasi, atasi <strong>hiperkalemia</strong> (Kalsium glukonas IV bila EKG abnormal), nilai CK/K⁺/ureum-kreatinin/AGD/EKG.", "Siapkan <strong>hemodialisis</strong> bila AKI oliguria/overload/hiperkalemia refrakter; Sea Snake Antivenom (1–10 vial) bila tersedia."]
+    }
+  ];
+
+  const FLASHCARDS = [
+    { id: 1, tag: "Antivenom RI", q: "Sebutkan TEPAT 3 spesies ular yang dicakup oleh SABU / Biosave buatan Indonesia!", clue: "Kesalahan tersering: mengira Biosave untuk semua ular.", ans: "1) Calloselasma rhodostoma (ular tanah), 2) Bungarus fasciatus (welang), 3) Naja sputatrix (kobra jawa).", detail: "Biosave TIDAK mencakup Trimeresurus (ular hijau), Bungarus candidus (weling), King Cobra, Daboia siamensis, maupun ular laut (hlm. 2, 53)." },
+    { id: 2, tag: "20WBCT", q: "Bagaimana cara melakukan uji 20WBCT dan apa artinya bila darah tetap encer setelah 20 menit?", clue: "Volume darah, wadah, waktu, dan tindakan.", ans: "2 cc darah dimasukkan ke botol kaca bersih & kering selama 20 menit. Jika tetap encer/tidak membeku = VICC → indikasi absolut antivenom IV!", detail: "Jika membeku, lanjutkan observasi sampai 48 jam dan ulangi 20WBCT berkala; setelah dosis awal antivenom, ulang 20WBCT 6 jam kemudian (hlm. 61)." },
+    { id: 3, tag: "RPP Test", q: "Apa kriteria positif RPP (Rapid Proximal Progressive Test) sebagai indikasi pemberian antivenom?", clue: "Diukur per 2 jam.", ans: "Pembengkakan progresif meningkat ≥2 kali lipat dalam 2 jam dibanding pengukuran sebelumnya.", detail: "Tandai batas proksimal edema menggunakan spidol/plester kertas dan evaluasi setiap 2 jam (hlm. 52, 61)." },
+    { id: 4, tag: "Weling vs Kobra", q: "Mengapa pasien gigitan Ular Weling (Bungarus candidus) sering tetap butuh ventilator berhari-hari meski sudah diberi antivenom?", clue: "Bandingkan lokasi kerja α-neurotoksin vs β-bungarotoksin.", ans: "Karena β-bungarotoksin bekerja di PRESINAPS dan merusak struktur ujung terminal akson; pemulihan menunggu regenerasi ujung saraf di ICU.", detail: "Antivenom dini menetralkan bisa bebas, namun intubasi & ventilasi mekanik segera tetap menjadi intervensi life-saving utama (hlm. 44)." },
+    { id: 5, tag: "Venom Oftalmia", q: "Pasien terkena semburan kobra di mata (venom oftalmia). Berapa volume irigasinya dan apakah perlu SABU/Biosave?", clue: "Hati-hati jebakan pemberian antivenom!", ans: "Irigasi segera 3–6 liter RL atau NaCl 0,9% (+ tetrakain 0,5%, antibiotik tetes, konsul Sp.M). TIDAK dibutuhkan antibisa ular (Biosave)!", detail: "Venom oftalmia berisiko ulkus kornea permanen & endoftalmitis bila irigasi terlambat (hlm. 58–59)." },
+    { id: 6, tag: "Sindrom 4 & 5", q: "Nelayan digigit ular laut (Laticauda) datang dengan nyeri otot leher, pseudotrismus, dan urin cokelat gelap, tapi 20WBCT normal. Apakah pasien aman?", clue: "Ular laut bersifat neurotoksik + miotoksik + renotoksik.", ans: "TIDAK AMAN! 20WBCT normal tidak menyingkirkan envenomasi ular laut. Waspadai rhabdomiolisis, hiperkalemia, AKI, dan gagal napas!", detail: "Periksa CK, K⁺, ureum-kreatinin, urin, AGD, EKG; siapkan ventilasi & hemodialisis (hlm. 40, 46, 50)." },
+    { id: 7, tag: "P3K Benar vs Salah", q: "Sebutkan P3K gigitan ular yang BENAR menurut Kemenkes RI 2023 dan 4 tindakan yang DILARANG tegas!", clue: "Prinsip utama: hentikan gerakan otot tanpa mematikan aliran arteri.", ans: "BENAR: Imobilisasi (bidai/sling; PBI untuk Elapid; pad pressure untuk Daboia) + transport cepat. DILARANG: torniket arteri, sayat/sedot, pijat, kompres es/herbal.", detail: "Kontraksi otot mempercepat absorpsi limfatik venom, sedangkan torniket & insisi memperberat nekrosis jaringan (hlm. 48–52)." },
+    { id: 8, tag: "Kompartemen", q: "Kapan fasiotomi benar-benar diindikasikan pada bengkak hebat akibat gigitan ular viper?", clue: "Jangan tertipu pseudo-compartment syndrome!", ans: "Hanya bila delta pressure (TD Diastolik − Tekanan Intrakompartemen) < 30 mmHg (setelah koreksi koagulopati).", detail: "USG bedside (cobblestone appearance, DRAF, RPP) membantu konfirmasi non-invasif sebelum keputusan bedah (hlm. 62)." },
+    { id: 9, tag: "Observasi", q: "Berapa lama periode observasi minimal pasien gigitan ular asimtomatik di Indonesia menurut Pedoman Kemenkes RI 2023?", clue: "Mengingat kondisi kepulauan & risiko onset lambat.", ans: "24 sampai 48 jam (Elapid & Russell's viper wajib rawat inap observasi ketat minimal 24 jam dengan alat intubasi siap).", detail: "Pada gigitan viper, koagulopati dapat berlangsung sekitar 3 hari sehingga cek pembekuan/trombosit dilakukan harian (hlm. 46)." },
+    { id: 10, tag: "Ular Hijau", q: "Apa tanda efek lokal khas Green Pit Viper (Trimeresurus albolabris) dan antivenom apa yang tepat?", clue: "Bandingkan dengan ular tanah (Calloselasma).", ans: "Pembengkakan nyata, sedikit blister, dan limfangitis; antivenomnya Green Pit Viper Antivenom 3–5 vial IV (bukan Biosave!).", detail: "Ular tanah (C. rhodostoma) khas memiliki banyak blister hemoragik dan ekimosis luas (hlm. 44, 54)." },
+    { id: 11, tag: "Anafilaksis", q: "Saat infus antivenom berjalan, pasien mendadak mengi, urtikaria, dan hipotensi. Apa tindakan segera?", clue: "Jangan hentikan antivenom selamanya bila koagulopati masih aktif.", ans: "Hentikan infus sementara, berikan adrenalin IM + O₂ + cairan kristaloid; setelah hemodinamik stabil, lanjutkan antivenom dengan pengawasan ketat.", detail: "Epinefrin 1:1000 IM wajib selalu siap di samping tempat tidur sebelum infus antivenom dimulai (hlm. 53)." },
+    { id: 12, tag: "Luka Gigitan", q: "Bagaimana cara cepat membedakan luka gigitan ular berbisa vs ular tidak berbisa bila ularnya tidak tertangkap?", clue: "Vulnus ictum vs vulnus abrasio.", ans: "Berbisa = luka tusukan taring (vulnus ictum, 1 sampai >7 titik); Tidak berbisa = luka robekan/babras halus (vulnus abrasio).", detail: "Jumlah tusukan taring tidak selalu tepat 2 karena variasi taring cadangan atau perilaku mengunyah ular (hlm. 41–42)." }
+  ];
+
+  const $ = id => document.getElementById(id);
+  let activeSyn = "1";
+  let fcIdx = 0; let fcFlipped = false; const fcMastered = new Set();
+
+  function switchView(v) {
+    document.querySelectorAll(".vtab").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+    $("view-syndromes").classList.toggle("hidden", v !== "syndromes");
+    $("view-tx").classList.toggle("hidden", v !== "tx");
+    $("view-flashcard").classList.toggle("hidden", v !== "flashcard");
+  }
+  document.querySelectorAll(".vtab").forEach(b => b.onclick = () => switchView(b.dataset.view));
+
+  function renderSynNav() {
+    $("syn-nav").innerHTML = SYNDROMES.map(s => `
+      <button type="button" class="sbtn ${s.num === activeSyn ? "active" : ""}" data-num="${s.num}">
+        <span class="sbtn-k">SINDROM ${s.num}</span>
+        <strong>${s.short}</strong>
+      </button>
+    `).join("");
+  }
+
+  function renderSynBoard() {
+    const s = SYNDROMES.find(x => x.num === activeSyn);
+    $("syn-board").innerHTML = `
+      <div class="two-col">
+        <article class="card">
+          <div class="card-hd ok"><h3>${s.title} &middot; ${s.short}</h3><span class="badge b-ok">WHO / Kemenkes</span></div>
+          <div class="card-body">
+            <p style="font-size:13px;color:var(--amber-hi);font-weight:600;margin-bottom:10px">Spesies khas: ${s.species}</p>
+            <ul class="slist amber">${s.clinic.map(x => `<li>${x}</li>`).join("")}</ul>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-hd"><h3>Prioritas Tatalaksana &amp; Antivenom</h3><span class="badge b-sky">IGD Action</span></div>
+          <div class="card-body">
+            <ul class="slist ok">${s.action.map(x => `<li>${x}</li>`).join("")}</ul>
+          </div>
+        </article>
+      </div>
+    `;
+  }
+
+  $("syn-nav").addEventListener("click", e => {
+    const b = e.target.closest(".sbtn"); if (!b) return;
+    activeSyn = b.dataset.num; renderSynNav(); renderSynBoard();
+  });
+
+  function renderFc() {
+    $("hud-fc").textContent = `${fcMastered.size} / ${FLASHCARDS.length}`;
+    $("fc-fill").style.width = `${(fcMastered.size / FLASHCARDS.length) * 100}%`;
+    const c = FLASHCARDS[fcIdx]; const ok = fcMastered.has(c.id);
+    $("fc-stage").innerHTML = `
+      <div class="flashcard ${fcFlipped ? "flipped" : ""}" id="fc-card" role="button" tabindex="0">
+        <div class="fc-top">
+          <div style="display:flex;gap:7px;flex-wrap:wrap">
+            <span class="badge b-sky">${c.tag}</span>
+            <span class="badge ${fcFlipped ? "b-ok" : "b-amber"}">${fcFlipped ? "JAWABAN & KUNCI" : "PERTANYAAN RECALL"}</span>
+            ${ok ? '<span class="badge b-ok">Dikuasai &check;</span>' : ""}
+          </div>
+          <span class="mono" style="font-size:12px;color:var(--mute)">Kartu ${fcIdx + 1} / ${FLASHCARDS.length}</span>
+        </div>
+        <div>
+          ${!fcFlipped
+            ? `<div class="fc-q">${c.q}</div><p class="fc-clue">${c.clue}</p>`
+            : `<div class="fc-ans">${c.ans}</div><p class="fc-detail">${c.detail}</p>`
+          }
+        </div>
+        <div class="fc-foot">
+          <span>${fcFlipped ? "Klik kartu untuk kembali ke soal" : "Klik kartu (atau Spasi) untuk lihat jawaban"}</span>
+          <span>${fcMastered.size}/${FLASHCARDS.length} dikuasai</span>
+        </div>
+      </div>
+    `;
+    const flip = () => { fcFlipped = !fcFlipped; renderFc(); };
+    $("fc-card").onclick = flip;
+    $("fc-card").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } };
+    $("fc-prev").disabled = fcIdx === 0; $("fc-next").disabled = fcIdx === FLASHCARDS.length - 1;
+  }
+
+  $("fc-prev").onclick = () => { if (fcIdx > 0) { fcIdx--; fcFlipped = false; renderFc(); } };
+  $("fc-next").onclick = () => { if (fcIdx < FLASHCARDS.length - 1) { fcIdx++; fcFlipped = false; renderFc(); } };
+  $("fc-know").onclick = () => { fcMastered.add(FLASHCARDS[fcIdx].id); if (fcIdx < FLASHCARDS.length - 1) { fcIdx++; fcFlipped = false; } else fcFlipped = true; renderFc(); };
+  $("fc-again").onclick = () => { fcMastered.delete(FLASHCARDS[fcIdx].id); if (fcIdx < FLASHCARDS.length - 1) { fcIdx++; fcFlipped = false; } else fcFlipped = false; renderFc(); };
+  document.addEventListener("keydown", e => {
+    if ($("view-flashcard").classList.contains("hidden")) return;
+    if (e.code === "Space" && document.activeElement !== $("fc-card")) { e.preventDefault(); fcFlipped = !fcFlipped; renderFc(); }
+    else if (e.key === "ArrowRight" && fcIdx < FLASHCARDS.length - 1) { fcIdx++; fcFlipped = false; renderFc(); }
+    else if (e.key === "ArrowLeft" && fcIdx > 0) { fcIdx--; fcFlipped = false; renderFc(); }
+  });
+
+  const qTab = new URLSearchParams(location.search).get("tab");
+  if (qTab && ["syndromes", "tx", "flashcard"].includes(qTab)) switchView(qTab);
+  renderSynNav(); renderSynBoard(); renderFc();
+})();
+</script>
+</body>
+</html>

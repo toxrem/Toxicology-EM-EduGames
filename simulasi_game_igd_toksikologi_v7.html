@@ -2012,7 +2012,11 @@ function drawEcgLoop() {
   requestAnimationFrame(drawEcgLoop);
 }
 
-// Initialize
+// Initialize (supports optional ?case=1..4 deep-link)
+const qCaseParam = parseInt(new URLSearchParams(location.search).get('case'), 10);
+if (!Number.isNaN(qCaseParam) && qCaseParam >= 1 && qCaseParam <= CASES.length) {
+  state.caseIdx = qCaseParam - 1;
+}
 renderStage();
 requestAnimationFrame(drawEcgLoop);
 </script>

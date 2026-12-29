@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TOX-SIM // Review Materi: Tumbuhan Beracun & Jamur Makro (Kemenkes RI 2023)</title>
+<meta name="description" content="Panduan belajar kilat keracunan tumbuhan beracun dan jamur makro berdasarkan Pedoman Kemenkes RI 2023 (Bab 6): 5 kelompok tumbuhan (Bintaro, Kecubung, Taxus, Aconitum, Jelatang), 6 sindrom jamur makro, dan flashcard kilat." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #050914; --bg-deep: #04070e; --card: #0f172a; --elev: #131c31; --hover: #1b2640;
+  --ink: #e2e8f0; --ink-strong: #ffffff; --mute: #94a3b8; --dim: #64748b;
+  --line: rgba(148, 163, 184, 0.16); --line-strong: rgba(245, 158, 11, 0.45);
+  --sky: #38bdf8; --sky-bg: rgba(56, 189, 248, 0.13);
+  --ok: #10b981; --ok-hi: #34d399; --ok-bg: rgba(16, 185, 129, 0.14);
+  --amber: #f59e0b; --amber-hi: #fbbf24; --amber-bg: rgba(245, 158, 11, 0.15);
+  --rose: #f43f5e; --rose-hi: #fb7185; --rose-bg: rgba(244, 63, 94, 0.14);
+  --violet: #a78bfa; --violet-bg: rgba(167, 139, 250, 0.14);
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html, body {
+  margin: 0; min-height: 100vh; background-color: var(--bg);
+  background-image:
+    radial-gradient(860px 460px at 10% 0%, rgba(245, 158, 11, 0.08), transparent 62%),
+    radial-gradient(760px 460px at 92% 100%, rgba(16, 185, 129, 0.08), transparent 60%);
+  background-attachment: fixed; color: var(--ink); font: 15px/1.6 var(--font-sans);
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+::selection { background: var(--amber); color: #020617; }
+h1, h2, h3, h4, p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.hidden { display: none !important; }
+.shell { max-width: 1200px; margin: 0 auto; padding: 18px clamp(14px, 3vw, 26px) 44px; }
+
+.hud-bar {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px 18px;
+  background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(245, 158, 11, 0.24);
+  border-radius: 16px; padding: 12px 18px; backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+.hud-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.back-link {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 10px;
+  background: var(--elev); border: 1px solid var(--line); color: var(--mute);
+  font-family: var(--font-mono); font-size: 12px; font-weight: 600; transition: all 0.16s ease; white-space: nowrap;
+}
+.back-link:hover { color: #fff; border-color: var(--line-strong); background: var(--hover); }
+.logos { display: flex; align-items: center; gap: 8px; }
+.chip { background: #fff; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.chip.irem { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; }
+.chip.irem img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.34); display: block; }
+.chip.em { height: 40px; border-radius: 10px; padding: 4px 8px; }
+.chip.em img { height: 30px; width: auto; object-fit: contain; display: block; }
+.brand { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
+.brand h1 { font-size: clamp(14px, 1.55vw, 17px); font-weight: 800; letter-spacing: 0.02em; color: #fff; }
+.brand-sub { font-family: var(--font-mono); font-size: 10.5px; color: var(--amber-hi); text-transform: uppercase; letter-spacing: 0.04em; }
+.stat-pill { background: var(--elev); border: 1px solid var(--line); border-radius: 10px; padding: 5px 11px; display: flex; flex-direction: column; min-width: 86px; }
+.stat-pill span { font-family: var(--font-mono); font-size: 9.5px; color: var(--mute); text-transform: uppercase; }
+.stat-pill strong { font-family: var(--font-mono); font-size: 13.5px; color: var(--amber-hi); }
+@media (max-width: 960px) { .hud-bar { grid-template-columns: 1fr; justify-items: center; padding: 14px; } .hud-left { justify-content: center; } }
+
+.intro-strip {
+  margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  background: rgba(15, 23, 42, 0.8); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px;
+}
+.intro-copy { max-width: 66ch; font-size: 13px; color: #cbd5e1; line-height: 1.5; }
+.intro-copy strong { color: #fff; }
+.view-tabs { display: inline-flex; background: var(--bg-deep); border: 1px solid var(--line); border-radius: 11px; padding: 4px; gap: 4px; flex-wrap: wrap; }
+.vtab {
+  border: none; background: transparent; color: var(--mute); font-size: 12.5px; font-weight: 700;
+  padding: 8px 14px; border-radius: 8px; display: inline-flex; align-items: center; gap: 7px; transition: all 0.16s ease;
+}
+.vtab:hover { color: #fff; background: rgba(148, 163, 184, 0.08); }
+.vtab.active { background: var(--amber); color: #020617; }
+.vtab .cnt { font-family: var(--font-mono); font-size: 10.5px; padding: 1px 6px; border-radius: 999px; background: rgba(15, 23, 42, 0.22); }
+.vtab:not(.active) .cnt { background: var(--elev); color: var(--amber-hi); }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono);
+  font-size: 10.5px; font-weight: 700; padding: 2.5px 8px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--elev); color: #cbd5e1; white-space: nowrap;
+}
+.badge.b-sky { background: var(--sky-bg); color: var(--sky); border-color: rgba(56, 189, 248, 0.3); }
+.badge.b-ok { background: var(--ok-bg); color: var(--ok-hi); border-color: rgba(16, 185, 129, 0.32); }
+.badge.b-amber { background: var(--amber-bg); color: var(--amber-hi); border-color: rgba(245, 158, 11, 0.34); }
+.badge.b-rose { background: var(--rose-bg); color: var(--rose-hi); border-color: rgba(244, 63, 94, 0.34); }
+.badge.b-violet { background: var(--violet-bg); color: var(--violet); border-color: rgba(167, 139, 250, 0.34); }
+
+/* VIEW 1: 5 PLANT GROUPS */
+.grp-nav { margin-top: 14px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; }
+@media (max-width: 980px) { .grp-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .grp-nav { grid-template-columns: 1fr; } }
+.gbtn {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px;
+  text-align: left; display: flex; flex-direction: column; gap: 4px; transition: all 0.16s ease;
+}
+.gbtn:hover { border-color: var(--line-strong); background: var(--elev); }
+.gbtn.active { background: linear-gradient(140deg, rgba(245, 158, 11, 0.17), rgba(15, 23, 42, 0.96)); border-color: var(--amber); }
+.gbtn-k { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--amber-hi); }
+.gbtn strong { font-size: 13px; color: #fff; line-height: 1.25; }
+.gbtn small { font-size: 11px; color: var(--mute); }
+
+.board { margin-top: 14px; display: grid; gap: 14px; }
+.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
+.three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 960px) { .three-col { grid-template-columns: 1fr; } }
+
+.hero-panel {
+  background: linear-gradient(160deg, rgba(16, 26, 48, 0.95), rgba(10, 17, 32, 0.98));
+  border: 1px solid rgba(245, 158, 11, 0.28); border-radius: 18px; padding: 20px 22px;
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; align-items: start;
+}
+@media (max-width: 860px) { .hero-panel { grid-template-columns: 1fr; } }
+.hero-title { font-size: clamp(20px, 2.3vw, 25px); font-weight: 800; color: #fff; margin: 6px 0 8px; line-height: 1.2; }
+.hero-desc { font-size: 14px; color: #cbd5e1; line-height: 1.6; }
+.dist-box {
+  margin-top: 12px; padding: 10px 12px; border-radius: 10px;
+  background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.28);
+  font-size: 12.5px; color: #a7f3d0; line-height: 1.5;
+}
+.dist-box strong { color: #fff; }
+.redflag-box {
+  background: rgba(244, 63, 94, 0.09); border: 1px solid rgba(244, 63, 94, 0.34);
+  border-radius: 13px; padding: 14px 16px;
+}
+.redflag-hd { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--rose-hi); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+.redflag-box p { font-size: 13px; color: #fecdd3; line-height: 1.55; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.card-hd { padding: 12px 16px; border-bottom: 1px solid var(--line); background: rgba(19, 28, 49, 0.58); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.card-hd h3 { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--sky); }
+.card-hd.ok h3 { color: var(--ok-hi); }
+.card-hd.amber h3 { color: var(--amber-hi); }
+.card-hd.rose h3 { color: var(--rose-hi); }
+.card-hd.violet h3 { color: var(--violet); }
+.card-body { padding: 14px 16px; font-size: 13.5px; color: #cbd5e1; }
+.clist { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.clist li { padding-left: 14px; position: relative; line-height: 1.52; }
+.clist li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--sky); }
+.clist.amber li::before { background: var(--amber); }
+.clist.ok li::before { background: var(--ok); }
+.clist.rose li::before { background: var(--rose); }
+.clist li strong { color: #fff; }
+
+.subcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.subcard { background: var(--elev); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; display: flex; flex-direction: column; gap: 6px; }
+.subcard > strong { font-size: 14px; color: #fff; line-height: 1.3; }
+.subcard p { font-size: 12.5px; color: #cbd5e1; line-height: 1.5; }
+.subcard p strong { color: #fff; }
+
+/* VIEW 2: MUSHROOMS */
+.anat-strip {
+  margin-top: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px;
+}
+.anat-hd { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.anat-hd h2 { font-size: 16px; font-weight: 800; color: #fff; }
+.anat-hd span { font-family: var(--font-mono); font-size: 11px; color: var(--mute); }
+.anat-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 960px) { .anat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .anat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.anat-item { background: var(--elev); border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; }
+.anat-item > strong { display: block; font-family: var(--font-mono); font-size: 11.5px; color: var(--amber-hi); margin-bottom: 2px; }
+.anat-item span { font-size: 12px; color: #cbd5e1; line-height: 1.35; display: block; }
+
+.alert-banner {
+  margin-top: 14px; padding: 13px 16px; border-radius: 13px;
+  background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.35);
+  font-size: 13px; color: #fecdd3; line-height: 1.55;
+}
+.alert-banner strong { color: #fff; }
+
+.mush-grid { margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 820px) { .mush-grid { grid-template-columns: 1fr; } }
+.mcard {
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px;
+  display: flex; flex-direction: column; gap: 9px;
+}
+.mcard-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mcard h3 { font-size: 16px; font-weight: 800; color: #fff; }
+.mcard .taxa { font-size: 12.5px; color: var(--amber-hi); font-style: italic; }
+.mcard p { font-size: 13px; color: #cbd5e1; line-height: 1.55; }
+.mcard p strong { color: #fff; }
+.mcard-tx {
+  margin-top: auto; padding: 9px 11px; border-radius: 10px;
+  background: var(--elev); border: 1px solid var(--line); font-size: 12.5px; color: #e2e8f0;
+}
+.mcard-tx strong { color: var(--ok-hi); }
+
+.pearl-box {
+  margin-top: 14px; padding: 15px 18px; border-radius: 14px;
+  background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3);
+  border-left: 4px solid var(--sky);
+}
+.pearl-box > strong { display: block; font-size: 14px; color: #fff; margin-bottom: 4px; }
+.pearl-box p { font-size: 13px; color: #cbd5e1; line-height: 1.55; }
+.pearl-box p strong { color: #fff; }
+
+/* VIEW 3: FLASHCARD */
+.fc-wrap { margin: 16px auto 0; max-width: 820px; }
+.fc-prog { height: 6px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+.fc-prog i { display: block; height: 100%; background: linear-gradient(90deg, var(--amber), var(--ok)); width: 0; transition: width 0.3s ease; }
+.flashcard {
+  width: 100%; min-height: 295px; background: linear-gradient(160deg, rgba(16, 26, 48, 0.96), rgba(10, 17, 32, 0.98));
+  border: 1px solid rgba(245, 158, 11, 0.38); border-radius: 20px; padding: clamp(22px, 3vw, 32px);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5); cursor: pointer; transition: border-color 0.2s ease, transform 0.18s ease;
+}
+.flashcard:hover { border-color: var(--amber-hi); transform: translateY(-1px); }
+.flashcard.flipped { background: linear-gradient(160deg, rgba(12, 34, 34, 0.96), rgba(10, 17, 32, 0.98)); border-color: rgba(16, 185, 129, 0.52); }
+.fc-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.fc-q { font-size: clamp(18px, 2.2vw, 21px); font-weight: 800; color: #fff; line-height: 1.38; }
+.fc-clue { font-size: 13.5px; color: var(--mute); margin-top: 8px; }
+.fc-ans { font-size: 16px; font-weight: 700; color: var(--ok-hi); line-height: 1.48; margin-bottom: 8px; }
+.fc-detail { font-size: 13.5px; color: #e2e8f0; line-height: 1.6; }
+.fc-foot { display: flex; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 11.5px; color: var(--mute); }
+.fc-actions { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  border: 1px solid var(--line); background: var(--elev); color: var(--ink);
+  font-size: 13px; font-weight: 700; padding: 9px 15px; border-radius: 10px; transition: all 0.16s ease;
+}
+.btn:hover:not(:disabled) { border-color: var(--line-strong); background: var(--hover); color: #fff; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn.ok { background: var(--ok); color: #020617; border-color: var(--ok); }
+.btn.ok:hover { background: var(--ok-hi); color: #020617; }
+.btn.amber { background: var(--amber); color: #020617; border-color: var(--amber); }
+.btn.amber:hover { background: var(--amber-hi); color: #020617; }
+.btn.sky { background: var(--sky); color: #020617; border-color: var(--sky); }
+
+/* BRIDGE CTA */
+.bridge {
+  margin-top: 24px; background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(16, 185, 129, 0.1));
+  border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 18px; padding: 18px 20px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+}
+.bridge h3 { font-size: 16px; font-weight: 800; color: #fff; margin-bottom: 3px; }
+.bridge p { font-size: 13px; color: #cbd5e1; max-width: 60ch; }
+.bridge-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.foot {
+  margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 11.5px; color: var(--dim);
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="hud-bar">
+    <div class="hud-left">
+      <a href="./review_quiz.html" class="back-link">&larr; Review &amp; Quiz</a>
+      <div class="logos">
+        <span class="chip irem"><img src="./logoIREM.jpg" alt="Logo IREM FKUI-RSCM" /></span>
+        <span class="chip em"><img src="./logoPRODI.jpg" alt="Logo Emergency Medicine UI" /></span>
+      </div>
+    </div>
+    <div class="brand">
+      <h1>REVIEW MATERI // TUMBUHAN BERACUN &amp; JAMUR MAKRO</h1>
+      <div class="brand-sub">Pedoman Kemenkes RI 2023 (Bab 6) &middot; 5 Kelompok Tumbuhan &amp; 6 Sindrom Jamur</div>
+    </div>
+    <div class="stat-pill">
+      <span>Flashcard</span>
+      <strong id="hud-fc">0 / 10</strong>
+    </div>
+  </header>
+
+  <div class="intro-strip">
+    <p class="intro-copy">
+      <strong>Panduan kilat sebelum kuis kasus tumbuhan:</strong> Kenali pola toksisitas <strong>Biji Bintaro</strong> (glikosida jantung), <strong>Kecubung</strong> (delirium antikolinergik), <strong>Taxus &amp; Aconitum</strong> (aritmia maligna), <strong>Sianotoksin singkong</strong>, hingga <strong>Amatoksin jamur yang tahan panas</strong>.
+    </p>
+    <nav class="view-tabs" role="tablist" aria-label="Pilih mode belajar tumbuhan dan jamur">
+      <button type="button" class="vtab active" data-view="plants" role="tab">1. Tumbuhan Beracun <span class="cnt">5</span></button>
+      <button type="button" class="vtab" data-view="mushrooms" role="tab">2. Jamur Makro <span class="cnt">6</span></button>
+      <button type="button" class="vtab" data-view="flashcard" role="tab">3. Flashcard Kilat <span class="cnt">10</span></button>
+    </nav>
+  </div>
+
+  <!-- VIEW 1: 5 PLANT GROUPS -->
+  <section id="view-plants">
+    <div class="grp-nav" id="grp-nav"></div>
+    <div class="board" id="grp-board"></div>
+  </section>
+
+  <!-- VIEW 2: 6 MUSHROOM SYNDROMES -->
+  <section id="view-mushrooms" class="hidden">
+    <div class="anat-strip">
+      <div class="anat-hd">
+        <h2>Anatomi Tubuh Buah Jamur (Identifikasi di IGD / Lapangan)</h2>
+        <span>Bab 6.6 &middot; Kemenkes RI 2023 (hlm. 96&ndash;102)</span>
+      </div>
+      <div class="anat-grid">
+        <div class="anat-item"><strong>1. Pileus</strong><span>Tudung jamur (bentuk, warna, sisik).</span></div>
+        <div class="anat-item"><strong>2. Universal Veil</strong><span>Selubung menyeluruh pada jamur muda.</span></div>
+        <div class="anat-item"><strong>3. Partial Veil</strong><span>Annulus / cincin di batang atas.</span></div>
+        <div class="anat-item"><strong>4. Lamellae</strong><span>Bilah / insang di bawah tudung.</span></div>
+        <div class="anat-item"><strong>5. Stipe</strong><span>Tangkai / batang penyangga tudung.</span></div>
+        <div class="anat-item"><strong>6. Volva</strong><span>Cawan / kantong di pangkal batang (khas <em>Amanita</em>).</span></div>
+      </div>
+    </div>
+
+    <div class="alert-banner">
+      <strong>Peringatan Klinis Jamur:</strong> Toksin paling mematikan (<strong>Amatoksin</strong>) bersifat <strong>TAHAN PANAS</strong> &mdash; tidak rusak oleh perebusan, penggorengan, maupun pengeringan! Selalu tanyakan <strong>onset gejala GI</strong> pasca-konsumsi dan bawa sisa jamur (mentah/masak) atau foto bila tersedia.
+    </div>
+
+    <div class="mush-grid">
+      <article class="mcard">
+        <div class="mcard-top">
+          <h3>1. Sindrom Amatoksin</h3>
+          <span class="badge b-rose">FATALTAS TINGGI</span>
+        </div>
+        <div class="taxa">Amanita phalloides, Conocybe, Lepiota</div>
+        <p>Menghambat <strong>RNA polimerase</strong> (menghentikan sintesis protein di hepatosit &amp; enterosit). <strong>Tahan panas</strong> (tidak rusak dimasak); dosis letal hanya <strong>0,1 mg/kgBB</strong>. Memicu fase laten, gastroenteritis berat, lalu <strong>ikterus &amp; gagal hati akut</strong> yang mematikan.</p>
+        <div class="mcard-tx"><strong>Tatalaksana:</strong> Rehidrasi agresif, pemantauan ketat fungsi hati/koagulasi &amp; terapi suportif intensif (bila tersedia protokol toksikologi lanjutan: multidosis arang aktif / hepatoproteksi).</div>
+      </article>
+
+      <article class="mcard">
+        <div class="mcard-top">
+          <h3>2. Sindrom Coprine</h3>
+          <span class="badge b-amber">DISULFIRAM-LIKE</span>
+        </div>
+        <div class="taxa">Coprinus spp. (Inky-cap / jamur tinta)</div>
+        <p>Tumbuh di kayu lapuk atau kotoran hewan. Metabolit coprine menghambat aldehida dehidrogenase, memicu reaksi mirip disulfiram (flushing, mual, muntah, palpitasi, sakit kepala) bila dikonsumsi bersama atau berdekatan dengan <strong>alkohol</strong>.</p>
+        <div class="mcard-tx"><strong>Tatalaksana:</strong> Hindari alkohol total, cairan IV/rehidrasi, antiemetik &amp; terapi simtomatis-suportif.</div>
+      </article>
+
+      <article class="mcard">
+        <div class="mcard-top">
+          <h3>3. Shiitake Dermatitis</h3>
+          <span class="badge b-sky">REAKSI KULIT</span>
+        </div>
+        <div class="taxa">Lentinula edodes (Jamur Shiitake)</div>
+        <p>Reaksi toksik/hipersensitivitas khas terhadap polisakarida lentinan (terutama bila dikonsumsi mentah atau kurang matang), menimbulkan ruam linier eritematosa sangat gatal seperti bekas cambukan (<em>flagellate dermatitis</em>).</p>
+        <div class="mcard-tx"><strong>Tatalaksana:</strong> Swasirna; terapi simtomatis (antihistamin / kortikosteroid topikal) &amp; edukasi memasak matang.</div>
+      </article>
+
+      <article class="mcard">
+        <div class="mcard-top">
+          <h3>4. Psilosibin &amp; Psilosin</h3>
+          <span class="badge b-violet">HALUSINOGEN</span>
+        </div>
+        <div class="taxa">Psilocybe, Panaeolus, Inocybe ("Magic Mushroom")</div>
+        <p>Dilaporkan ditemukan di <strong>Bali, Jawa, dan Papua</strong>. Agonis reseptor serotonin (5-HT2A) yang memicu halusinasi visual/auditorik, perubahan persepsi ruang-waktu, ansietas/panik, midriasis, serta takikardia ringan.</p>
+        <div class="mcard-tx"><strong>Tatalaksana:</strong> Lingkungan tenang (<em>reassurance</em>), observasi ABCD, dan <strong>benzodiazepin</strong> bila terjadi agitasi berat atau panik.</div>
+      </article>
+
+      <article class="mcard">
+        <div class="mcard-top">
+          <h3>5. Sindrom Muskarinik</h3>
+          <span class="badge b-ok">KOLINERGIK</span>
+        </div>
+        <div class="taxa">Omphalotus spp. (Bioluminesen, mirip Lentinus)</div>
+        <p>Tercatat memicu kasus keracunan di <strong>Sulawesi</strong> dengan keluhan <strong>mual, pusing, muntah, dan diare</strong>. Stimulasi reseptor muskarinik perifer dapat menimbulkan hipersekresi (salivasi, lakrimasi, diaforesis), bradikardia, dan miosis.</p>
+        <div class="mcard-tx"><strong>Tatalaksana:</strong> Rehidrasi &amp; suportif; berikan <strong>atropin</strong> bila terdapat gejala kolinergik muskarinik berat (bronkorhea/bradikardia signifikan).</div>
+      </article>
+
+      <article class="mcard">
+        <div class="mcard-top">
+          <h3>6. Sindrom Orellanine</h3>
+          <span class="badge b-rose">NEFROTOKSIN</span>
+        </div>
+        <div class="taxa">Cortinarius spp. / Cantharellus (kelompok terkait)</div>
+        <p>Toksin nefrotoksik dengan onset gejala lambat (sering baru bermanifestasi beberapa hari hingga &gt;1 minggu pasca konsumsi) berupa poliuria/oliguria, nyeri pinggang, dan progresivitas menuju <strong>gagal ginjal akut</strong>.</p>
+        <div class="mcard-tx"><strong>Tatalaksana:</strong> Pantau ketat fungsi ginjal (ureum, kreatinin, produksi urin, elektrolit), terapi suportif &amp; dialisis bila indikasi gagal ginjal.</div>
+      </article>
+    </div>
+
+    <div class="pearl-box">
+      <strong>Catatan Lokal Indonesia &mdash; <em>Lentinus squarrosulus</em> (Tumbuh di Pohon Rasamala)</strong>
+      <p>Kemenkes RI 2023 mencatat <strong><em>Lentinus squarrosulus</em></strong> yang tumbuh pada pohon <strong>Rasamala (<em>Altingia excelsa</em>)</strong> dapat menimbulkan <strong>mual dan muntah</strong>, dan di lapangan sering tertukar dengan jamur tiram putih konsumsi (<strong><em>Pleurotus ostreatus</em></strong>). Edukasikan masyarakat agar tidak memetik jamur liar sembarangan hanya karena warna putihnya tampak mirip jamur konsumsi.</p>
+    </div>
+  </section>
+
+  <!-- VIEW 3: FLASHCARD KILAT -->
+  <section id="view-flashcard" class="hidden">
+    <div class="fc-wrap">
+      <div class="fc-prog"><i id="fc-fill"></i></div>
+      <div id="fc-stage"></div>
+      <div class="fc-actions">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn" id="fc-prev">&larr; Sebelumnya</button>
+          <button type="button" class="btn" id="fc-next">Berikutnya &rarr;</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn" id="fc-again">Ulangi Lagi</button>
+          <button type="button" class="btn ok" id="fc-know">Sudah Paham &check;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRIDGE TO QUIZZES -->
+  <section class="bridge">
+    <div>
+      <h3>Sudah Paham Tumbuhan &amp; Jamur? Uji di Kasus IGD dr. Ghanz!</h3>
+      <p>Langsung praktikkan pada kasus <strong>Biji Bintaro (<em>Cerbera manghas</em>)</strong> dengan blok AV total &amp; hiperkalemia atau <strong>Kecubung Hutan (<em>Brugmansia suaveolens</em>)</strong> dengan delirium antikolinergik.</p>
+    </div>
+    <div class="bridge-btns">
+      <a href="./Kuis%20Kasus%20Gigitan%20dan%20Racun_V3.html?case=bintaro" class="btn amber">Kuis v3: Biji Bintaro &rarr;</a>
+      <a href="./simulasi_game_igd_toksikologi_v7.html?case=4" class="btn sky">Simulasi v7: Kecubung Hutan &rarr;</a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>TOX-SIM &middot; Review Materi Tumbuhan Beracun &amp; Jamur Makro &middot; Sumber: Pedoman Kemenkes RI 2023 (Bab 6).</span>
+    <span>Modul edukasi medis PPDS Emergency Medicine FKUI-RSCM / IREM.</span>
+  </footer>
+
+</div>
+
+<script>
+(() => {
+  const GROUPS = [
+    {
+      id: "neuro", code: "BAB 6.1", name: "Neurotoksin & Halusinogen", short: "Kecubung (Antikolinergik) & Hemlock",
+      desc: "Mencakup dua mekanisme besar: (1) tanaman perusak sistem saraf melalui blokade reseptor nikotinik di otak, ganglia otonom, & NMJ; serta (2) tanaman halusinogenik/antikolinergik klasik seperti Kecubung Hutan & Kecubung Pendek.",
+      dist: "<strong>Sebaran Indonesia:</strong> <em>Brugmansia suaveolens</em> (kecubung hutan — bunga terompet putih/kuning/pink, harum, tanaman hias) &amp; <em>Datura stramonium</em> (kecubung pendek, introduksi via Jawa); <em>Laburnum anagyroides</em> (introduksi Jawa).",
+      redflag: "Pada keracunan kecubung, bahaya utama adalah delirium agitatif berat, hipertermia, retensi urin, kejang, dan henti napas. Physostigmine HANYA untuk antikolinergik murni dengan QRS sempit (jangan dipakai bila curiga ko-ingestan TCA / QRS lebar).",
+      subcards: [
+        {
+          title: "1A. Blokade Reseptor Nikotinik (Perusak Saraf)",
+          badge: "b-rose", tag: "Ascending Paralysis",
+          body: "<strong>Agen:</strong> <em>Conium maculatum</em> (poison hemlock / fool's parsley), <em>Nicotiana glauca</em> (tree tobacco), <em>Laburnum anagyroides</em>, wild carrot.<br/><strong>Gejala:</strong> tremor, ataksia, midriasis, gangguan GI, <strong>ascending paralysis</strong>, hingga depresi kardiorespirasi.<br/><strong>Terapi:</strong> Suportif ABCD; berikan <strong>atropin</strong> bila terjadi bradikardia."
+        },
+        {
+          title: "1B. Halusinogenik / Antikolinergik (Kecubung)",
+          badge: "b-amber", tag: "Delirium + Midriasis",
+          body: "<strong>Agen:</strong> <strong>Kecubung hutan (<em>Brugmansia suaveolens</em>)</strong>, <strong>Kecubung pendek (<em>Datura stramonium</em>)</strong>, <em>Atropa belladonna</em>.<br/><strong>Gejala:</strong> delirium/halusinasi, midriasis, kulit kering/merah, hipotensi, koma, kejang, <strong>retensi urin, ileus</strong>, rabdomiolisis.<br/><strong>Terapi:</strong> Sedasi <strong>benzodiazepin</strong>, intubasi bila perlu, kateter urin; antidot <strong>fisostigmin 1&ndash;2 mg IV pelan 5 menit</strong> (dapat diulang 15&ndash;30 menit bila belum respon, hanya bila QRS sempit)."
+        }
+      ],
+      signs: ["Delirium agitatif / halusinasi (<em>Brugmansia / Datura</em>) dengan <strong>pupil midriasis &amp; aksila kering</strong>", "<strong>Retensi urin</strong> &amp; bising usus menurun (ileus) — sering memperberat agitasi", "Pada kelompok nikotinik (<em>Conium / Nicotiana</em>): tremor, ataksia, <strong>kelemahan asenden &amp; gagal napas</strong>"],
+      tx: ["<strong>1. Stabilisasi ABCD</strong> (ventilasi mekanik segera bila depresi napas / koma)", "<strong>2. Benzodiazepin IV titrasi</strong> sebagai lini pertama agitasi, kejang &amp; delirium kecubung", "<strong>3. Kateter urin &amp; monitor EKG</strong> (cek lebar QRS sebelum mempertimbangkan fisostigmin 1&ndash;2 mg IV pelan)", "<strong>4. Atropin</strong> bila terjadi bradikardia pada keracunan nikotinik (<em>Conium/Laburnum</em>)"]
+    },
+    {
+      id: "cyto", code: "BAB 6.2", name: "Sitotoksin & Sianotoksin", short: "Singkong, Bambu, Ackee, Ricin",
+      desc: "Kelompok tanaman penghasil glikosida sianogenik (melepaskan sianida bila tidak diolah benar) dan sitotoksin penghambat sintesis protein/pembelahan sel (ricin, kolkisin, glikosida beracun).",
+      dist: "<strong>Sebaran Indonesia:</strong> <em>Manihot esculenta</em> (singkong — Jawa, Sulawesi), <em>Bambusa vulgaris</em> (bambu ampel/kuning — Jawa, NTT, Sulawesi), <em>Phaseolus lunatus</em> (Jawa, Papua), <em>Sorghum bicolor</em> (Jawa, Kalimantan), <em>Blighia sapida</em> (ackee — Sumatera), <em>Xanthium strumarium</em> (Nusa Tenggara &amp; Papua), <em>Sambucus canadensis</em> (Jawa, NTT).",
+      redflag: "Singkong pahit/mentah, rebung bambu, atau biji <em>Prunus/Phaseolus</em> yang tidak diolah dengan baik melepaskan sianida (hipoksia seluler, kejang, koma). <em>Blighia sapida</em> (ackee) mentah memicu hipoglikemia berat &amp; muntah hebat!",
+      subcards: [
+        {
+          title: "Sianotoksin (Glikosida Sianogenik)",
+          badge: "b-rose", tag: "Risiko Hipoksia Seluler",
+          body: "<strong>Contoh:</strong> <em>Manihot esculenta</em> (singkong), <em>Sorghum bicolor</em>, <em>Phaseolus lunatus</em>, <em>Bambusa vulgaris</em> (bambu ampel/kuning), <em>Sambucus canadensis</em> (elderberry), <em>Prunus</em>, bitter almonds."
+        },
+        {
+          title: "Sitotoksin & Toksin Metabolik",
+          badge: "b-amber", tag: "GI Berat & Multiorgan",
+          body: "<strong>Contoh:</strong> <em>Blighia sapida</em> (ackee fruit), <em>Atractylis gummifera</em>, <em>Xanthium strumarium</em>, <em>Gloriosa superba</em> (kolkisin), <em>Robinia pseudoacacia</em>, <strong>ricin</strong>."
+        }
+      ],
+      signs: ["<strong>Gastroenteritis akut:</strong> mual, muntah hebat, nyeri perut / ulu hati, diare", "Nyeri kepala, penurunan kesadaran, <strong>kejang hingga koma</strong>", "Progresivitas menuju <strong>gagal hati akut</strong>, gangguan metabolik (cek GDS &amp; laktat!), hingga kematian"],
+      tx: ["<strong>1. Dekontaminasi saluran cerna</strong> sesuai waktu &amp; proteksi airway", "<strong>2. Rehidrasi agresif IV</strong> + koreksi elektrolit &amp; cek glukosa darah (terutama curiga ackee)", "<strong>3. Terapi suportif ABCD</strong> intensif + pantau fungsi hati, ginjal, &amp; status asam-basa/laktat"]
+    },
+    {
+      id: "hepato", code: "BAB 6.3", name: "Hepatotoksin & Nefrotoksin", short: "Kasingsat (Senna) & Senecio",
+      desc: "Tumbuhan yang mengandung alkaloid pirolizidin dan hepatotoksin lainnya yang menyebabkan kerusakan endotel vena hepatika (<strong>sindrom hepatovenooklusi</strong>) serta cedera ginjal.",
+      dist: "<strong>Sebaran Indonesia:</strong> <em>Senna occidentalis</em> (nama lokal: <strong>kasingsat / senting</strong> di Jawa, <strong>menting</strong> di Sunda; tercatat di Jawa, Maluku, Kepulauan Sunda Kecil). Catatan buku: <em>Senecio spp.</em> tertentu tidak ditemukan alami di Indonesia namun penting dikenali pada herbal/jamu impor.",
+      redflag: "BELUM ADA antidotum spesifik! Kerusakan hati dapat berjalan subakut hingga fulminan menjadi gagal hati akut — selalu gali riwayat konsumsi rebusan daun/biji herbal liar pada pasien ikterus atau hepatomegali tanpa etiologi jelas.",
+      subcards: [
+        {
+          title: "Senna occidentalis (Kasingsat / Senting / Menting)",
+          badge: "b-amber", tag: "Fabaceae · 1–2 m",
+          body: "Pohon kecil berkayu tinggi 1&ndash;2 m, berdaun majemuk. Biji atau olahan tidak tepat dilaporkan memicu hepatotoksisitas &amp; miopati/ensefalopati pada konsumsi masif."
+        },
+        {
+          title: "Senecio spp.",
+          badge: "b-rose", tag: "Hepatovenooklusi",
+          body: "Klasik penyebab penyakit <em>hepatic veno-occlusive disease</em> (HVOD) akibat alkaloid pirolizidin yang memicu obstruksi sinusoid &amp; nekrosis sentrilobular hati."
+        }
+      ],
+      signs: ["Kemerahan, nyeri kuadran kanan atas, dan <strong>hepatomegali</strong>", "Tanda <strong>sindrom hepatovenooklusi</strong> (asites, ikterus, peningkatan transaminase/bilirubin)", "Progresivitas menuju <strong>gagal hati akut</strong> dan kematian bila berat"],
+      tx: ["<strong>1. Belum ada antidotum spesifik</strong> — hentikan segera paparan/konsumsi tumbuhan", "<strong>2. Terapi suportif &amp; simtomatis</strong> (cairan, koreksi koagulopati/hipoglikemia, pemantauan ensefalopati hepatik)", "<strong>3. Pemantauan serial lab</strong> fungsi hati (SGOT/SGPT, bilirubin, INR) dan fungsi ginjal"]
+    },
+    {
+      id: "cardio", code: "BAB 6.4", name: "Kardiotoksin (Aritmia Fatal)", short: "Bintaro, Aconitum & Taxus",
+      desc: "Kelompok tumbuhan paling mematikan di IGD karena memicu <strong>bradikardia berat, blok AV total, pelebaran QRS, hiperkalemia, hingga VT/VF dan henti jantung</strong> — termasuk <strong>Biji Bintaro</strong> yang sering ditemui di pantai Indonesia.",
+      dist: "<strong>Sebaran Indonesia:</strong> <strong>Bintaro (<em>Cerbera manghas</em>)</strong> sepanjang pantai Jawa, Nusa Tenggara, Sumatera, Papua (pohon s.d. 29 m, buah bulat hijau-kemerahan). <strong><em>Taxus sumatrana</em></strong> di Sumatera (TNKS, Gn. Dempo) &amp; Sulawesi (Goa, Malili).",
+      redflag: "Pada keracunan <strong>Biji Bintaro (glikosida jantung)</strong>, JANGAN berikan Kalsium IV secara sembarangan (risiko 'stone heart' pada keracunan glikosida jantung) &amp; hiperkalemia merupakan penanda prognostik berat! Siapkan pacu jantung / Digibind / ECMO bila refrakter.",
+      subcards: [
+        {
+          title: "Biji Bintaro (Cerbera manghas)",
+          badge: "b-rose", tag: "Glikosida Jantung · Kuis v3",
+          body: "Mengandung <em>cerberin</em> (glikosida jantung mirip digoksin) yang menghambat pompa Na⁺/K⁺-ATPase. Memicu <strong>muntah hebat, bradikardia ekstrem, blok AV total, gelombang T runcing (hiperkalemia)</strong>, dan syok kardiogenik."
+        },
+        {
+          title: "Aconitum spp.",
+          badge: "b-amber", tag: "VT / VF & Kolaps KV",
+          body: "Aktivasi persisten kanal Na⁺ jantung &amp; saraf. <strong>Gejala:</strong> muntah berat, ekstremitas baal/parestesia, hipotensi, kolaps kardiovaskular, kejang, <strong>VT/VF</strong>, depresi SSP.<br/><strong>Terapi:</strong> suportif, atropin (bradikardia), <strong>amiodaron, MgSO₄, lidokain, ECMO</strong>."
+        },
+        {
+          title: "Taxus sumatrana (T. wallichiana)",
+          badge: "b-violet", tag: "Alkaloid Taksan · Blok Na/Ca",
+          body: "Seluruh bagian sangat beracun <strong>kecuali aril merah</strong> (sering disalahgunakan untuk percobaan bunuh diri dengan makan biji/daun). Memblok kanal <strong>Na⁺ &amp; Ca²⁺</strong> &rarr; <strong>QRS melebar, blok AV, VF, henti jantung</strong>.<br/><strong>Terapi:</strong> suportif, ACLS, <strong>ECMO, Digibind</strong>."
+        }
+      ],
+      signs: ["Muntah berat + <strong>bradikardia ekstrem / blok AV derajat tinggi</strong> (Bintaro &amp; Taxus)", "<strong>Hiperkalemia</strong> (T tinggi runcing pada glikosida jantung) atau <strong>pelebaran QRS</strong> (Taxus)", "Ekstremitas baal, hipotensi refrakter, <strong>VT/VF</strong>, kejang, hingga kolaps kardiovaskular (<em>Aconitum</em>)"],
+      tx: ["<strong>1. Monitor EKG kontinu + persiapan ACLS / defibrilator / transcutaneous pacing</strong>", "<strong>2. Atropin IV</strong> untuk bradikardia simtomatis; antiaritmia (<strong>amiodaron, MgSO₄, lidokain</strong>) pada <em>Aconitum</em>", "<strong>3. Pertimbangkan Digibind (Fab anti-digoksin)</strong> pada kardiotoksin glikosida/Taxus &amp; <strong>ECMO</strong> bila syok/aritmia refrakter", "<strong>4. Dekontaminasi arang aktif dini</strong> (bila airway aman) &amp; koreksi kalium hati-hati (insulin-dekstrosa, hindari Ca IV rutin pada glikosida jantung)"]
+    },
+    {
+      id: "derm", code: "BAB 6.5", name: "Dermatitis Kontak & Trikoma", short: "Toxicodendron & Jelatang Gajah",
+      desc: "Tumbuhan yang memicu reaksi dermatitis kontak alergi/iritan hebat atau nyeri menyengat persisten melalui getah urushiol maupun rambut halus penyengat (trikoma).",
+      dist: "<strong>Sebaran Indonesia:</strong> <strong><em>Toxicodendron radicans</em></strong> (Anacardiaceae — Kalimantan, Jawa, Sumatera, Sulawesi) dan <strong><em>Dendrocnide stimulans</em></strong> (jelatang gajah / kemadug sapi / pulus — Urticaceae, hutan tropis Indonesia).",
+      redflag: "Jangan menggosok kulit yang terkena trikoma jelatang gajah dengan tangan kosong karena akan mematahkan rambut penyengat lebih dalam dan menyebarkan toksin ke jari/mata!",
+      subcards: [
+        {
+          title: "Toxicodendron radicans (Anacardiaceae)",
+          badge: "b-amber", tag: "Dermatitis Kontak",
+          body: "Menghasilkan resin/getah iritan-alergenik yang memicu eritema, papul, vesikel/bula sangat gatal beberapa jam hingga hari pasca-kontak kulit."
+        },
+        {
+          title: "Dendrocnide stimulans (Jelatang Gajah / Pulus)",
+          badge: "b-rose", tag: "Urticaceae · Trikoma",
+          body: "Nama lokal: <strong>jelatang gajah, kemadug sapi, pulus</strong>. Daun &amp; batangnya dilapisi <strong>trikoma (bulu penyengat)</strong> yang menyuntikkan toksin nyeri terbakar hebat berkepanjangan."
+        }
+      ],
+      signs: ["Nyeri terbakar hebat seketika, kemerahan, urtika / bintul lokal (<em>Dendrocnide</em>)", "Ruam eritematosa, gatal intens, vesikel hingga bula linier (<em>Toxicodendron</em>)", "Risiko infeksi sekunder bila digaruk atau kontaminasi okular bila menyentuh mata"],
+      tx: ["<strong>1. Bilas area terpapar segera</strong> &amp; lepas pakaian yang terkontaminasi (pakai sarung tangan)", "<strong>2. Angkat trikoma halus dengan hati-hati</strong> (mis. plester/strip perekat tanpa menggosok kuat)", "<strong>3. Terapi simtomatis:</strong> kompres dingin, analgesik, antihistamin, dan kortikosteroid topikal (atau sistemik bila luas/berat)"]
+    }
+  ];
+
+  const FLASHCARDS = [
+    { id: 1, tag: "Biji Bintaro (6.4)", q: "Pasien menelan biji buah pantai berbentuk bulat (Cerbera manghas / Bintaro), datang muntah berat, nadi 32x/m, EKG Blok AV total & K⁺ 6,8 mEq/L. Apa mekanisme racunnya?", clue: "Kardiotoksin yang cara kerjanya identik dengan obat jantung klasik.", ans: "Glikosida jantung (cerberin) yang menghambat pompa Na⁺/K⁺-ATPase!", detail: "Memicu bradikardia berat, blok AV total, hiperkalemia (indikator keparahan), hingga aritmia ventrikel. Siapkan pacing, koreksi K⁺ hati-hati, & pertimbangkan Digibind." },
+    { id: 2, tag: "Kecubung (6.1)", q: "Remaja meracik bunga terompet putih (Brugmansia suaveolens) datang dengan halusinasi, midriasis, mulut & aksila kering, retensi urin. Apa lini pertama & kapan fisostigmin dipakai?", clue: "Mirip toksidrom antikolinergik klasik.", ans: "Lini pertama: Sedasi Benzodiazepin + kateter urin + monitor EKG. Fisostigmin 1–2 mg IV pelan 5 menit (ulang 15–30 menit) hanya bila QRS sempit & murni.", detail: "Kemenkes RI 2023 mencatat Brugmansia suaveolens (kecubung hutan) dan Datura stramonium (kecubung pendek) sebagai tanaman halusinogen/antikolinergik utama di Indonesia." },
+    { id: 3, tag: "Taxus sumatrana (6.4)", q: "Bagian mana dari pohon Taxus sumatrana (yew Sumatera/Sulawesi) yang TIDAK beracun, dan bagaimana mekanisme alkaloid taksan pada jantung?", clue: "Dimakan burung untuk menyebarkan biji.", ans: "Hanya ARIL MERAH yang tidak beracun; biji & daunnya sangat toksik! Alkaloid taksan memblokade kanal Na⁺ & Ca²⁺.", detail: "Menyebabkan pelebaran QRS, blok AV, VF, dan henti jantung (sering pada percobaan bunuh diri). Tatalaksana: suportif, ACLS, ECMO, Digibind." },
+    { id: 4, tag: "Aconitum (6.4)", q: "Pasien minum jamu akar Aconitum datang muntah berat, ekstremitas baal, hipotensi, lalu VT. Sebutkan antiaritmia & terapi lanjutan menurut Kemenkes RI 2023!", clue: "Ada 3 antiaritmia + 1 alat penyelamat hidup.", ans: "Suportif + Atropin (bila bradikardia) + Amiodaron, MgSO₄, Lidokain, serta ECMO bila refrakter!", detail: "Aconitum menyebabkan aktivasi kanal natrium persisten sehingga memicu parestesia ekstremitas, kolaps kardiovaskular, kejang, dan badai VT/VF." },
+    { id: 5, tag: "Amatoksin (6.6)", q: "Benarkah jamur beracun jenis Amanita phalloides aman dimakan asalkan direbus lama hingga matang? Berapa dosis letalnya?", clue: "Ingat sifat fisika Amatoksin!", ans: "SALAH! Amatoksin TAHAN PANAS (tidak rusak oleh memasak). Dosis letalnya hanya 0,1 mg/kgBB!", detail: "Amatoksin menghambat RNA polimerase dan menimbulkan ikterus serta gagal hati akut yang mematikan." },
+    { id: 6, tag: "Hepatotoksin (6.3)", q: "Tanaman lokal Jawa/Sunda 'kasingsat / senting / menting' (Senna occidentalis) & Senecio spp. merusak hati melalui sindrom apa, dan apakah ada antidotumnya?", clue: "Menyumbat aliran balik vena di hati.", ans: "Sindrom HEPATOVENOOKLUSI (hepatomegali, gagal hati) — dan BELUM ADA antidotum spesifik!", detail: "Penanganan bersifat suportif dan simtomatis dengan pemantauan ketat fungsi hati dan ginjal." },
+    { id: 7, tag: "Sianotoksin (6.2)", q: "Sebutkan 3 contoh tumbuhan lokal Indonesia di Bab 6.2 Kemenkes yang masuk kelompok sitotoksin / sianotoksin!", clue: "Sering jadi bahan pangan sehari-hari bila salah olah.", ans: "Manihot esculenta (singkong), Bambusa vulgaris (bambu ampel/kuning), Phaseolus lunatus, Sorghum bicolor, atau Blighia sapida (ackee Sumatera).", detail: "Gejala: mual, muntah, nyeri ulu hati/perut, diare, nyeri kepala, kejang, koma, gagal hati. Terapi: dekontaminasi pencernaan, rehidrasi, suportif." },
+    { id: 8, tag: "Jamur Lokal (6.6)", q: "Jamur liar apa yang tumbuh di pohon Rasamala (Altingia excelsa), sering tertukar jamur tiram putih (Pleurotus ostreatus), dan memicu mual-muntah?", clue: "Nama genusnya Lentinus...", ans: "Lentinus squarrosulus!", detail: "Kemenkes RI 2023 menyoroti spesies ini sebagai jebakan lokal yang mirip jamur tiram putih konsumsi. Selalu edukasi agar tidak memetik jamur liar sembarangan." },
+    { id: 9, tag: "Jamur Sulawesi (6.6)", q: "Jamur bioluminesen apa yang dilaporkan menyebabkan keracunan di Sulawesi (mual, pusing, muntah, diare) dan masuk sindrom jamur kelompok apa?", clue: "Genus Omphalotus...", ans: "Omphalotus spp. — masuk Sindrom MUSKARINIK!", detail: "Berbeda dengan Amanita, Omphalotus memicu sindrom kolinergik muskarinik (GI akut + potensi hipersekresi/bradikardia); terapi suportif & atropin bila gejala muskarinik berat." },
+    { id: 10, tag: "Dermatitis (6.5)", q: "Apa nama ilmiah 'jelatang gajah / pulus' di Indonesia dan mengapa area kulit yang terkena tidak boleh digosok dengan tangan kosong?", clue: "Suku Urticaceae dengan bulu halus penyengat.", ans: "Dendrocnide stimulans — memiliki trikoma (bulu penyengat) yang makin tertanam & menyebar bila digosok!", detail: "Bilas area kulit, angkat trikoma secara hati-hati (mis. plester) tanpa menggosok kuat, lalu berikan analgesik, kompres dingin, antihistamin/kortikosteroid." }
+  ];
+
+  const $ = id => document.getElementById(id);
+  let activeId = "neuro";
+  let fcIdx = 0, fcFlipped = false;
+  const fcMastered = new Set();
+
+  function switchView(v) {
+    document.querySelectorAll(".vtab").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+    $("view-plants").classList.toggle("hidden", v !== "plants");
+    $("view-mushrooms").classList.toggle("hidden", v !== "mushrooms");
+    $("view-flashcard").classList.toggle("hidden", v !== "flashcard");
+  }
+  document.querySelectorAll(".vtab").forEach(b => b.onclick = () => switchView(b.dataset.view));
+
+  function renderNav() {
+    $("grp-nav").innerHTML = GROUPS.map(g => `
+      <button type="button" class="gbtn ${g.id === activeId ? "active" : ""}" data-id="${g.id}">
+        <span class="gbtn-k">${g.code}</span>
+        <strong>${g.name}</strong>
+        <small>${g.short}</small>
+      </button>
+    `).join("");
+  }
+
+  function renderBoard() {
+    const g = GROUPS.find(x => x.id === activeId);
+    $("grp-board").innerHTML = `
+      <div class="hero-panel">
+        <div>
+          <span class="badge b-amber">${g.code} &middot; KEMENKES RI 2023</span>
+          <h2 class="hero-title">${g.name}</h2>
+          <p class="hero-desc">${g.desc}</p>
+          <div class="dist-box">${g.dist}</div>
+        </div>
+        <div class="redflag-box">
+          <div class="redflag-hd">Red Flag &amp; Jebakan IGD</div>
+          <p>${g.redflag}</p>
+        </div>
+      </div>
+      <div class="subcards">
+        ${g.subcards.map(s => `
+          <article class="subcard">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+              <span class="badge ${s.badge}">${s.tag}</span>
+            </div>
+            <strong>${s.title}</strong>
+            <p>${s.body}</p>
+          </article>
+        `).join("")}
+      </div>
+      <div class="two-col">
+        <article class="card">
+          <div class="card-hd amber"><h3>Manifestasi Klinis Kunci</h3><span class="badge b-amber">Kenali</span></div>
+          <div class="card-body"><ul class="clist amber">${g.signs.map(x => `<li>${x}</li>`).join("")}</ul></div>
+        </article>
+        <article class="card">
+          <div class="card-hd ok"><h3>Tatalaksana &amp; Stabilisasi IGD</h3><span class="badge b-ok">Tindakan</span></div>
+          <div class="card-body"><ul class="clist ok">${g.tx.map(x => `<li>${x}</li>`).join("")}</ul></div>
+        </article>
+      </div>
+    `;
+  }
+
+  $("grp-nav").addEventListener("click", e => {
+    const b = e.target.closest(".gbtn");
+    if (!b) return;
+    activeId = b.dataset.id;
+    renderNav(); renderBoard();
+  });
+
+  function renderFc() {
+    $("hud-fc").textContent = `${fcMastered.size} / ${FLASHCARDS.length}`;
+    $("fc-fill").style.width = `${(fcMastered.size / FLASHCARDS.length) * 100}%`;
+    const c = FLASHCARDS[fcIdx];
+    const ok = fcMastered.has(c.id);
+    $("fc-stage").innerHTML = `
+      <div class="flashcard ${fcFlipped ? "flipped" : ""}" id="fc-card" role="button" tabindex="0">
+        <div class="fc-top">
+          <div style="display:flex;gap:7px;flex-wrap:wrap">
+            <span class="badge b-amber">${c.tag}</span>
+            <span class="badge ${fcFlipped ? "b-ok" : "b-sky"}">${fcFlipped ? "JAWABAN & KONSEP" : "PERTANYAAN RECALL"}</span>
+            ${ok ? '<span class="badge b-ok">Dikuasai &check;</span>' : ""}
+          </div>
+          <span class="mono" style="font-size:12px;color:var(--mute)">Kartu ${fcIdx + 1} / ${FLASHCARDS.length}</span>
+        </div>
+        <div>
+          ${!fcFlipped
+            ? `<div class="fc-q">${c.q}</div><p class="fc-clue">${c.clue}</p>`
+            : `<div class="fc-ans">${c.ans}</div><p class="fc-detail">${c.detail}</p>`
+          }
+        </div>
+        <div class="fc-foot">
+          <span>${fcFlipped ? "Klik kartu untuk kembali ke soal" : "Klik kartu (atau Spasi) untuk lihat jawaban"}</span>
+          <span>${fcMastered.size}/${FLASHCARDS.length} dikuasai</span>
+        </div>
+      </div>
+    `;
+    const flip = () => { fcFlipped = !fcFlipped; renderFc(); };
+    $("fc-card").onclick = flip;
+    $("fc-card").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } };
+    $("fc-prev").disabled = fcIdx === 0; $("fc-next").disabled = fcIdx === FLASHCARDS.length - 1;
+  }
+
+  $("fc-prev").onclick = () => { if (fcIdx > 0) { fcIdx--; fcFlipped = false; renderFc(); } };
+  $("fc-next").onclick = () => { if (fcIdx < FLASHCARDS.length - 1) { fcIdx++; fcFlipped = false; renderFc(); } };
+  $("fc-know").onclick = () => { fcMastered.add(FLASHCARDS[fcIdx].id); if (fcIdx < FLASHCARDS.length - 1) { fcIdx++; fcFlipped = false; } else fcFlipped = true; renderFc(); };
+  $("fc-again").onclick = () => { fcMastered.delete(FLASHCARDS[fcIdx].id); if (fcIdx < FLASHCARDS.length - 1) { fcIdx++; fcFlipped = false; } else fcFlipped = false; renderFc(); };
+  document.addEventListener("keydown", e => {
+    if ($("view-flashcard").classList.contains("hidden")) return;
+    if (e.code === "Space" && document.activeElement !== $("fc-card")) { e.preventDefault(); fcFlipped = !fcFlipped; renderFc(); }
+    else if (e.key === "ArrowRight" && fcIdx < FLASHCARDS.length - 1) { fcIdx++; fcFlipped = false; renderFc(); }
+    else if (e.key === "ArrowLeft" && fcIdx > 0) { fcIdx--; fcFlipped = false; renderFc(); }
+  });
+
+  const qTab = new URLSearchParams(location.search).get("tab");
+  if (qTab && ["plants", "mushrooms", "flashcard"].includes(qTab)) switchView(qTab);
+  renderNav(); renderBoard(); renderFc();
+})();
+</script>
+</body>
+</html>

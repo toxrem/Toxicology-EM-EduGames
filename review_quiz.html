@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TOX-SIM // Review Materi &amp; Quiz (4 Topik Inti)</title>
+<meta name="description" content="Hub Review Materi dan Quiz kasus toksikologi IGD TOX-SIM: 4 topik inti (Toxidrome, Gigitan Ular, Hewan Berbisa Non-Ular, Tumbuhan Beracun & Jamur) berdasarkan Pedoman Kemenkes RI 2023 dan kuis kasus by dr. Ghanz." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #050914; --bg-deep: #04070e; --card: #0f172a; --elev: #131c31; --hover: #1b2640;
+  --ink: #e2e8f0; --ink-strong: #ffffff; --mute: #94a3b8; --dim: #64748b;
+  --line: rgba(148, 163, 184, 0.16); --line-strong: rgba(56, 189, 248, 0.44);
+  --sky: #38bdf8; --sky-bg: rgba(56, 189, 248, 0.13);
+  --ok: #10b981; --ok-hi: #34d399; --ok-bg: rgba(16, 185, 129, 0.14);
+  --amber: #f59e0b; --amber-hi: #fbbf24; --amber-bg: rgba(245, 158, 11, 0.14);
+  --violet: #a78bfa; --violet-bg: rgba(167, 139, 250, 0.14);
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html, body {
+  margin: 0; min-height: 100vh; background-color: var(--bg);
+  background-image:
+    radial-gradient(880px 480px at 12% 0%, rgba(56, 189, 248, 0.09), transparent 62%),
+    radial-gradient(760px 460px at 92% 100%, rgba(16, 185, 129, 0.08), transparent 60%);
+  background-attachment: fixed; color: var(--ink); font: 15px/1.6 var(--font-sans);
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
+  display: flex; flex-direction: column;
+}
+::selection { background: var(--sky); color: #020617; }
+h1, h2, h3, h4, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.shell {
+  width: 100%; max-width: 1200px; margin: 0 auto;
+  padding: 18px clamp(14px, 3vw, 28px) 38px;
+  flex: 1 0 auto; display: flex; flex-direction: column; gap: 18px;
+}
+
+/* TOP HUD BAR */
+.hud-bar {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px 18px;
+  background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 16px; padding: 12px 18px; backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+}
+.hud-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.back-link {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 10px;
+  background: var(--elev); border: 1px solid var(--line); color: var(--mute);
+  font-family: var(--font-mono); font-size: 12px; font-weight: 600; transition: all 0.16s ease; white-space: nowrap;
+}
+.back-link:hover { color: #fff; border-color: var(--line-strong); background: var(--hover); }
+.logos { display: flex; align-items: center; gap: 8px; }
+.chip { background: #fff; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.chip.irem { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; }
+.chip.irem img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.34); display: block; }
+.chip.em { height: 40px; border-radius: 10px; padding: 4px 8px; }
+.chip.em img { height: 30px; width: auto; object-fit: contain; display: block; }
+.brand { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
+.brand h1 { font-size: clamp(15px, 1.7vw, 19px); font-weight: 800; letter-spacing: 0.02em; color: #fff; }
+.brand-sub { font-family: var(--font-mono); font-size: 10.5px; color: var(--sky); text-transform: uppercase; letter-spacing: 0.05em; }
+.sim-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 10px;
+  background: var(--ok-bg); border: 1px solid rgba(16, 185, 129, 0.36); color: var(--ok-hi);
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700; white-space: nowrap; transition: all 0.16s ease;
+}
+.sim-pill:hover { background: var(--ok); color: #020617; border-color: var(--ok); }
+@media (max-width: 920px) {
+  .hud-bar { grid-template-columns: 1fr; justify-items: center; padding: 14px; }
+  .hud-left { justify-content: center; }
+}
+
+/* INTRO BANNER */
+.page-intro {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px;
+  background: rgba(15, 23, 42, 0.72); border: 1px solid var(--line); border-radius: 14px; padding: 13px 18px;
+}
+.page-intro p { font-size: 13.5px; color: #cbd5e1; max-width: 72ch; line-height: 1.55; }
+.page-intro strong { color: #fff; }
+.flow-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 11px; }
+.fpill { padding: 4px 10px; border-radius: 999px; background: var(--elev); border: 1px solid var(--line); color: #cbd5e1; }
+.fpill.s1 { border-color: rgba(56, 189, 248, 0.32); color: var(--sky); }
+.fpill.s2 { border-color: rgba(16, 185, 129, 0.32); color: var(--ok-hi); }
+
+/* 2x2 TOPIC GRID */
+.topic-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;
+}
+@media (max-width: 860px) { .topic-grid { grid-template-columns: 1fr; } }
+
+.tcard {
+  background: linear-gradient(165deg, rgba(16, 26, 48, 0.94), rgba(10, 17, 32, 0.97));
+  border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px;
+  display: flex; flex-direction: column; gap: 14px; position: relative; overflow: hidden;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36); transition: border-color 0.18s ease, transform 0.18s ease;
+}
+.tcard::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
+  background: var(--accent, var(--sky)); opacity: 0.85;
+}
+.tcard:hover { border-color: var(--accent-line, rgba(56, 189, 248, 0.42)); }
+.tcard.c-sky { --accent: var(--sky); --accent-line: rgba(56, 189, 248, 0.44); --accent-bg: var(--sky-bg); --accent-hi: var(--sky); }
+.tcard.c-ok { --accent: var(--ok); --accent-line: rgba(16, 185, 129, 0.44); --accent-bg: var(--ok-bg); --accent-hi: var(--ok-hi); }
+.tcard.c-violet { --accent: var(--violet); --accent-line: rgba(167, 139, 250, 0.44); --accent-bg: var(--violet-bg); --accent-hi: var(--violet); }
+.tcard.c-amber { --accent: var(--amber); --accent-line: rgba(245, 158, 11, 0.44); --accent-bg: var(--amber-bg); --accent-hi: var(--amber-hi); }
+
+.tcard-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.tnum {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; padding: 3px 9px; border-radius: 999px;
+  background: var(--accent-bg); color: var(--accent-hi); border: 1px solid var(--accent-line);
+}
+.tsrc { font-family: var(--font-mono); font-size: 10.5px; color: var(--mute); }
+
+.tcard h2 { font-size: clamp(19px, 2vw, 22px); font-weight: 800; color: #fff; line-height: 1.24; letter-spacing: -0.01em; }
+.tcard-desc { font-size: 13.5px; color: #cbd5e1; line-height: 1.56; }
+
+/* TWO STRUCTURED ACTION ROWS PER CARD */
+.action-groups { margin-top: auto; display: grid; gap: 10px; padding-top: 4px; }
+.agroup {
+  background: rgba(7, 13, 27, 0.72); border: 1px solid var(--line); border-radius: 12px;
+  padding: 11px 13px; display: flex; flex-direction: column; gap: 8px;
+}
+.agroup-hd {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--mute);
+}
+.agroup-hd .tag-review { color: var(--sky); }
+.agroup-hd .tag-quiz { color: var(--ok-hi); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 9px 13px; border-radius: 9px; font-size: 13px; font-weight: 700;
+  border: 1px solid var(--line); background: var(--elev); color: var(--ink);
+  transition: all 0.16s ease; line-height: 1.25;
+}
+.btn:hover { background: var(--hover); color: #fff; border-color: rgba(148, 163, 184, 0.38); transform: translateY(-1px); }
+.btn.pri-sky { background: var(--sky); color: #020617; border-color: var(--sky); }
+.btn.pri-sky:hover { background: #7dd3fc; color: #020617; border-color: #7dd3fc; }
+.btn.pri-ok { background: var(--ok); color: #020617; border-color: var(--ok); }
+.btn.pri-ok:hover { background: var(--ok-hi); color: #020617; border-color: var(--ok-hi); }
+.btn.pri-violet { background: var(--violet); color: #020617; border-color: var(--violet); }
+.btn.pri-violet:hover { background: #c4b5fd; color: #020617; border-color: #c4b5fd; }
+.btn.pri-amber { background: var(--amber); color: #020617; border-color: var(--amber); }
+.btn.pri-amber:hover { background: var(--amber-hi); color: #020617; border-color: var(--amber-hi); }
+.btn.ghost { background: rgba(19, 28, 49, 0.65); color: #cbd5e1; font-weight: 600; font-size: 12.5px; }
+.btn.ghost:hover { color: #fff; border-color: var(--line-strong); }
+
+/* SUITE & SIMULATOR FOOTER STRIP */
+.suite-strip {
+  background: rgba(15, 23, 42, 0.8); border: 1px solid var(--line); border-radius: 16px;
+  padding: 15px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px;
+}
+.suite-copy { display: flex; flex-direction: column; gap: 2px; }
+.suite-copy strong { font-size: 14px; color: #fff; }
+.suite-copy span { font-size: 12.5px; color: var(--mute); }
+.suite-links { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.foot {
+  margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+  font-size: 11.5px; color: var(--dim);
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="hud-bar">
+    <div class="hud-left">
+      <a href="./index.html" class="back-link">&larr; Homepage</a>
+      <div class="logos">
+        <span class="chip irem"><img src="./logoIREM.jpg" alt="Logo IREM FKUI-RSCM" /></span>
+        <span class="chip em"><img src="./logoPRODI.jpg" alt="Logo Emergency Medicine UI" /></span>
+      </div>
+    </div>
+    <div class="brand">
+      <h1>TOX-SIM // REVIEW MATERI &amp; QUIZ</h1>
+      <div class="brand-sub">4 Topik Inti Toksikologi IGD &middot; Review Terpandu &amp; Latihan Kasus</div>
+    </div>
+    <a href="./tox_sim_disaster_toxicology_simulatorGemini.html" class="sim-pill">Simulasi Utama &rarr;</a>
+  </header>
+
+  <div class="page-intro">
+    <p>
+      <strong>Alur belajar yang disarankan:</strong> Pilih salah satu dari <strong>4 topik inti</strong> di bawah. Mulai dari <strong>Review Materi</strong> untuk menguasai pola klinis &amp; antidotum dengan cepat, lalu langsung uji keputusanmu di <strong>Quiz Kasus</strong>.
+    </p>
+    <div class="flow-pills">
+      <span class="fpill s1">1. Review Materi &amp; Flashcard</span>
+      <span style="color:var(--dim)">&rarr;</span>
+      <span class="fpill s2">2. Quiz Kasus Klinis</span>
+    </div>
+  </div>
+
+  <main class="topic-grid">
+
+    <!-- TOPIK 1: TOXIDROME -->
+    <article class="tcard c-sky">
+      <div class="tcard-top">
+        <span class="tnum">Topik 01 &middot; Dasar IGD</span>
+        <span class="tsrc">7 Toksidrom + Demo Pemula</span>
+      </div>
+      <h2>Toxidrome</h2>
+      <p class="tcard-desc">
+        Pengenalan konsep 7 toksidrom klasik IGD lewat <strong>4 kunci bedside 60 detik</strong> (pupil, kulit/aksila, bising usus, tanda vital), jembatan keledai, tabel pembanding, dan jebakan klinis umum.
+      </p>
+      <div class="action-groups">
+        <div class="agroup">
+          <div class="agroup-hd"><span class="tag-review">Step 1 &middot; Review Materi</span><span>Terpandu &amp; Flashcard</span></div>
+          <div class="btn-row">
+            <a href="./review_toxidrome.html" class="btn pri-sky">Buka Review Materi &rarr;</a>
+            <a href="./review_toxidrome.html?tab=flashcard" class="btn ghost">Flashcard (12)</a>
+          </div>
+        </div>
+        <div class="agroup">
+          <div class="agroup-hd"><span class="tag-quiz">Step 2 &middot; Quiz Pengenalan</span><span>Interaktif Pemula</span></div>
+          <div class="btn-row">
+            <a href="./Toxidrome%20ER_%20Booth%20PPDS%20Emergency%20Medicine%20CLAUDE.html" class="btn pri-ok">Quiz: Toxidrome Demo Pemula &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- TOPIK 2: GIGITAN ULAR -->
+    <article class="tcard c-ok">
+      <div class="tcard-top">
+        <span class="tnum">Topik 02 &middot; Envenomasi</span>
+        <span class="tsrc">Kemenkes RI 2023 (Bab 2&ndash;4)</span>
+      </div>
+      <h2>Gigitan Ular Berbisa</h2>
+      <p class="tcard-desc">
+        5 sindrom klinis WHO/Kemenkes, pembeda <em>vulnus ictum</em> vs <em>abrasio</em>, P3K benar/salah, uji RPP &amp; 20WBCT, sindrom kompartemen (&Delta;P &lt;30 mmHg), venom oftalmia, dan 8 antivenom.
+      </p>
+      <div class="action-groups">
+        <div class="agroup">
+          <div class="agroup-hd"><span class="tag-review">Step 1 &middot; Review Materi</span><span>Bab 2&ndash;4 + Flashcard</span></div>
+          <div class="btn-row">
+            <a href="./review_gigitan_ular.html" class="btn pri-ok">Buka Review Materi &rarr;</a>
+            <a href="./review_gigitan_ular.html?tab=flashcard" class="btn ghost">Flashcard (12)</a>
+          </div>
+        </div>
+        <div class="agroup">
+          <div class="agroup-hd"><span class="tag-quiz">Step 2 &middot; Quiz Kasus</span><span>by dr. Ghanz</span></div>
+          <div class="btn-row">
+            <a href="./Kuis%20Kasus%20Gigitan%20dan%20Racun_V3.html?case=hijau" class="btn ghost">Kuis v3: Ular Hijau / Laut &rarr;</a>
+            <a href="./simulasi_game_igd_toksikologi_v7.html?case=1" class="btn ghost">Simulasi v7: Ular Tanah / Weling &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- TOPIK 3: HEWAN BERBISA NON-ULAR -->
+    <article class="tcard c-violet">
+      <div class="tcard-top">
+        <span class="tnum">Topik 03 &middot; Laut &amp; Arthropoda</span>
+        <span class="tsrc">Kemenkes RI 2023 (Bab 5) + dr. GIR</span>
+      </div>
+      <h2>Hewan Berbisa (Non-Ular)</h2>
+      <p class="tcard-desc">
+        Infografis 8 kelompok toksin (A&ndash;H), peta pertolongan pertama (air hangat 42&ndash;45 &deg;C vs cuka 5% vs kompres es vs PBI), matriks 17 hewan berbisa, dan klarifikasi klinis dr. GIR.
+      </p>
+      <div class="action-groups">
+        <div class="agroup">
+          <div class="agroup-hd"><span class="tag-review">Step 1 &middot; Review Materi</span><span>Tahap 1&ndash;3 + Flashcard</span></div>
+          <div class="btn-row">
+            <a href="./panduan_toksin_hewan_berbisa.html" class="btn pri-violet">Buka Review Materi &rarr;</a>
+            <a href="./panduan_toksin_hewan_berbisa.html?tab=flashcard" class="btn ghost">Flashcard (16)</a>
+          </div>
+        </div>
+        <div class="agroup">
+          <div class="agroup-hd"><span class="tag-quiz">Step 2 &middot; Quiz Kasus</span><span>by dr. Ghanz</span></div>
+          <div class="btn-row">
+            <a href="./Kuis%20Kasus%20Gigitan%20dan%20Racun_V3.html?case=ubur" class="btn ghost">Kuis v3: Ubur-Ubur Kotak &rarr;</a>
+            <a href="./simulasi_game_igd_toksikologi_v7.html?case=3" class="btn ghost">Simulasi v7: Tawon Vespa &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- TOPIK 4: TUMBUHAN BERACUN & JAMUR -->
+    <article class="tcard c-amber">
+      <div class="tcard-top">
+        <span class="tnum">Topik 04 &middot; Botani &amp; Mikologi</span>
+        <span class="tsrc">Kemenkes RI 2023 (Bab 6)</span>
+      </div>
+      <h2>Tumbuhan Beracun &amp; Jamur</h2>
+      <p class="tcard-desc">
+        5 kelompok tumbuhan beracun (Kecubung, Biji Bintaro, Aconitum, <em>Taxus sumatrana</em>, Sianotoksin singkong, Jelatang Gajah) serta 6 sindrom jamur makro termasuk Amatoksin tahan panas.
+      </p>
+      <div class="action-groups">
+        <div class="agroup">
+          <div class="agroup-hd"><span class="tag-review">Step 1 &middot; Review Materi</span><span>Bab 6 + Flashcard</span></div>
+          <div class="btn-row">
+            <a href="./review_tumbuhan.html" class="btn pri-amber">Buka Review Materi &rarr;</a>
+            <a href="./review_tumbuhan.html?tab=flashcard" class="btn ghost">Flashcard (10)</a>
+          </div>
+        </div>
+        <div class="agroup">
+          <div class="agroup-hd"><span class="tag-quiz">Step 2 &middot; Quiz Kasus</span><span>by dr. Ghanz</span></div>
+          <div class="btn-row">
+            <a href="./Kuis%20Kasus%20Gigitan%20dan%20Racun_V3.html?case=bintaro" class="btn ghost">Kuis v3: Biji Bintaro &rarr;</a>
+            <a href="./simulasi_game_igd_toksikologi_v7.html?case=4" class="btn ghost">Simulasi v7: Kecubung Hutan &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <section class="suite-strip" aria-label="Akses paket lengkap dan simulasi utama">
+    <div class="suite-copy">
+      <strong>Ingin mengerjakan seluruh paket kuis sekaligus atau langsung masuk Simulasi IGD?</strong>
+      <span>Akses seri lengkap 4 kasus by dr. Ghanz atau lanjutkan ke Simulator Resusitasi Utama TOX-SIM.</span>
+    </div>
+    <div class="suite-links">
+      <a href="./Kuis%20Kasus%20Gigitan%20dan%20Racun_V3.html" class="btn ghost">Semua Kuis v3 (4 Kasus)</a>
+      <a href="./simulasi_game_igd_toksikologi_v7.html" class="btn ghost">Semua Simulasi v7 (4 Kasus)</a>
+      <a href="./tox_sim_disaster_toxicology_simulatorGemini.html" class="btn pri-ok">Simulasi Utama IGD &rarr;</a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>TOX-SIM // Emergency Toxicology Resuscitation Simulator &middot; Prodi Emergency Medicine UI &amp; IREM FKUI-RSCM.</span>
+    <span>Modul edukasi medis berbasis Pedoman Kemenkes RI 2023 &amp; referensi toksikologi klinis.</span>
+  </footer>
+
+</div>
+</body>
+</html>

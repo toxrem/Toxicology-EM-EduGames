@@ -14,10 +14,8 @@
       --bg: #050914;
       --bg-surface: #0c1425;
       --bg-card: #101a30;
-      --bg-elevated: #16233f;
       --bg-inset: #070d1b;
-      --line: rgba(148, 163, 184, 0.14);
-      --line-hover: rgba(148, 163, 184, 0.28);
+      --line: rgba(148, 163, 184, 0.15);
       --ink: #e2e8f0;
       --ink-strong: #ffffff;
       --mute: #94a3b8;
@@ -26,795 +24,455 @@
       --emerald-hi: #34d399;
       --emerald-bg: rgba(16, 185, 129, 0.12);
       --sky: #38bdf8;
+      --sky-hi: #7dd3fc;
       --sky-bg: rgba(56, 189, 248, 0.12);
-      --amber: #f59e0b;
       --amber-hi: #fbbf24;
-      --amber-bg: rgba(245, 158, 11, 0.12);
-      --rose: #fb7185;
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       --font-pixel: "Press Start 2P", monospace;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      min-width: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 
     html, body {
       margin: 0;
       min-height: 100vh;
       background-color: var(--bg);
       background-image:
-        radial-gradient(900px 500px at 14% 0%, rgba(16, 185, 129, 0.09), transparent 62%),
-        radial-gradient(760px 480px at 92% 100%, rgba(56, 189, 248, 0.08), transparent 60%);
+        radial-gradient(920px 520px at 14% 0%, rgba(16, 185, 129, 0.09), transparent 62%),
+        radial-gradient(780px 500px at 88% 100%, rgba(56, 189, 248, 0.09), transparent 60%);
       background-attachment: fixed;
       color: var(--ink);
       font: 15px/1.6 var(--font-sans);
       -webkit-font-smoothing: antialiased;
       display: flex;
       flex-direction: column;
+      overflow-x: clip;
     }
 
-    ::selection {
-      background: var(--emerald);
-      color: #020617;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    a:focus-visible {
-      outline: 2px solid var(--sky);
-      outline-offset: 3px;
-    }
-
-    h1, h2, h3, h4, p {
-      margin: 0;
-    }
+    ::selection { background: var(--emerald); color: #020617; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+    h1, h2, h3, p { margin: 0; }
 
     .container {
       width: 100%;
-      max-width: 1220px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 0 clamp(16px, 3vw, 32px);
+      padding: 0 clamp(16px, 3vw, 28px);
     }
 
     /* TOP INSTITUTIONAL BAR */
-    .topbar {
-      padding: 20px 0 0;
-    }
+    .topbar { padding: 18px 0 0; }
 
     .topbar-inner {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      background: rgba(12, 20, 37, 0.84);
+      gap: 12px 16px;
+      background: rgba(12, 20, 37, 0.86);
       border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 12px 18px;
+      padding: 11px 16px;
       backdrop-filter: blur(12px);
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
-    .brand-cluster {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .logos {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .brand-cluster { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .logos { display: inline-flex; align-items: center; gap: 8px; }
 
     .logo-irem {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      overflow: hidden;
-      background: #ffffff;
-      border: 1.5px solid rgba(255, 255, 255, 0.2);
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 40px; height: 40px; border-radius: 50%; overflow: hidden;
+      background: #fff; border: 1.5px solid rgba(255, 255, 255, 0.2); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
     }
-
-    .logo-irem img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scale(1.34);
-      display: block;
-    }
+    .logo-irem img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.34); display: block; }
 
     .logo-prodi {
-      height: 42px;
-      padding: 4px 9px;
-      border-radius: 10px;
-      background: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      height: 40px; padding: 4px 9px; border-radius: 10px;
+      background: #fff; border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex; align-items: center;
+    }
+    .logo-prodi img { height: 30px; width: auto; object-fit: contain; display: block; }
+
+    .brand-divider { width: 1px; height: 26px; background: var(--line); }
+    .brand-meta { display: flex; flex-direction: column; gap: 1px; }
+    .brand-kicker {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--emerald-hi);
+    }
+    .brand-org { font-size: 12.5px; color: var(--mute); }
+
+    .meta-tag {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      padding: 5px 10px; border-radius: 8px;
+      background: var(--bg-inset); border: 1px solid var(--line); color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    /* CENTERED MINIMALIST PORTAL */
+    main {
+      flex: 1 0 auto;
       display: flex;
       align-items: center;
+      padding: clamp(26px, 4.5vh, 46px) 0 clamp(26px, 4vh, 40px);
     }
 
-    .logo-prodi img {
-      height: 32px;
-      width: auto;
-      object-fit: contain;
-      display: block;
-    }
-
-    .brand-divider {
-      width: 1px;
-      height: 28px;
-      background: var(--line);
-    }
-
-    .brand-meta {
+    .portal-wrap {
+      width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 1px;
+      align-items: center;
+      gap: clamp(24px, 3.6vh, 36px);
     }
 
-    .brand-kicker {
+    .hero-head {
+      text-align: center;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-eyebrow {
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
+      color: var(--sky);
+    }
+
+    .hero-wordmark {
+      font-family: var(--font-pixel);
+      font-size: clamp(28px, 4.2vw, 44px);
+      line-height: 1.3;
       color: var(--emerald-hi);
+      letter-spacing: 0.03em;
+      text-shadow: 0 0 28px rgba(16, 185, 129, 0.25);
     }
 
-    .brand-org {
-      font-size: 12.5px;
+    .hero-subtitle {
+      font-size: clamp(18px, 2.2vw, 24px);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--ink-strong);
+    }
+
+    .hero-lead {
+      font-size: 14.5px;
+      line-height: 1.62;
       color: var(--mute);
+      max-width: 56ch;
     }
 
-    .topbar-meta {
+    /* TWO PRIMARY PORTAL BUTTONS / CARDS */
+    .choice-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(16px, 2.4vw, 24px);
+      align-items: stretch;
+    }
+
+    .choice-card {
+      background: linear-gradient(165deg, rgba(16, 26, 48, 0.94), rgba(10, 17, 32, 0.97));
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: clamp(22px, 3vw, 30px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .choice-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: var(--accent);
+      opacity: 0.9;
+    }
+
+    .choice-card.c-review {
+      --accent: var(--sky);
+      --accent-hi: var(--sky-hi);
+      --accent-bg: var(--sky-bg);
+      --accent-line: rgba(56, 189, 248, 0.45);
+      --accent-glow: rgba(56, 189, 248, 0.16);
+    }
+
+    .choice-card.c-sim {
+      --accent: var(--emerald);
+      --accent-hi: var(--emerald-hi);
+      --accent-bg: var(--emerald-bg);
+      --accent-line: rgba(16, 185, 129, 0.48);
+      --accent-glow: rgba(16, 185, 129, 0.18);
+    }
+
+    .choice-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-line);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.52), 0 0 0 1px var(--accent-glow);
+    }
+
+    .choice-top {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--mute);
     }
 
-    .meta-tag {
-      padding: 5px 10px;
+    .choice-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-bg);
+      color: var(--accent-hi);
+      border: 1px solid var(--accent-line);
+    }
+
+    .choice-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-line);
+      color: var(--accent-hi);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .choice-body { display: flex; flex-direction: column; gap: 10px; }
+
+    .choice-title {
+      font-size: clamp(23px, 2.5vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-strong);
+      line-height: 1.2;
+    }
+
+    .choice-desc {
+      font-size: 14px;
+      line-height: 1.62;
+      color: #cbd5e1;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 2px;
+    }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
       border-radius: 8px;
       background: var(--bg-inset);
       border: 1px solid var(--line);
       color: #cbd5e1;
     }
 
-    /* MAIN SHOWCASE */
-    main {
-      flex: 1 0 auto;
+    .device-hint {
       display: flex;
       align-items: center;
-      padding: 24px 0 32px;
-    }
-
-    .portal-grid {
-      width: 100%;
-      display: grid;
-      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.96fr);
-      gap: 24px;
-      align-items: stretch;
-    }
-
-    /* LEFT: FEATURED MAIN SIMULATOR */
-    .hero-card {
-      background: linear-gradient(165deg, rgba(16, 26, 48, 0.94), rgba(10, 17, 32, 0.96));
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: clamp(24px, 3vw, 34px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-card::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.55), transparent);
-      pointer-events: none;
-    }
-
-    .hero-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--sky);
-      margin-bottom: 12px;
-    }
-
-    .hero-wordmark {
-      font-family: var(--font-pixel);
-      font-size: clamp(26px, 3.2vw, 38px);
-      line-height: 1.35;
-      color: var(--emerald-hi);
-      letter-spacing: 0.02em;
-      margin-bottom: 10px;
-    }
-
-    .hero-subtitle {
-      font-size: clamp(20px, 2.2vw, 26px);
-      font-weight: 800;
-      line-height: 1.25;
-      letter-spacing: -0.02em;
-      color: var(--ink-strong);
-      margin-bottom: 14px;
-    }
-
-    .hero-lead {
-      font-size: 14.5px;
-      line-height: 1.68;
-      color: #cbd5e1;
-      max-width: 58ch;
-      margin-bottom: 22px;
-    }
-
-    /* 3 CLINICAL PILLARS */
-    .pillars {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      background: var(--bg-inset);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 18px;
-    }
-
-    .pillar {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .pillar + .pillar {
-      padding-left: 12px;
-      border-left: 1px solid var(--line);
-    }
-
-    .pillar-title {
-      font-family: var(--font-mono);
+      gap: 8px;
       font-size: 12px;
-      font-weight: 700;
-      line-height: 1.35;
-    }
-
-    .pillar-title.c-emerald { color: var(--emerald-hi); }
-    .pillar-title.c-amber { color: var(--amber-hi); }
-    .pillar-title.c-rose { color: var(--rose); }
-
-    .pillar-desc {
-      font-size: 12px;
-      line-height: 1.5;
-      color: var(--mute);
-    }
-
-    /* DEVICE RECOMMENDATION STRIP */
-    .device-note {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      background: rgba(245, 158, 11, 0.08);
-      border: 1px solid rgba(245, 158, 11, 0.24);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 12.5px;
-      line-height: 1.55;
       color: #fde68a;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      border-radius: 10px;
+      padding: 8px 11px;
+      line-height: 1.45;
     }
+    .device-hint svg { width: 16px; height: 16px; color: var(--amber-hi); flex-shrink: 0; }
 
-    .device-note svg {
-      width: 18px;
-      height: 18px;
-      color: var(--amber-hi);
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .device-note strong {
-      color: #ffffff;
-    }
-
-    /* PRIMARY CTA */
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding-top: 4px;
-    }
-
-    .btn-primary {
+    .choice-cta {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 14px 26px;
+      gap: 9px;
+      width: 100%;
+      padding: 14px 20px;
       border-radius: 12px;
-      background: var(--emerald);
+      background: var(--accent);
       color: #020617;
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: -0.01em;
-      box-shadow: 0 12px 28px -10px rgba(16, 185, 129, 0.65);
-      transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+      transition: background 0.18s ease, transform 0.18s ease;
     }
 
-    .btn-primary:hover {
-      background: var(--emerald-hi);
-      transform: translateY(-2px);
-      box-shadow: 0 16px 32px -10px rgba(52, 211, 153, 0.72);
-    }
-
-    .btn-primary svg {
-      width: 18px;
-      height: 18px;
-      transition: transform 0.18s ease;
-    }
-
-    .btn-primary:hover svg {
-      transform: translateX(3px);
-    }
-
-    .hero-spec {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--mute);
-    }
-
-    /* RIGHT: COMPANION MODULES STACK */
-    .side-stack {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .module-group {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .group-hd {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 0 2px;
-    }
-
-    .group-title {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--mute);
-    }
-
-    .group-sub {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--dim);
-    }
-
-    .mod-card {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      background: var(--bg-surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 18px 20px;
-      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
-    }
-
-    .mod-card:hover {
-      background: var(--bg-card);
-      border-color: var(--line-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42);
-    }
-
-    .mod-card.featured {
-      background: linear-gradient(155deg, rgba(16, 26, 48, 0.95), rgba(12, 20, 37, 0.92));
-      border-color: rgba(245, 158, 11, 0.34);
-    }
-
-    .mod-card.featured:hover {
-      border-color: rgba(251, 191, 36, 0.62);
-    }
-
-    .mod-card.study {
-      background: linear-gradient(155deg, rgba(14, 34, 56, 0.92), rgba(12, 20, 37, 0.94));
-      border-color: rgba(56, 189, 248, 0.34);
-    }
-
-    .mod-card.study:hover {
-      border-color: rgba(56, 189, 248, 0.65);
-    }
-
-    .mod-card.study .mod-cta {
-      color: var(--sky);
-    }
-
-    .mod-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .badges {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--bg-inset);
-      color: #cbd5e1;
-    }
-
-    .badge.sky {
-      background: var(--sky-bg);
-      color: var(--sky);
-      border-color: rgba(56, 189, 248, 0.28);
-    }
-
-    .badge.amber {
-      background: var(--amber-bg);
-      color: var(--amber-hi);
-      border-color: rgba(245, 158, 11, 0.3);
-    }
-
-    .badge.emerald {
-      background: var(--emerald-bg);
-      color: var(--emerald-hi);
-      border-color: rgba(16, 185, 129, 0.3);
-    }
-
-    .mod-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      margin-left: auto;
-      white-space: nowrap;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--mute);
-      transition: color 0.18s ease, transform 0.18s ease;
-    }
-
-    .mod-card:hover .mod-cta {
-      color: var(--ink-strong);
-      transform: translateX(3px);
-    }
-
-    .mod-card.featured .mod-cta {
-      color: var(--amber-hi);
-    }
-
-    .mod-cta svg {
-      width: 14px;
-      height: 14px;
-    }
-
-    .mod-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--ink-strong);
-      line-height: 1.3;
-      transition: color 0.18s ease;
-    }
-
-    .mod-card:hover .mod-title {
-      color: var(--sky);
-    }
-
-    .mod-card.featured:hover .mod-title {
-      color: var(--amber-hi);
-    }
-
-    .mod-desc {
-      font-size: 13px;
-      line-height: 1.55;
-      color: var(--mute);
-    }
-
-    .mod-desc strong {
-      color: #cbd5e1;
-      font-weight: 600;
-    }
-
-    .group-divider {
-      height: 1px;
-      background: var(--line);
-      margin: 2px 0;
-    }
+    .choice-card:hover .choice-cta { background: var(--accent-hi); }
+    .choice-cta svg { width: 18px; height: 18px; transition: transform 0.18s ease; }
+    .choice-card:hover .choice-cta svg { transform: translateX(4px); }
 
     /* FOOTER */
     footer {
-      border-top: 1px solid rgba(148, 163, 184, 0.1);
+      border-top: 1px solid var(--line);
       padding: 16px 0 22px;
-      text-align: center;
-      font-size: 12px;
-      line-height: 1.6;
       color: var(--dim);
+      font-size: 12px;
     }
 
-    footer strong {
-      color: var(--mute);
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
     }
 
-    /* RESPONSIVE */
-    @media (max-width: 1020px) {
-      .portal-grid {
-        grid-template-columns: 1fr;
-      }
-      main {
-        align-items: flex-start;
-      }
-    }
+    .footer-inner strong { color: var(--mute); font-weight: 600; }
 
-    @media (max-width: 680px) {
-      .brand-divider {
-        display: none;
-      }
-      .pillars {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
-      .pillar + .pillar {
-        padding-left: 0;
-        padding-top: 12px;
-        border-left: none;
-        border-top: 1px solid var(--line);
-      }
-      .btn-primary {
-        width: 100%;
-      }
-      .hero-actions {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .hero-spec {
-        text-align: center;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition: none !important;
-      }
+    @media (max-width: 780px) {
+      .choice-grid { grid-template-columns: 1fr; }
+      .brand-divider { display: none; }
+      .topbar-inner { justify-content: center; text-align: center; }
+      .brand-cluster { justify-content: center; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Institutional Bar -->
   <header class="topbar">
     <div class="container">
       <div class="topbar-inner">
         <div class="brand-cluster">
           <div class="logos">
-            <div class="logo-irem">
-              <img src="./logoIREM.jpg" alt="Logo IREM FKUI-RSCM" />
-            </div>
-            <div class="logo-prodi">
-              <img src="./logoPRODI.jpg" alt="Logo Program Studi Emergency Medicine UI" />
-            </div>
+            <span class="logo-irem"><img src="./logoIREM.jpg" alt="Logo IREM FKUI-RSCM" /></span>
+            <span class="logo-prodi"><img src="./logoPRODI.jpg" alt="Logo Program Studi Emergency Medicine UI" /></span>
           </div>
           <span class="brand-divider" aria-hidden="true"></span>
           <div class="brand-meta">
             <span class="brand-kicker">ALR-ClinicalTools // EM EduGames</span>
-            <span class="brand-org">Prodi Emergency Medicine UI &amp; IREM FKUI-RSCM</span>
+            <span class="brand-org">Prodi Emergency Medicine UI &middot; IREM FKUI-RSCM</span>
           </div>
         </div>
-
-        <div class="topbar-meta">
-          <span class="meta-tag">5 Modul Klinis</span>
-          <span>v2.1</span>
-        </div>
+        <span class="meta-tag">TOX-SIM v3.0</span>
       </div>
     </div>
   </header>
 
-  <!-- Main Portal Showcase -->
   <main>
     <div class="container">
-      <div class="portal-grid">
+      <div class="portal-wrap">
 
-        <!-- Kolom Kiri: Simulator Utama TOX-SIM -->
-        <section class="hero-card" aria-labelledby="main-sim-title">
-          <div>
-            <p class="hero-eyebrow">Simulator Utama &middot; IGD Toksikologi</p>
-            <h1 class="hero-wordmark" id="main-sim-title">TOX-SIM</h1>
-            <h2 class="hero-subtitle">Emergency Toxicology Resuscitation Simulator</h2>
-            <p class="hero-lead">
-              Simulasi klinis interaktif berbasis skenario kegawatdaruratan toksikologi di Instalasi Gawat Darurat (IGD). Dirancang untuk melatih identifikasi cepat toksidrom, stabilisasi resusitasi, serta pemberian terapi antidotum secara tepat waktu.
-            </p>
-
-            <div class="pillars">
-              <div class="pillar">
-                <span class="pillar-title c-emerald">01. Triase &amp; Dekontaminasi</span>
-                <p class="pillar-desc">Identifikasi paparan zat berbahaya dan proteksi keselamatan tim medis.</p>
-              </div>
-              <div class="pillar">
-                <span class="pillar-title c-amber">02. Pengenalan Toksidrom</span>
-                <p class="pillar-desc">Analisis tanda vital, pupil, kulit, EKG, dan manifestasi klinis akut.</p>
-              </div>
-              <div class="pillar">
-                <span class="pillar-title c-rose">03. Resusitasi &amp; Antidotum</span>
-                <p class="pillar-desc">Stabilisasi ABCDE dan pemberian antidotum spesifik tepat waktu.</p>
-              </div>
-            </div>
-
-            <div class="device-note" role="note">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
-              </svg>
-              <p>
-                <strong>Rekomendasi Perangkat:</strong> Simulasi utama memiliki tampilan klinis multi-panel yang padat sehingga optimal dimainkan di <strong>Laptop / Desktop (minimal Tablet)</strong>.
-              </p>
-            </div>
-          </div>
-
-          <div class="hero-actions">
-            <a href="./tox_sim_disaster_toxicology_simulatorGemini.html" class="btn-primary">
-              <span>Mulai Simulasi Utama</span>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
-              </svg>
-            </a>
-            <span class="hero-spec">7 Kasus &middot; Mode Training &amp; Mystery</span>
-          </div>
+        <section class="hero-head" aria-label="Judul Portal TOX-SIM">
+          <span class="hero-eyebrow">Emergency Medicine Toxicology Portal</span>
+          <h1 class="hero-wordmark">TOX-SIM</h1>
+          <h2 class="hero-subtitle">Emergency Toxicology Resuscitation Simulator</h2>
+          <p class="hero-lead">
+            Pilih jalur belajarmu: kuasai materi &amp; kuis per topik terlebih dahulu, atau langsung masuk ke ruang resusitasi simulasi IGD.
+          </p>
         </section>
 
-        <!-- Kolom Kanan: Demo Pemula & Seri Kasus dr. Ghanz -->
-        <aside class="side-stack" aria-label="Modul simulasi lainnya">
+        <section class="choice-grid" aria-label="Menu Utama TOX-SIM">
 
-          <!-- Versi Alternatif untuk Demo -->
-          <section class="module-group" aria-labelledby="demo-heading">
-            <div class="group-hd">
-              <h3 class="group-title" id="demo-heading">Versi Alternatif untuk Demo</h3>
-              <span class="group-sub">Pemula</span>
+          <!-- BUTTON 1: REVIEW & QUIZ -->
+          <a href="./review_quiz.html" class="choice-card c-review">
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div class="choice-top">
+                <span class="choice-kicker">01 &middot; Belajar &amp; Latihan</span>
+                <span class="choice-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                  </svg>
+                </span>
+              </div>
+
+              <div class="choice-body">
+                <h3 class="choice-title">Review &amp; Quiz</h3>
+                <p class="choice-desc">
+                  Ringkasan konsep terpandu, flashcard kilat, <strong>Toxidrome Demo Pemula</strong>, serta paket kuis kasus klinis <strong>by dr. Ghanz</strong> dalam 4 topik terstruktur.
+                </p>
+                <div class="pill-list">
+                  <span class="pill">1. Toxidrome</span>
+                  <span class="pill">2. Gigitan Ular</span>
+                  <span class="pill">3. Hewan Berbisa</span>
+                  <span class="pill">4. Tumbuhan &amp; Jamur</span>
+                </div>
+              </div>
             </div>
 
-            <a href="./Toxidrome%20ER_%20Booth%20PPDS%20Emergency%20Medicine%20CLAUDE.html" class="mod-card">
-              <div class="mod-top">
-                <div class="badges">
-                  <span class="badge sky">Demo Pemula</span>
-                  <span class="badge">5 Toksidrom</span>
-                </div>
-                <span class="mod-cta">
-                  Mainkan
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+            <span class="choice-cta">
+              <span>Buka Review &amp; Quiz</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+              </svg>
+            </span>
+          </a>
+
+          <!-- BUTTON 2: SIMULASI -->
+          <a href="./tox_sim_disaster_toxicology_simulatorGemini.html" class="choice-card c-sim">
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div class="choice-top">
+                <span class="choice-kicker">02 &middot; Resusitasi IGD</span>
+                <span class="choice-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
                   </svg>
                 </span>
               </div>
-              <h4 class="mod-title">Toxidrome: Simplified Demo for Beginners</h4>
-              <p class="mod-desc">
-                Versi ringkas yang disederhanakan untuk pengenalan 5 toksidrom klasik, pemeriksaan fisik terarah, dan pemilihan antidotum dasar.
-              </p>
-            </a>
-          </section>
 
-          <div class="group-divider" aria-hidden="true"></div>
-
-          <!-- Rilis Seri Envenomasi & Toksikologi IGD (by dr. Ghanz) -->
-          <section class="module-group" aria-labelledby="release-heading">
-            <div class="group-hd">
-              <h3 class="group-title" id="release-heading">Rilis Kasus IGD &amp; Envenomasi</h3>
-              <span class="group-sub">by dr. Ghanz</span>
+              <div class="choice-body">
+                <h3 class="choice-title">Simulasi</h3>
+                <p class="choice-desc">
+                  Simulasi utama resusitasi toksikologi IGD dengan monitor bedside interaktif, keputusan dekontaminasi, stabilisasi ABCD, hingga pemberian antidotum secara real-time.
+                </p>
+                <div class="pill-list">
+                  <span class="pill">7 Kasus Resusitasi</span>
+                  <span class="pill">Monitor Bedside</span>
+                  <span class="pill">Mode Training &amp; Mystery</span>
+                </div>
+                <div class="device-hint">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" />
+                  </svg>
+                  <span>Optimal dibuka di <strong>Laptop / Desktop / Tablet (landscape)</strong>.</span>
+                </div>
+              </div>
             </div>
 
-            <a href="./panduan_toksin_hewan_berbisa.html" class="mod-card study">
-              <div class="mod-top">
-                <div class="badges">
-                  <span class="badge sky">Belajar Dulu</span>
-                  <span class="badge">Infografis &middot; Flashcard</span>
-                </div>
-                <span class="mod-cta">
-                  Buka Materi
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
-                  </svg>
-                </span>
-              </div>
-              <h4 class="mod-title">Klik untuk Belajar Dulu: Toksin Hewan Berbisa</h4>
-              <p class="mod-desc">
-                Pengenalan kilat 8 kelompok toksin non-ular (A&ndash;H), peta pertolongan pertama, matriks 17 hewan, antivenom, dan 16 flashcard (<strong>Kemenkes 2023 &amp; dr. GIR</strong>).
-              </p>
-            </a>
+            <span class="choice-cta">
+              <span>Mulai Simulasi Utama</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+              </svg>
+            </span>
+          </a>
 
-            <a href="./simulasi_game_igd_toksikologi_v7.html" class="mod-card">
-              <div class="mod-top">
-                <div class="badges">
-                  <span class="badge amber">v7.0</span>
-                  <span class="badge">by dr. Ghanz</span>
-                </div>
-                <span class="mod-cta">
-                  Mainkan
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
-                  </svg>
-                </span>
-              </div>
-              <h4 class="mod-title">Simulasi Game IGD Toksikologi (v7)</h4>
-              <p class="mod-desc">
-                Skenario simulasi kasus kegawatdaruratan envenomasi dan toksikologi IGD multi-fase (<strong>by dr. Ghanz</strong>) untuk melatih alur evaluasi klinis dan tata laksana emergensi.
-              </p>
-            </a>
-
-            <a href="./Kuis%20Kasus%20Gigitan%20dan%20Racun_V3.html" class="mod-card featured">
-              <div class="mod-top">
-                <div class="badges">
-                  <span class="badge amber">v3.0</span>
-                  <span class="badge">by dr. Ghanz</span>
-                  <span class="badge emerald">Terbaru</span>
-                </div>
-                <span class="mod-cta">
-                  Mainkan
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
-                  </svg>
-                </span>
-              </div>
-              <h4 class="mod-title">Kuis Kasus Gigitan dan Racun (v3)</h4>
-              <p class="mod-desc">
-                Kuis interaktif 7 langkah berbasis kasus klinis envenomasi gigitan, sengatan hewan berbisa, dan keracunan tumbuhan (<strong>by dr. Ghanz</strong>) dengan monitor bedside dan pembahasan Kemenkes 2023.
-              </p>
-            </a>
-          </section>
-
-        </aside>
+        </section>
 
       </div>
     </div>
   </main>
 
-  <!-- Footer / Disclaimer -->
   <footer>
     <div class="container">
-      <p>
-        <strong>Disclaimer Edukasi:</strong> Perangkat lunak ini dibuat khusus untuk tujuan simulasi pendidikan medis dan tidak menggantikan protokol klinis resmi maupun keputusan dokter penanggung jawab pasien di dunia nyata.
-      </p>
+      <div class="footer-inner">
+        <span><strong>Disclaimer Medis:</strong> Media simulasi &amp; edukasi klinis untuk pembelajaran; bukan pengganti panduan tatalaksana pasien nyata.</span>
+        <span>Prodi Emergency Medicine UI &middot; IREM FKUI-RSCM</span>
+      </div>
     </div>
   </footer>
 

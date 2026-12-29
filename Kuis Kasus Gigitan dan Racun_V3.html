@@ -1178,6 +1178,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
 const L="ABCD";
 const state={};let cur=CASES[0].id;
+const qCase=new URLSearchParams(location.search).get("case");if(qCase&&CASES.some(x=>x.id===qCase))cur=qCase;
 const st=id=>state[id]||(state[id]={step:0,ans:[],order:CASES.find(x=>x.id===id).steps.map(()=>shuffle([0,1,2,3]))});
 const ECG={
   sinus:{lab:"SINUS",beat:[[0,0],[14,0],[18,-5],[22,0],[28,0],[31,6],[35,-34],[39,14],[42,0],[56,0],[64,-8],[72,0]],w:100},
