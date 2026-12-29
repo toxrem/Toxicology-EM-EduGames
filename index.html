@@ -154,6 +154,32 @@
       text-shadow: 0 0 28px rgba(16, 185, 129, 0.25);
     }
 
+    .hero-acronym {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #cbd5e1;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.24);
+      border-radius: 999px;
+      padding: 5px 14px;
+    }
+
+    .hero-acronym b {
+      color: var(--emerald-hi);
+      font-weight: 800;
+    }
+
+    .hero-acronym .sep {
+      color: var(--dim);
+    }
+
     .hero-subtitle {
       font-size: clamp(18px, 2.2vw, 24px);
       font-weight: 800;
@@ -379,6 +405,15 @@
         <section class="hero-head" aria-label="Judul Portal TOX-REM">
           <span class="hero-eyebrow">Emergency Medicine Toxicology Portal</span>
           <h1 class="hero-wordmark">TOX-REM</h1>
+          <div class="hero-acronym" aria-label="Kepanjangan TOX-REM">
+            <span><b>TOX</b>icology</span>
+            <span class="sep">&middot;</span>
+            <span><b>R</b>esuscitation</span>
+            <span class="sep">&middot;</span>
+            <span><b>E</b>valuation</span>
+            <span class="sep">&middot;</span>
+            <span><b>M</b>anagement</span>
+          </div>
           <h2 class="hero-subtitle">Emergency Toxicology Resuscitation Simulator</h2>
           <p class="hero-lead">
             Pilih jalur belajarmu: kuasai materi &amp; kuis per topik terlebih dahulu, atau langsung masuk ke ruang resusitasi simulasi IGD.
