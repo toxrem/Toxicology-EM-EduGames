@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TOX-SIM // Belajar Dulu: Toksin Hewan Berbisa (Infografis &amp; Flashcard)</title>
+<meta name="description" content="Panduan belajar kilat interaktif 8 kelompok toksin hewan berbisa selain ular (infografis klinis, matriks hewan, pertolongan pertama, antivenom, dan flashcard) — Kemenkes RI 2023 &amp; Klarifikasi dr. GIR." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #050914;
+  --bg-deep: #04070e;
+  --card: #0f172a;
+  --elev: #131c31;
+  --hover: #1b2640;
+  --ink: #e2e8f0;
+  --ink-strong: #ffffff;
+  --mute: #94a3b8;
+  --dim: #64748b;
+  --line: rgba(148, 163, 184, 0.16);
+  --line-strong: rgba(56, 189, 248, 0.42);
+  --sky: #38bdf8;
+  --sky-bg: rgba(56, 189, 248, 0.13);
+  --ok: #10b981;
+  --ok-hi: #34d399;
+  --ok-bg: rgba(16, 185, 129, 0.14);
+  --amber: #f59e0b;
+  --amber-hi: #fbbf24;
+  --amber-bg: rgba(245, 158, 11, 0.14);
+  --rose: #f43f5e;
+  --rose-hi: #fb7185;
+  --rose-bg: rgba(244, 63, 94, 0.14);
+  --teal: #2dd4bf;
+  --teal-bg: rgba(45, 212, 191, 0.13);
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+
+html, body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(860px 460px at 10% 0%, rgba(56, 189, 248, 0.09), transparent 62%),
+    radial-gradient(760px 460px at 92% 100%, rgba(16, 185, 129, 0.08), transparent 60%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font: 15px/1.6 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection { background: var(--ok); color: #020617; }
+h1, h2, h3, h4, p { margin: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.hidden { display: none !important; }
+
+.shell {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 18px clamp(14px, 3vw, 26px) 44px;
+}
+
+/* TOP HUD HEADER */
+.hud-bar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px 18px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 16px;
+  padding: 12px 18px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.hud-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  background: var(--elev);
+  border: 1px solid var(--line);
+  color: var(--mute);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.back-link:hover {
+  color: var(--ink-strong);
+  border-color: var(--line-strong);
+  background: var(--hover);
+}
+
+.logos { display: flex; align-items: center; gap: 8px; }
+.chip {
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.chip.irem { width: 42px; height: 42px; border-radius: 50%; overflow: hidden; }
+.chip.irem img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.34); display: block; }
+.chip.em { height: 42px; border-radius: 10px; padding: 4px 8px; }
+.chip.em img { height: 32px; width: auto; object-fit: contain; display: block; }
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+}
+.brand h1 {
+  font-size: clamp(14px, 1.55vw, 17px);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  line-height: 1.25;
+}
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--sky);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.stat-pill {
+  background: var(--elev);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 5px 11px;
+  display: flex;
+  flex-direction: column;
+  min-width: 88px;
+}
+.stat-pill span {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--mute);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.stat-pill strong {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: var(--ok-hi);
+}
+
+@media (max-width: 980px) {
+  .hud-bar { grid-template-columns: 1fr; justify-items: center; padding: 14px; }
+  .hud-left, .hud-right { justify-content: center; }
+}
+
+/* INTRO STRIP + VIEW MODE TABS */
+.intro-strip {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+.intro-copy {
+  max-width: 68ch;
+  font-size: 13px;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+.intro-copy strong { color: #ffffff; }
+
+.view-tabs {
+  display: inline-flex;
+  background: var(--bg-deep);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 4px;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.vtab {
+  border: none;
+  background: transparent;
+  color: var(--mute);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+.vtab:hover { color: #ffffff; background: rgba(148, 163, 184, 0.08); }
+.vtab.active {
+  background: var(--sky);
+  color: #020617;
+}
+.vtab .cnt {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.22);
+}
+.vtab:not(.active) .cnt {
+  background: var(--elev);
+  color: var(--sky);
+}
+
+/* TAGS & BADGES */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2.5px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--elev);
+  color: #cbd5e1;
+  white-space: nowrap;
+}
+.badge.b-sky { background: var(--sky-bg); color: var(--sky); border-color: rgba(56, 189, 248, 0.3); }
+.badge.b-ok { background: var(--ok-bg); color: var(--ok-hi); border-color: rgba(16, 185, 129, 0.32); }
+.badge.b-amber { background: var(--amber-bg); color: var(--amber-hi); border-color: rgba(245, 158, 11, 0.34); }
+.badge.b-rose { background: var(--rose-bg); color: var(--rose-hi); border-color: rgba(244, 63, 94, 0.34); }
+.badge.b-teal { background: var(--teal-bg); color: var(--teal); border-color: rgba(45, 212, 191, 0.32); }
+
+/* ==================== VIEW 1: 8-GROUP INFOGRAPHIC ==================== */
+.group-nav {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+@media (max-width: 920px) { .group-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .group-nav { grid-template-columns: 1fr; } }
+
+.gbtn {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 11px 13px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: all 0.18s ease;
+}
+.gbtn:hover { border-color: var(--line-strong); background: var(--elev); transform: translateY(-1px); }
+.gbtn.active {
+  background: linear-gradient(140deg, rgba(56, 189, 248, 0.16), rgba(15, 23, 42, 0.96));
+  border-color: var(--sky);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.3), 0 10px 24px -12px rgba(56, 189, 248, 0.35);
+}
+.gbtn-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.gbtn-code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--sky);
+}
+.gbtn-count {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--mute);
+}
+.gbtn strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+}
+.gbtn small {
+  font-size: 11.5px;
+  color: var(--mute);
+  line-height: 1.35;
+}
+
+/* ACTIVE GROUP BOARD */
+.board {
+  margin-top: 16px;
+  animation: rise 0.22s ease;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.board-hero {
+  background: linear-gradient(155deg, rgba(16, 26, 48, 0.95), rgba(10, 17, 32, 0.96));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.4);
+}
+@media (max-width: 860px) { .board-hero { grid-template-columns: 1fr; } }
+
+.bh-title {
+  font-size: clamp(20px, 2.3vw, 25px);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 8px 0 8px;
+  line-height: 1.22;
+}
+.bh-sub {
+  font-size: 14px;
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+.animal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.achip {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--bg-deep);
+  border: 1px solid var(--line);
+  color: #e2e8f0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.achip i {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.achip i.exp { background: var(--ok-bg); color: var(--ok-hi); }
+.achip i.ter { background: var(--amber-bg); color: var(--amber-hi); }
+
+.redflag-box {
+  background: rgba(244, 63, 94, 0.08);
+  border: 1px solid rgba(244, 63, 94, 0.32);
+  border-left: 4px solid var(--rose);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.rf-hd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rose-hi);
+  margin-bottom: 6px;
+}
+.redflag-box p {
+  font-size: 13.5px;
+  color: #ffe4e6;
+  line-height: 1.55;
+}
+.rf-ref {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(244, 63, 94, 0.2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--mute);
+}
+
+/* 3-STAGE CLINICAL CARDS */
+.stage-cards {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+@media (max-width: 1020px) { .stage-cards { grid-template-columns: 1fr; } }
+
+.scard {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+.scard-hd {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(19, 28, 49, 0.6);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.scard-hd h3 {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.scard-hd.c1 h3 { color: var(--sky); }
+.scard-hd.c2 h3 { color: var(--amber-hi); }
+.scard-hd.c3 h3 { color: var(--ok-hi); }
+
+.scard-body {
+  padding: 15px 16px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sblock-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--mute);
+  margin-bottom: 5px;
+}
+
+.slist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+.slist li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13.5px;
+  line-height: 1.52;
+  color: #cbd5e1;
+}
+.slist li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sky);
+}
+.slist.ok li::before { background: var(--ok); }
+.slist.amber li::before { background: var(--amber); }
+.slist li strong { color: #ffffff; }
+
+.sub-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.sp-buku { background: var(--ok-bg); color: var(--ok-hi); }
+.sp-ter { background: var(--amber-bg); color: var(--amber-hi); }
+.sp-gir { background: var(--sky-bg); color: var(--sky); }
+
+.mini-card {
+  background: var(--elev);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+.mini-card strong { color: #ffffff; display: block; margin-bottom: 3px; font-size: 13px; }
+.mini-card.gir {
+  background: rgba(56, 189, 248, 0.08);
+  border-color: rgba(56, 189, 248, 0.32);
+}
+.mini-card.gir strong { color: var(--sky); }
+
+.board-nav {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ==================== VIEW 2: FIRST AID & MATRIX ==================== */
+.section-hd {
+  margin: 20px 0 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.section-hd h2 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #ffffff;
+}
+.section-hd span {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--mute);
+}
+
+.fa-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 11px;
+}
+@media (max-width: 1080px) { .fa-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 680px) { .fa-grid { grid-template-columns: 1fr; } }
+
+.fa-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--sky);
+  border-radius: 14px;
+  padding: 15px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fa-card.t-warm { border-top-color: var(--amber); }
+.fa-card.t-vinegar { border-top-color: var(--teal); }
+.fa-card.t-ice { border-top-color: var(--sky); }
+.fa-card.t-pbi { border-top-color: var(--rose); }
+.fa-card.t-rinse { border-top-color: var(--ok); }
+
+.fa-card h3 { font-size: 14px; font-weight: 800; color: #ffffff; }
+.fa-card ul {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 12.5px;
+  color: #cbd5e1;
+  display: grid;
+  gap: 5px;
+  line-height: 1.45;
+}
+.fa-card li strong { color: #ffffff; }
+
+/* SEARCHABLE MATRIX */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.36);
+}
+.panel-bar {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(19, 28, 49, 0.55);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.search-input {
+  background: var(--bg-deep);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #ffffff;
+  width: min(320px, 100%);
+}
+.search-input:focus { border-color: var(--sky); }
+
+.tbl-wrap { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+th, td {
+  padding: 10px 11px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  text-align: left;
+  vertical-align: middle;
+}
+th {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--sky);
+  background: rgba(11, 17, 32, 0.85);
+  white-space: nowrap;
+}
+tbody tr:hover { background: rgba(56, 189, 248, 0.06); }
+td.cx { text-align: center; font-family: var(--font-mono); font-weight: 700; }
+.dot-exp {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--ok-bg);
+  color: var(--ok-hi);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  font-size: 12px;
+}
+.dot-ter {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--amber-bg);
+  color: var(--amber-hi);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  font-size: 10.5px;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+@media (max-width: 920px) { .two-col { grid-template-columns: 1fr; } }
+
+.gir-list {
+  padding: 14px 16px;
+  display: grid;
+  gap: 10px;
+}
+.gir-item {
+  background: var(--elev);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-left: 3px solid var(--sky);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+.gir-item > strong { color: #ffffff; display: block; margin-bottom: 3px; }
+.gir-item p { color: #cbd5e1; font-size: 12.5px; line-height: 1.5; }
+.gir-item p strong { color: #ffffff; }
+
+/* ==================== VIEW 3: SEMI-FLASHCARD ACTIVE RECALL ==================== */
+.fc-wrap {
+  margin-top: 16px;
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.fc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.fc-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fchip {
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--mute);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 999px;
+  transition: all 0.15s ease;
+}
+.fchip:hover { color: #ffffff; border-color: var(--line-strong); }
+.fchip.active { background: var(--sky); color: #020617; border-color: var(--sky); }
+
+.fc-prog-bar {
+  height: 6px;
+  background: #1e293b;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.fc-prog-bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--sky), var(--ok));
+  width: 0;
+  transition: width 0.3s ease;
+}
+
+.flashcard {
+  width: 100%;
+  min-height: 310px;
+  background: linear-gradient(160deg, rgba(16, 26, 48, 0.96), rgba(10, 17, 32, 0.98));
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  border-radius: 20px;
+  padding: clamp(22px, 3vw, 32px);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.2s ease, transform 0.18s ease;
+  cursor: pointer;
+}
+.flashcard:hover { border-color: var(--sky); transform: translateY(-1px); }
+.flashcard.flipped {
+  background: linear-gradient(160deg, rgba(12, 34, 34, 0.96), rgba(10, 17, 32, 0.98));
+  border-color: rgba(16, 185, 129, 0.5);
+}
+
+.fc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.fc-q {
+  font-size: clamp(18px, 2.3vw, 22px);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.38;
+}
+.fc-clue {
+  font-size: 14px;
+  color: var(--mute);
+  line-height: 1.55;
+  margin-top: 8px;
+}
+.fc-ans {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ok-hi);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+.fc-detail {
+  font-size: 14px;
+  color: #e2e8f0;
+  line-height: 1.62;
+}
+.fc-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--mute);
+}
+
+.fc-actions {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+/* SHARED BUTTONS */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--line);
+  background: var(--elev);
+  color: var(--ink);
+  border-radius: 11px;
+  padding: 10px 16px;
+  min-height: 42px;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all 0.16s ease;
+}
+.btn:hover:not(:disabled) { border-color: var(--line-strong); background: var(--hover); color: #ffffff; }
+.btn:disabled { opacity: 0.42; cursor: not-allowed; }
+.btn.pri {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #020617;
+  font-weight: 700;
+}
+.btn.pri:hover { background: var(--ok-hi); border-color: var(--ok-hi); color: #020617; }
+.btn.sky {
+  background: var(--sky);
+  border-color: var(--sky);
+  color: #020617;
+  font-weight: 700;
+}
+.btn.sky:hover { background: #7dd3fc; border-color: #7dd3fc; color: #020617; }
+.btn.amber {
+  background: var(--amber-bg);
+  border-color: rgba(245, 158, 11, 0.4);
+  color: var(--amber-hi);
+}
+.btn.amber:hover { background: rgba(245, 158, 11, 0.24); }
+
+/* BRIDGE BANNER TO DR. GHANZ GAMES */
+.bridge {
+  margin-top: 26px;
+  background: linear-gradient(145deg, rgba(16, 26, 48, 0.92), rgba(10, 17, 32, 0.96));
+  border: 1px solid rgba(16, 185, 129, 0.34);
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.bridge h3 { font-size: 16px; font-weight: 800; color: #ffffff; margin-bottom: 4px; }
+.bridge p { font-size: 13px; color: var(--mute); max-width: 58ch; }
+.bridge-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.foot {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 16px clamp(14px, 3vw, 26px) 28px;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--dim);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.foot p { max-width: 82ch; }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- TOP HUD BAR -->
+  <header class="hud-bar">
+    <div class="hud-left">
+      <a href="./index.html" class="back-link" title="Kembali ke Portal TOX-SIM">&larr; TOX-SIM</a>
+      <div class="logos">
+        <span class="chip irem"><img src="./logoIREM.jpg" alt="Logo IREM FKUI-RSCM" /></span>
+        <span class="chip em"><img src="./logoPRODI.jpg" alt="Logo Emergency Medicine UI" /></span>
+      </div>
+    </div>
+
+    <div class="brand">
+      <h1>BELAJAR DULU // TOKSIN HEWAN BERBISA NON-ULAR</h1>
+      <div class="brand-sub">Infografis 8 Kelompok Toksin (A&ndash;H) &amp; Flashcard Kilat &middot; Kemenkes RI 2023</div>
+    </div>
+
+    <div class="hud-right">
+      <div class="stat-pill">
+        <span>Flashcard</span>
+        <strong id="hud-fc-stat">0 / 16</strong>
+      </div>
+    </div>
+  </header>
+
+  <!-- INTRO + VIEW SWITCHER -->
+  <div class="intro-strip">
+    <p class="intro-copy">
+      <strong>Pengantar kilat sebelum bermain game kasus IGD:</strong> Ringkasan terstruktur <strong>Tahap 1&ndash;3</strong> (Patofisiologi &rarr; Klinis &amp; Penunjang &rarr; Tatalaksana &amp; Disposisi) untuk hewan laut, serangga, arthropoda, dan keracunan ikan berdasarkan <em>Buku Pedoman Kemenkes RI 2023</em> (Bab 5) beserta <strong>Klarifikasi Klinis dr. GIR</strong>.
+    </p>
+    <nav class="view-tabs" role="tablist" aria-label="Pilih mode belajar">
+      <button type="button" class="vtab active" data-view="infographic" role="tab" aria-selected="true">
+        1. Infografis A&ndash;H <span class="cnt">8</span>
+      </button>
+      <button type="button" class="vtab" data-view="cheat" role="tab" aria-selected="false">
+        2. Pertolongan Pertama &amp; Matriks <span class="cnt">17</span>
+      </button>
+      <button type="button" class="vtab" data-view="flashcard" role="tab" aria-selected="false">
+        3. Flashcard Kilat <span class="cnt">16</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== VIEW 1: INFOGRAPHIC EXPLORER ==================== -->
+  <section id="view-infographic">
+    <div class="group-nav" id="group-nav" aria-label="Pilih kelompok toksin A sampai H"></div>
+    <div class="board" id="group-board"></div>
+  </section>
+
+  <!-- ==================== VIEW 2: FIRST AID, MATRIX & ANTIVENOM ==================== -->
+  <section id="view-cheat" class="hidden">
+    <div class="section-hd">
+      <h2>Peta Pertolongan Pertama (Jangan Sampai Tertukar!)</h2>
+      <span>Identifikasi hewan menentukan langkah awal &middot; Kemenkes RI 2023</span>
+    </div>
+    <div class="fa-grid">
+      <article class="fa-card t-warm">
+        <span class="badge b-amber">AIR HANGAT 42&ndash;45 &deg;C</span>
+        <h3>Rendam / Siram Hangat</h3>
+        <ul>
+          <li><strong>Ubur-ubur:</strong> 42&ndash;45 &deg;C bersama cuka, 20&ndash;40 menit (hlm. 68).</li>
+          <li><strong>Bulu babi &amp; bintang laut:</strong> 42&ndash;45 &deg;C, 30&ndash;90 menit lalu cabut duri (hlm. 71).</li>
+          <li><strong>Ikan batu:</strong> air hangat 45 &deg;C (hlm. 69).</li>
+          <li><strong>Ikan berduri lain &amp; pari:</strong> 42&ndash;45 &deg;C + ambil duri + analgesik (hlm. 74).</li>
+        </ul>
+      </article>
+
+      <article class="fa-card t-vinegar">
+        <span class="badge b-teal">CUKA 5%</span>
+        <h3>Inaktivasi Nematokista / Iritan</h3>
+        <ul>
+          <li><strong>Ubur-ubur kotak (Cubozoa):</strong> cuka 5% + air hangat 20&ndash;40 menit (hlm. 57&ndash;58, 68).</li>
+          <li><strong>Ubur-ubur api (Physalia):</strong> cuka 5% disetujui sesuai buku <span class="sub-pill sp-gir">dr. GIR</span>.</li>
+          <li><strong>Sponge:</strong> cuka 5% setelah dekontaminasi &amp; pengambilan spikula (hlm. 70).</li>
+        </ul>
+      </article>
+
+      <article class="fa-card t-ice">
+        <span class="badge b-sky">KOMPRES ES / DINGIN</span>
+        <h3>Kontrol Nyeri &amp; Edema Lokal</h3>
+        <ul>
+          <li><strong>Tawon (Vespa):</strong> kompres es + rawat luka; adrenalin bila anafilaksis (hlm. 80).</li>
+          <li><strong>Kelabang / lipan:</strong> kompres es + analgesik (hlm. 83).</li>
+          <li><strong>Lebah &amp; semut (Hymenoptera):</strong> <em>ice pack</em> awal (hlm. 3&ndash;4).</li>
+          <li><strong>Widow &amp; banana spider:</strong> <em>local cold pack</em> (hlm. 84).</li>
+        </ul>
+      </article>
+
+      <article class="fa-card t-pbi">
+        <span class="badge b-rose">PBI (PRESSURE BANDAGE)</span>
+        <h3>Perlambat Penyebaran Neurotoksin</h3>
+        <ul>
+          <li><strong>Siput laut (Conus marmoreus):</strong> <em>Pressure Bandage Immobilization</em> (hlm. 72).</li>
+          <li><strong>Gurita cincin biru:</strong> PBI + siapkan bantuan napas dini (hlm. 72).</li>
+          <li><strong>Funnel-web spider (Australia):</strong> PBI dengan bidai (hlm. 84).</li>
+        </ul>
+      </article>
+
+      <article class="fa-card t-rinse">
+        <span class="badge b-ok">BILAS &amp; CABUT MEKANIS</span>
+        <h3>Dekontaminasi &amp; Ekstraksi</h3>
+        <ul>
+          <li><strong>Sponge:</strong> bilas air/infus + angkat spikula pakai <strong>pita perekat</strong> (hlm. 70).</li>
+          <li><strong>Timun laut:</strong> bilas cairan; bila kena <strong>mata</strong>, irigasi salin normal (hlm. 71).</li>
+          <li><strong>Lebah madu:</strong> cabut sengat yang tertinggal di kulit (hlm. 81).</li>
+          <li><strong>Tarantula:</strong> cabut bulu urtikaria yang menempel di kulit (hlm. 85).</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="section-hd">
+      <h2>Matriks Multi-Toksin (17 Hewan &times; Kelompok A&ndash;G)</h2>
+      <span><span class="dot-exp" style="width:18px;height:18px;font-size:10px">&check;</span> Tertulis eksplisit &nbsp;&middot;&nbsp; <span class="dot-ter" style="width:20px;height:18px;font-size:9px">T</span> Tersirat dari gejala klinis</span>
+    </div>
+    <div class="panel">
+      <div class="panel-bar">
+        <input type="search" id="matrix-search" class="search-input" placeholder="Cari hewan (mis. ikan batu, tawon, ubur, kelabang)..." aria-label="Cari hewan di matriks toksin" />
+        <span class="mono" style="font-size:11.5px;color:var(--mute)" id="matrix-count">17 hewan ditampilkan</span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hewan</th>
+              <th style="text-align:center">A<br>Neuro</th>
+              <th style="text-align:center">B<br>Sito/Nekr</th>
+              <th style="text-align:center">C<br>Mio</th>
+              <th style="text-align:center">D<br>Kardio</th>
+              <th style="text-align:center">E<br>Hemo/Ginjal</th>
+              <th style="text-align:center">F<br>Iritan</th>
+              <th style="text-align:center">G<br>Lain</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-bar">
+          <strong style="font-size:13.5px;color:#fff">Ketersediaan Antivenom (Bab 5 Kemenkes 2023)</strong>
+          <span class="badge b-amber">Bukan Antivenom Ular</span>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Hewan</th><th>Status Ketersediaan</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Ubur-ubur kotak (Cubozoa)</strong></td><td>Direkomendasikan di buku (hlm. 68); nama/dosis/stok RI tidak dirinci.</td></tr>
+              <tr><td><strong>Ikan batu (Stonefish)</strong></td><td>Ada, tersedia di Australia (hlm. 69, 74).</td></tr>
+              <tr><td><strong>Ikan singa &amp; ikan skorpion</strong></td><td><strong>Belum ada antivenomnya di Indonesia</strong> <span class="sub-pill sp-gir">dr. GIR</span>.</td></tr>
+              <tr><td><strong>Siput laut &amp; Gurita cincin biru</strong></td><td><span style="color:var(--rose-hi);font-weight:700">Tidak ada di dunia</span> &mdash; murni suportif &amp; ventilator (hlm. 72).</td></tr>
+              <tr><td><strong>Laba-laba</strong></td><td>Ada untuk spesies tertentu, tidak tersedia di Indonesia (hlm. 84).</td></tr>
+              <tr><td><strong>Kalajengking</strong></td><td>Disebut di buku (hlm. 85); spesies Indonesia tidak fatal (hlm. 3).</td></tr>
+              <tr><td><strong>Tawon, lebah, semut, kelabang, bulu babi, sponge, timun laut</strong></td><td>Tidak ada antivenom (hlm. 70&ndash;83).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-bar">
+          <strong style="font-size:13.5px;color:#fff">4 Klarifikasi Klinis dr. GIR (22 Des 2026)</strong>
+          <span class="badge b-sky">Keputusan Klinis</span>
+        </div>
+        <div class="gir-list">
+          <div class="gir-item">
+            <strong>1. Antivenom Ikan Singa &amp; Ikan Skorpion</strong>
+            <p>Meski buku menyebut antivenom ikan batu Australia di hlm. 69, secara praktis <strong>belum ada antivenomnya di Indonesia</strong>.</p>
+          </div>
+          <div class="gir-item">
+            <strong>2. Cuka 5% untuk Ubur-Ubur Api (Physalia)</strong>
+            <p>Disetujui mengikuti isi buku pedoman Kemenkes RI (cuka 5% bersama air hangat 42&ndash;45 &deg;C selama 20&ndash;40 menit).</p>
+          </div>
+          <div class="gir-item">
+            <strong>3. Ambang Plasma Exchange pada Sengatan Tawon</strong>
+            <p><strong>Di atas 2 sengatan:</strong> makin banyak sengatan makin perlu dipertimbangkan; <strong>di atas 50 sengatan: mutlak dikerjakan</strong>.</p>
+          </div>
+          <div class="gir-item">
+            <strong>4. Kelabang / Lipan Fase Sistemik</strong>
+            <p>Tidak cukup anestesi lokal saja: bila sudah masuk fase sistemik, <strong>tatalaksana mengikuti temuan</strong> (AKI, sindrom koroner akut, atau rabdomiolisis).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: SEMI-FLASHCARD ACTIVE RECALL ==================== -->
+  <section id="view-flashcard" class="hidden">
+    <div class="fc-wrap">
+      <div class="fc-controls">
+        <div class="fc-filters" id="fc-filters">
+          <button type="button" class="fchip active" data-cat="all">Semua (16)</button>
+          <button type="button" class="fchip" data-cat="ad">Toksin A&ndash;D</button>
+          <button type="button" class="fchip" data-cat="eh">Toksin E&ndash;H</button>
+          <button type="button" class="fchip" data-cat="tx">Tatalaksana &amp; Trap</button>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn" id="fc-shuffle" style="min-height:36px;padding:6px 12px;font-size:12.5px">Acak Kartu</button>
+          <button type="button" class="btn" id="fc-reset" style="min-height:36px;padding:6px 12px;font-size:12.5px">Reset Progres</button>
+        </div>
+      </div>
+
+      <div class="fc-prog-bar"><i id="fc-prog-fill"></i></div>
+
+      <div id="fc-stage"></div>
+
+      <div class="fc-actions">
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn" id="fc-prev">&larr; Sebelumnya</button>
+          <button type="button" class="btn" id="fc-next">Berikutnya &rarr;</button>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn amber" id="fc-again">Ulangi Lagi</button>
+          <button type="button" class="btn pri" id="fc-know">Paham &check;</button>
+        </div>
+      </div>
+      <p class="mono" style="text-align:center;font-size:11px;color:var(--dim);margin-top:12px">
+        Pintasan keyboard: Spasi = balik kartu &middot; Panah Kiri/Kanan = pindah kartu
+      </p>
+    </div>
+  </section>
+
+  <!-- BRIDGE TO DR. GHANZ GAMES -->
+  <section class="bridge" aria-label="Lanjut praktik simulasi">
+    <div>
+      <h3>Sudah selesai belajar kilat? Saatnya praktik di kasus IGD!</h3>
+      <p>Uji pengenalan toksin, interpretasi klinis, dan pengambilan keputusanmu langsung di seri simulasi dan kuis kasus <strong>by dr. Ghanz</strong>.</p>
+    </div>
+    <div class="bridge-btns">
+      <a href="./simulasi_game_igd_toksikologi_v7.html" class="btn sky">Simulasi Game IGD (v7) &rarr;</a>
+      <a href="./Kuis%20Kasus%20Gigitan%20dan%20Racun_V3.html" class="btn pri">Kuis Gigitan &amp; Racun (v3) &rarr;</a>
+    </div>
+  </section>
+
+</div>
+
+<footer class="foot">
+  <p>
+    <strong>Sumber Materi:</strong> Buku Pedoman <em>Penanganan Gigitan, Sengatan Hewan Berbisa dan Keracunan Tumbuhan dan Jamur</em> (Kemenkes RI, 2023; Bab 5 hlm. 64&ndash;86) &amp; Klarifikasi Klinis dr. GIR (22 Des 2026). Label <em>Tersirat</em> merupakan sintesis klinis untuk pembelajaran. Bab 5 buku tidak mencantumkan dosis obat; selalu sesuaikan dengan protokol RS setempat.
+  </p>
+  <span class="mono" style="color:var(--mute)">TOX-SIM // EduGames</span>
+</footer>
+
+<script>
+(() => {
+  const GROUPS = [
+    {
+      code: "A",
+      name: "Neurotoksin",
+      short: "Paralisis napas vs eksitasi neuromuskular",
+      summary: "Menyerang sistem saraf dalam dua pola klinis utama: pola paralisis flaksid progresif hingga gagal napas (siput laut, gurita cincin biru) dan pola eksitasi neuromuskular / otonom (laba-laba, kalajengking).",
+      animals: [
+        { name: "Siput laut (Conus marmoreus)", type: "exp" },
+        { name: "Kalajengking (Scorpiones)", type: "exp" },
+        { name: "Laba-laba (Latrodectus spp.)", type: "exp" },
+        { name: "Ikan batu (Stonefish)", type: "exp" },
+        { name: "Gurita cincin biru (Maculotoxin)", type: "ter" },
+        { name: "Bulu babi & Bintang laut", type: "ter" },
+        { name: "Ubur-ubur kotak (Cubozoa)", type: "ter" }
+      ],
+      redFlags: "Paralisis otot pernapasan progresif, disfagia/kelemahan bulbar, gagal napas akut, dan hipotensi (terutama pada siput laut, gurita cincin biru, serta fase sistemik bulu babi/ubur-ubur kotak).",
+      refs: "Kemenkes RI 2023 · Subbab 5.1 hlm. 65–74; Subbab 5.2 hlm. 84–86",
+      stage1: [
+        "<strong>Pola Paralisis:</strong> Siput laut (gigi harpun) memicu parestesia perioral/perifer &rarr; paralisis flaksid reversibel sampai henti napas. Gurita cincin biru (<em>maculotoxin</em>) memicu mati rasa wajah/leher, paralisis, disfagia dalam 10&ndash;15 menit &rarr; gagal napas.",
+        "<strong>Pola Eksitasi:</strong> Laba-laba (<em>Latrodectus</em>) menimbulkan nyeri &amp; kaku otot, diaforesis, piloereksi. Kalajengking membawa <em>ion channel toxin</em> (kanal K+) bersifat <em>neuroexcitatory</em>.",
+        "<strong>Konteks Indonesia:</strong> Kalajengking (~22 spesies) &amp; 7 laba-laba lokal RI di buku tidak menimbulkan fatalitas; ikan batu pernah dilaporkan di Parigi, Sulawesi Tengah."
+      ],
+      stage2Clin: [
+        "<strong>Siput laut &amp; Gurita:</strong> Parestesia / mati rasa wajah-leher, disfagia, paralisis desendens hingga sesak &amp; gagal napas (gejala gurita 4&ndash;12 jam).",
+        "<strong>Laba-laba:</strong> Eritema, nyeri &amp; kaku otot, banyak berkeringat, mual, pusing mirip flu.",
+        "<strong>Bulu babi/Bintang laut:</strong> Nyeri mendadak &rarr; mual, paralisis, distres napas, hipotensi."
+      ],
+      stage2Lab: [
+        "Oksimetri &amp; pemantauan napas kontinu <span class='sub-pill sp-ter'>Tersirat</span>",
+        "Uji fungsi napas dini (<em>peak flow</em>, spirometri, <em>single breath counting</em>) <span class='sub-pill sp-ter'>Tersirat</span>",
+        "Pemantauan tekanan darah serial &amp; identifikasi hewan laut <span class='sub-pill sp-buku'>Buku</span>"
+      ],
+      stage3Init: [
+        "<strong>Siput laut &amp; Gurita cincin biru:</strong> Pasang <strong>PBI</strong> + siapkan bantuan napas sejak awal <span class='sub-pill sp-buku'>Buku</span>.",
+        "<strong>Laba-laba:</strong> Kompres dingin lokal (widow/banana spider); PBI + bidai untuk funnel-web Australia <span class='sub-pill sp-buku'>Buku</span>.",
+        "<strong>Kalajengking:</strong> ABC treatment. <strong>Bulu babi:</strong> air hangat 42&ndash;45 &deg;C (30&ndash;90 mnt) lalu cabut duri. <strong>Ikan batu:</strong> air hangat 45 &deg;C."
+      ],
+      stage3Adv: [
+        "<strong>Tidak ada antivenom di dunia</strong> untuk siput laut &amp; gurita cincin biru &rarr; murni suportif &amp; ventilasi mekanik (antikolinesterase tidak dianjurkan untuk kelompok ini).",
+        "<strong>Bulu babi:</strong> Duri di persendian perlu tindakan bedah (mencegah granuloma).",
+        "<strong>Disposisi:</strong> Rawat intensif/ICU (fasilitas mampu intubasi) pada paralisis/risiko gagal napas; rawat jalan bila hanya gejala lokal ringan laba-laba/kalajengking RI."
+      ]
+    },
+    {
+      code: "B",
+      name: "Sitotoksin & Nekrotik",
+      short: "Kerusakan jaringan lokal, nekrosis & infeksi sekunder",
+      summary: "Venom merusak sel jaringan lokal secara langsung (enzim pencernaan/dermonekrotik), menimbulkan nyeri menetap, vesikel/bula berdarah, nekrosis kulit, serta rentan infeksi sekunder bakteri laut.",
+      animals: [
+        { name: "Ikan batu (Stonefish)", type: "exp" },
+        { name: "Laba-laba (Loxosceles spp.)", type: "exp" },
+        { name: "Kalajengking (Dermonekrotik)", type: "exp" },
+        { name: "Ubur-ubur jenis tertentu", type: "ter" },
+        { name: "Ikan singa, skorpion, pari", type: "ter" }
+      ],
+      redFlags: "Nyeri ekstrem yang menjalar, lesi vesikular berdarah hingga nekrosis luas, infeksi sekunder (Pseudomonas / Vibrio pada luka laut), serta risiko kematian pada envenomasi ikan batu.",
+      refs: "Kemenkes RI 2023 · Subbab 5.1 hlm. 64–69, 73–74; Subbab 5.2 hlm. 84–85",
+      stage1: [
+        "<strong>Laba-laba &amp; Kalajengking:</strong> Campuran toksin &amp; enzim pencernaan menimbulkan eritema, lecet, hingga lesi dermonekrotik (khas <em>Loxosceles</em>). Tarantula terpisah: bulu urtikaria menyebabkan nyeri dalam hebat.",
+        "<strong>Ubur-ubur:</strong> Nematokista pada tentakel memicu urtikaria papula nyeri &rarr; vesikular, berdarah, dan nekrosis pada jenis tertentu.",
+        "<strong>Ikan Berbisa Berduri:</strong> Gradasi nyeri: ikan singa (ringan), ikan skorpion (sedang&ndash;berat), ikan batu (sangat berat &amp; fatal)."
+      ],
+      stage2Clin: [
+        "<strong>Loka Luka:</strong> Nyeri terus-menerus yang menyebar, bengkak, vesikel/perdarahan lokal, jaringan nekrotik.",
+        "<strong>Komplikasi Khas:</strong> Infeksi sekunder oleh bakteri air laut (<strong><em>Pseudomonas</em></strong> atau <strong><em>Vibrio</em></strong>).",
+        "<strong>Catatan RI:</strong> 7 laba-laba Indonesia di buku (<em>Araneus, Argiope, Nephila, Heteropoda</em>, dll.) tidak berefek klinis berat."
+      ],
+      stage2Lab: [
+        "Identifikasi spesimen (foto hidup ubur-ubur, morfologi) <span class='sub-pill sp-buku'>Buku</span>",
+        "Pencitraan luka untuk melacak duri tertinggal <span class='sub-pill sp-ter'>Tersirat</span>",
+        "Kultur luka bila dicurigai infeksi sekunder <em>Pseudomonas/Vibrio</em> <span class='sub-pill sp-ter'>Tersirat</span>"
+      ],
+      stage3Init: [
+        "<strong>Ikan berbisa berduri:</strong> Rendam <strong>air hangat 42&ndash;45 &deg;C</strong> (ikan batu 45 &deg;C), rawat luka, ambil duri, analgesik <span class='sub-pill sp-buku'>Buku</span>.",
+        "<strong>Ubur-ubur:</strong> Air hangat 42&ndash;45 &deg;C + cuka 5% selama 20&ndash;40 menit <span class='sub-pill sp-buku'>Buku</span>.",
+        "<strong>Tarantula:</strong> Cabut bulu yang tertinggal di kulit <span class='sub-pill sp-buku'>Buku</span>."
+      ],
+      stage3Adv: [
+        "<strong>Nyeri berat ikan:</strong> Infiltrasi anestesi lokal, pertimbangkan antitetanus, dan antibiotika bila infeksi sekunder <span class='sub-pill sp-buku'>Buku</span>.",
+        "<strong>Antivenom:</strong> Ikan singa &amp; skorpion <strong>belum ada antivenom di Indonesia</strong> <span class='sub-pill sp-gir'>dr. GIR</span>; antivenom ikan batu hanya di Australia.",
+        "<strong>Disposisi:</strong> Rawat jalan + kontrol luka bila ringan; rawat inap/konsul bedah (debridemen) bila nekrosis luas; <strong>observasi &amp; rujuk semua kasus ikan batu</strong>."
+      ]
+    },
+    {
+      code: "C",
+      name: "Miotoksin & Mionekrotik",
+      short: "Mionekrosis, luka tusuk toraks/abdomen & rabdomiolisis",
+      summary: "Menyebabkan kerusakan langsung jaringan otot (mionekrosis) maupun penghancuran otot sistemik (rabdomiolisis) yang berujung mioglobinuria dan gagal ginjal akut.",
+      animals: [
+        { name: "Ikan batu (Stonefish)", type: "exp" },
+        { name: "Ikan pari (Stingray)", type: "exp" },
+        { name: "Kelabang / Lipan (Chilopoda)", type: "ter" }
+      ],
+      redFlags: "Tusukan duri ekor ikan pari di area toraks atau abdomen (sangat mematikan!) serta rabdomiolisis sistemik yang berkembang menjadi gagal ginjal akut (AKI).",
+      refs: "Kemenkes RI 2023 · Subbab 5.1 hlm. 69, 73–74; Subbab 5.2 hlm. 82–83",
+      stage1: [
+        "<strong>Ikan Pari (Stingray):</strong> Duri pedikel seperti jarum di ekor menusuk jaringan dan memicu <strong>mionekrosis</strong> — disebut sebagai penyebab terbanyak kematian, terutama bila menembus toraks atau abdomen.",
+        "<strong>Ikan Batu:</strong> Miotoksin adalah salah satu dari 4 efek venomnya (bersama neuro, sito, dan kardiotoksin).",
+        "<strong>Kelabang / Lipan:</strong> Di Indonesia umumnya tidak fatal, tetapi fase sistemik dapat menimbulkan <strong>rabdomiolisis</strong>, AKI, hingga sindrom koroner akut."
+      ],
+      stage2Clin: [
+        "<strong>Ikan Pari:</strong> Luka tusuk dalam dengan nyeri terus-menerus menjalar &amp; mionekrosis lokal.",
+        "<strong>Kelabang:</strong> Lokal berupa nyeri, bengkak, eritema; sistemik berupa rabdomiolisis.",
+        "<strong>Tanda Sistemik yang Dicari:</strong> Nyeri otot, warna urin gelap (mioglobinuria), dan penurunan produksi urin."
+      ],
+      stage2Lab: [
+        "Enzim otot (CK), pemeriksaan urin (mioglobinuria), serta ureum-kreatinin <span class='sub-pill sp-ter'>Tersirat</span>",
+        "Pencitraan toraks/abdomen (USG/CT) bila tusukan ikan pari di batang tubuh untuk evaluasi organ &amp; sisa duri <span class='sub-pill sp-ter'>Tersirat</span>"
+      ],
+      stage3Init: [
+        "<strong>Ikan pari &amp; ikan batu:</strong> Air hangat 42&ndash;45 &deg;C (ikan batu 45 &deg;C), rawat luka, ambil duri, analgesik <span class='sub-pill sp-buku'>Buku</span>.",
+        "<strong>Tusukan toraks/abdomen:</strong> Perlakukan sebagai trauma gawat darurat (ABCD); hati-hati pencabutan duri tertancap di luar kamar bedah.",
+        "<strong>Kelabang:</strong> Kompres es dan analgesik <span class='sub-pill sp-buku'>Buku</span>."
+      ],
+      stage3Adv: [
+        "<strong>Ikan pari/batu:</strong> Infiltrasi anestesi lokal bila nyeri berat, antitetanus, antibiotika bila infeksi; hidrasi &amp; pantau urin bila rabdomiolisis.",
+        "<strong>Kelabang fase sistemik:</strong> Tatalaksana <strong>mengikuti temuan</strong> (AKI, sindrom koroner akut, atau rabdomiolisis) <span class='sub-pill sp-gir'>dr. GIR</span>.",
+        "<strong>Disposisi:</strong> Rujuk segera ke RS berkemampuan bedah bila tusukan pari di toraks/abdomen; rawat inap bila rabdomiolisis/AKI; rawat jalan bila kelabang lokal saja."
+      ]
+    },
+    {
+      code: "D",
+      name: "Kardiotoksin",
+      short: "Aritmia fatal, gagal jantung & sindrom koroner akut",
+      summary: "Kelompok toksin dengan ancaman kematian cepat akibat gangguan irama jantung, gagal jantung akut, maupun sindrom koroner akut — menuntut pemantauan EKG sedini mungkin.",
+      animals: [
+        { name: "Ikan batu (Stonefish)", type: "exp" },
+        { name: "Ubur-ubur kotak (Cubozoa)", type: "ter" },
+        { name: "Ikan singa, skorpion, pari", type: "ter" },
+        { name: "Kelabang / Lipan (Chilopoda)", type: "ter" }
+      ],
+      redFlags: "Gangguan jantung dan henti jantung mendadak (penyebab utama fatalitas ubur-ubur kotak dalam menit hingga jam), aritmia, nyeri dada, gagal jantung akut, dan sindrom koroner akut.",
+      refs: "Kemenkes RI 2023 · Subbab 5.1 hlm. 65–69, 73–74; Subbab 5.2 hlm. 83",
+      stage1: [
+        "<strong>Ikan Batu:</strong> Satu-satunya hewan di Bab 5 yang venomnya ditulis eksplisit sebagai <strong>kardiotoksin</strong> dan dapat menyebabkan kematian.",
+        "<strong>Ubur-Ubur Kotak (Cubozoa, mis. <em>Chiropsoides buitendijki</em>):</strong> Gangguan jantung merupakan masalah utama penyebab kematian; kasus dilaporkan tiap tahun di Indonesia (termasuk Aceh).",
+        "<strong>Ikan Berduri &amp; Kelabang:</strong> Fase sistemik ikan berduri dapat memicu aritmia &amp; nyeri dada; fase sistemik kelabang dapat menimbulkan sindrom koroner akut."
+      ],
+      stage2Clin: [
+        "<strong>Ubur-ubur kotak:</strong> Nyeri hebat, gejala muncul menit&ndash;jam pascakontak, gangguan jantung hingga gagal jantung dan kematian.",
+        "<strong>Ikan berbisa berduri:</strong> Aritmia, nyeri dada, gangguan GI, kejang.",
+        "<strong>Kelabang (sistemik):</strong> Nyeri dada / sindrom koroner akut."
+      ],
+      stage2Lab: [
+        "Identifikasi morfologi ubur-ubur kelas Cubozoa <span class='sub-pill sp-buku'>Buku</span>",
+        "EKG 12 sadapan &amp; pemantauan irama jantung kontinu sejak awal <span class='sub-pill sp-ter'>Tersirat</span>",
+        "Penanda jantung (troponin) bila dicurigai sindrom koroner akut <span class='sub-pill sp-ter'>Tersirat</span>"
+      ],
+      stage3Init: [
+        "<strong>Ubur-ubur kotak:</strong> Air hangat 42&ndash;45 &deg;C + <strong>cuka 5%</strong> selama 20&ndash;40 menit <span class='sub-pill sp-buku'>Buku</span>.",
+        "<strong>Ikan batu/berduri:</strong> Air hangat, ambil duri, analgesik.",
+        "<strong>Segera:</strong> Monitor EKG dini dan kesiapan RJP/ACLS bila henti jantung."
+      ],
+      stage3Adv: [
+        "<strong>Ubur-ubur kotak:</strong> <strong>Antivenom</strong> (bila tersedia) + <strong>Magnesium sulfat (MgSO₄)</strong> + obat simtomatis nyeri <span class='sub-pill sp-buku'>Buku</span>.",
+        "<strong>Kelabang dengan SKA:</strong> Tatalaksana mengikuti protokol sindrom koroner akut <span class='sub-pill sp-gir'>dr. GIR</span>.",
+        "<strong>Disposisi:</strong> Rawat intensif (ICU/HCU) dengan monitor jantung kontinu; rujuk dini bila fasilitas intensif belum tersedia."
+      ]
+    },
+    {
+      code: "E",
+      name: "Hemolitik & Gagal Ginjal",
+      short: "Sengatan tawon masif, hemolisis, edema paru & AKI",
+      summary: "Mencakup toksin yang menimbulkan hemolisis intravaskular, edema paru, dan gagal ginjal akut — dengan perhatian khusus pada tawon Vespa affinis (salah satu penyebab kematian arthropoda tersering di Indonesia).",
+      animals: [
+        { name: "Kalajengking (Hemolitik)", type: "exp" },
+        { name: "Tawon endhas (Vespa affinis)", type: "ter" },
+        { name: "Vespa analis, tropica, velutina", type: "ter" },
+        { name: "Kelabang / Lipan", type: "ter" },
+        { name: "Ubur-ubur kotak (Cubozoa)", type: "ter" }
+      ],
+      redFlags: "Sengatan tawon >2 kali (risiko sistemik) dan >50 sengatan (indikasi mutlak plasma exchange), hemolisis intravaskular, gagal ginjal akut (oliguria), edema paru, serta reaksi anafilaksis fatal.",
+      refs: "Kemenkes RI 2023 · Subbab 5.1 hlm. 66–67; Subbab 5.2 hlm. 77–80, 82–85",
+      stage1: [
+        "<strong>Tawon Endhas (<em>Vespa affinis</em>):</strong> Hidup di hutan &amp; permukiman dataran rendah (<em>V. velutina</em> di >500 mdpl). <strong>Tawon tidak meninggalkan sengat</strong> (berbeda dengan lebah madu) sehingga dapat menyengat berulang kali.",
+        "<strong>Dua Jalur Bahaya Tawon:</strong> (1) Jalur <strong>toksik langsung</strong> (sengatan multipel &gt;2 kali &rarr; hemolisis, AKI, edema paru); (2) Jalur <strong>alergi/anafilaksis</strong> (bisa fatal walau 1 sengatan pada pasien hipersensitif).",
+        "<strong>Kalajengking, Kelabang &amp; Cubozoa:</strong> Kalajengking ditulis berefek hemolitik sistemik; kelabang &amp; ubur-ubur kotak juga dapat memicu AKI."
+      ],
+      stage2Clin: [
+        "<strong>Anamnesis Wajib:</strong> Hitung <strong>jumlah total sengatan</strong> dan riwayat mengganggu sarang berdinding tertutup.",
+        "<strong>Tawon Lokal vs Sistemik:</strong> Lokal (nyeri, bengkak, merah); Sistemik (sesak, nyeri kepala, mual-muntah, edema paru, hemolisis intravaskular, AKI).",
+        "<strong>Alergi:</strong> Urtikaria generalisata hingga syok anafilaksis."
+      ],
+      stage2Lab: [
+        "Identifikasi tawon &amp; cek tidak adanya sengat tertinggal <span class='sub-pill sp-buku'>Buku</span>",
+        "Ureum, kreatinin, dan pencatatan produksi urin (oliguria) <span class='sub-pill sp-ter'>Tersirat</span>",
+        "Darah lengkap + hapusan darah (hemolisis) serta foto toraks &amp; oksimetri (edema paru) <span class='sub-pill sp-ter'>Tersirat</span>"
+      ],
+      stage3Init: [
+        "<strong>Tawon:</strong> Kompres es &amp; rawat luka <span class='sub-pill sp-buku'>Buku</span>.",
+        "<strong>Reaksi Alergi / Anafilaksis:</strong> Antihistamin + kortikosteroid; <strong>adrenalin injeksi segera</strong> bila anafilaksis <span class='sub-pill sp-buku'>Buku</span>.",
+        "<strong>Kalajengking:</strong> ABC treatment. <strong>Kelabang:</strong> kompres es &amp; analgesik."
+      ],
+      stage3Adv: [
+        "<strong>Tawon Sistemik:</strong> <strong>Diuretik</strong> (edema paru), <strong>hemodialisis</strong> (AKI), dan <strong>plasma exchange</strong>: makin perlu di atas 2 sengatan &amp; <strong>mutlak di atas 50 sengatan</strong> <span class='sub-pill sp-gir'>dr. GIR</span>.",
+        "<strong>Disposisi:</strong> Observasi fungsi ginjal/urin bila &gt;2 sengatan; rawat intensif &amp; rujuk ke RS dengan fasilitas <strong>hemodialisis &amp; plasma exchange</strong> pada sengatan masif."
+      ]
+    },
+    {
+      code: "F",
+      name: "Toksin Iritan (Kontak)",
+      short: "Dermatitis kontak laut & iritasi kornea/konjungtiva",
+      summary: "Paparan melalui kontak langsung (bukan gigitan/sengatan) dengan timun laut (holothurin A) atau spikula sponge — fase sistemik jarang terjadi, namun paparan mata perlu perhatian khusus.",
+      animals: [
+        { name: "Timun laut (Holothurin A)", type: "exp" },
+        { name: "Sponge (Spikula eksoskeleton)", type: "ter" }
+      ],
+      redFlags: "Kontak cairan timun laut pada mata yang memicu radang kornea (keratitis) dan konjungtiva — wajib irigasi salin normal segera dan konsultasi dokter spesialis mata.",
+      refs: "Kemenkes RI 2023 · Subbab 5.1 hlm. 70–71",
+      stage1: [
+        "<strong>Timun Laut (Sea Cucumber):</strong> Menghasilkan substansi beracun <strong>holothurin A</strong> (meski beberapa spesies tidak beracun dan dapat dimakan). Kontak kulit memicu dermatitis; kontak mata memicu radang kornea &amp; konjungtiva.",
+        "<strong>Sponge:</strong> Paparan melalui ujung eksoskeleton tajam (<strong>spikula</strong>) menyebabkan dermatitis kontak iritan atau alergi; fase sistemik jarang terjadi."
+      ],
+      stage2Clin: [
+        "<strong>Sponge:</strong> Rasa panas/terbakar, kemerahan, bengkak, vesikulasi; periksa kulit secara cermat untuk mencari <strong>spikula tertinggal</strong>.",
+        "<strong>Timun laut:</strong> Dermatitis kontak pada kulit; mata merah/nyeri (radang kornea &amp; konjungtiva) bila terkena mata."
+      ],
+      stage2Lab: [
+        "Diagnosis kulit bertumpu pada riwayat kontak (tidak memerlukan lab khusus) <span class='sub-pill sp-buku'>Buku</span>",
+        "Pemeriksaan mata (visus &amp; segmen anterior) bila mengenai mata <span class='sub-pill sp-ter'>Tersirat</span>"
+      ],
+      stage3Init: [
+        "<strong>Sponge:</strong> Dekontaminasi air/cairan infus &rarr; angkat spikula dengan <strong>pita perekat</strong> &rarr; dapat diberikan <strong>cuka 5%</strong> <span class='sub-pill sp-buku'>Buku</span>.",
+        "<strong>Timun laut:</strong> Dekontaminasi kulit dengan cairan; bila mengenai mata, <strong>irigasi dengan salin normal</strong> <span class='sub-pill sp-buku'>Buku</span>."
+      ],
+      stage3Adv: [
+        "<strong>Dermatitis kontak:</strong> Kortikosteroid topikal dan antihistamin <span class='sub-pill sp-buku'>Buku</span>.",
+        "<strong>Disposisi:</strong> Rawat jalan pada dermatitis kontak kulit; <strong>konsultasi Sp.M</strong> bila mengenai mata."
+      ]
+    },
+    {
+      code: "G",
+      name: "Sengat & Gigit Lain",
+      short: "Ubur-ubur api tersering di pantai RI, lebah & semut",
+      summary: "Hewan bersengat/menggigit yang tidak disebut kategori toksin spesifiknya di buku, namun sangat sering ditemui di pantai maupun permukiman Indonesia.",
+      animals: [
+        { name: "Ubur-ubur api (Physalia physalis)", type: "ter" },
+        { name: "Lebah madu hutan (Apis dorsata)", type: "ter" },
+        { name: "Semut penyengat (Ponerinae)", type: "ter" },
+        { name: "Semut rangrang & Semut api", type: "ter" }
+      ],
+      redFlags: "Sengatan lebah sosial massal (koloni Apis dorsata mempertahankan sarang) serta risiko reaksi alergi/anafilaksis (mengikuti ordo Hymenoptera bersama tawon).",
+      refs: "Kemenkes RI 2023 · Subbab 5.1 hlm. 64–69; Subbab 5.2 hlm. 76, 80–82",
+      stage1: [
+        "<strong>Ubur-Ubur Api / Biru (<em>Physalia physalis</em>, kelas Hydrozoa):</strong> Sengatan ubur-ubur <strong>paling sering di Indonesia</strong> (773 kasus di 2019 &amp; 514 kasus di 2020 di pantai Gunung Kidul/Yogyakarta). Nematokista di tentakel memicu rasa panas dan nyeri.",
+        "<strong>Lebah Madu (<em>Apis dorsata</em>):</strong> Sengat berkait <strong>tertinggal di kulit</strong> sehingga lebah madu hanya menyengat sekali; lebah sosial menyerang berkelompok.",
+        "<strong>Semut:</strong> Semut Ponerinae (mis. <em>Odontomachus</em>) menyengat sangat menyakitkan; semut rangrang &amp; api menimbulkan rasa sakit lewat gigitan."
+      ],
+      stage2Clin: [
+        "<strong>Ubur-ubur api:</strong> Panas &amp; nyeri pascakontak di pantai (ciri morfologi: <em>crest, pneumatophore</em>, tentakel melingkar).",
+        "<strong>Lebah madu:</strong> Cari <strong>sengat tertinggal</strong> pada kulit saat pemeriksaan fisik (pembeda kunci dari tawon!).",
+        "<strong>Semut:</strong> Nyeri lokal hebat dari gigitan/sengatan."
+      ],
+      stage2Lab: [
+        "Identifikasi morfologi <em>Physalia physalis</em> <span class='sub-pill sp-buku'>Buku</span>",
+        "Inspeksi luka untuk menemukan sengat lebah madu yang tertinggal <span class='sub-pill sp-buku'>Buku</span>"
+      ],
+      stage3Init: [
+        "<strong>Ubur-ubur api:</strong> Air hangat 42&ndash;45 &deg;C + <strong>cuka 5%</strong> selama 20&ndash;40 menit <span class='sub-pill sp-buku'>Buku</span> <span class='sub-pill sp-gir'>dr. GIR</span>.",
+        "<strong>Lebah &amp; Semut (Hymenoptera):</strong> <strong>Ice pack</strong> sebagai penanganan awal <span class='sub-pill sp-buku'>Buku</span>.",
+        "<strong>Lebah madu:</strong> Ambil sengat yang tertinggal di kulit <span class='sub-pill sp-ter'>Tersirat</span>."
+      ],
+      stage3Adv: [
+        "<strong>Ubur-ubur api:</strong> Obat simtomatis nyeri &amp; perawatan bekas sengatan + edukasi baju renang tertutup.",
+        "<strong>Lebah/Semut dengan alergi/anafilaksis:</strong> Ikuti protokol tawon (antihistamin, kortikosteroid, adrenalin injeksi) <span class='sub-pill sp-ter'>Tersirat</span>.",
+        "<strong>Disposisi:</strong> Rawat jalan bila nyeri lokal; observasi/rawat inap pada sengatan lebah massal atau reaksi alergi."
+      ]
+    },
+    {
+      code: "H",
+      name: "Keracunan Makan Ikan",
+      short: "Skombroid (histamin), Ciguatoxin & Tetrodotoksin",
+      summary: "Bukan gigitan/sengatan, namun tercantum di Bab 5 buku Kemenkes RI 2023. Tiga sindrom klinis berbeda berdasarkan jenis ikan, kesegaran, dan organ ikan yang dimakan.",
+      animals: [
+        { name: "Skombroid / Histamin (Makarel, Escolar)", type: "exp" },
+        { name: "Ciguatoxin (Ikan karang >2 kg)", type: "exp" },
+        { name: "Tetrodotoksin (Ikan buntal, dll.)", type: "exp" }
+      ],
+      redFlags: "Paralisis otot pernapasan &amp; hipotensi pada keracunan tetrodotoksin (ikan buntal), serta kejang, paralisis, atau penurunan kesadaran pada ciguatoxin.",
+      refs: "Kemenkes RI 2023 · Subbab 5.1 butir 10, hlm. 74–75",
+      stage1: [
+        "<strong>Skombroid (Histamin):</strong> Bakteri mengubah histidin &rarr; histamin pada ikan yang lama tidak diawetkan (makarel, escolar). Onset cepat: <strong>40&ndash;50 menit</strong> setelah makan.",
+        "<strong>Ciguatoxin:</strong> Dari mikroalga dinoflagelata yang terakumulasi di ikan besar (&gt;2 kg: red snapper, barakuda, amberjack, moray eel, parrotfish). GI 3&ndash;12 jam, neurologi <strong>12&ndash;18 jam</strong>.",
+        "<strong>Tetrodotoksin:</strong> Terkonsentrasi di <strong>gonad, hati, dan visera</strong> ikan buntal (puffer/box/porcupine/trigger fish)."
+      ],
+      stage2Clin: [
+        "<strong>Skombroid:</strong> Kemerahan (flushing), palpitasi, nyeri kepala, mual, muntah, diare (mirip reaksi alergi!).",
+        "<strong>Ciguatoxin:</strong> Mual-muntah-diare &amp; kaku otot &rarr; parestesia ekstremitas, <strong>gangguan persepsi suhu</strong>, artralgia, pruritus, kejang, paralisis, hilang memori.",
+        "<strong>Tetrodotoksin:</strong> GI &rarr; parestesia, ataksia, pusing, hipersalivasi, berkeringat, hipotensi, paralisis otot napas."
+      ],
+      stage2Lab: [
+        "Anamnesis kunci: jenis &amp; berat ikan (&gt;2 kg?), cara simpan, organ yang dimakan <span class='sub-pill sp-buku'>Buku</span>",
+        "Oksimetri, uji fungsi napas, tekanan darah (tetrodotoksin); EKG (palpitasi skombroid); status hidrasi <span class='sub-pill sp-ter'>Tersirat</span>"
+      ],
+      stage3Init: [
+        "<strong>Tetrodotoksin:</strong> Suportif ketat &mdash; <strong>intubasi trakea</strong> bila jalan napas terganggu, oksigen (NK/NRBM), akses IV/IO bila syok <span class='sub-pill sp-buku'>Buku</span>.",
+        "<strong>Skombroid:</strong> <strong>Antihistamin</strong> <span class='sub-pill sp-buku'>Buku</span>.",
+        "<strong>Ciguatoxin:</strong> Terapi simtomatis awal <span class='sub-pill sp-buku'>Buku</span>."
+      ],
+      stage3Adv: [
+        "<strong>Terapi Lanjutan Ciguatoxin (hlm. 75):</strong> Amitriptilin (neurologi kronik), indometasin (artralgia), siproheptadin (pruritus), <strong>manitol</strong> (penurunan kesadaran), Vitamin B1 &amp; B12. Tidak ada antidot spesifik untuk ketiganya.",
+        "<strong>Disposisi:</strong> ICU bila tetrodotoksin bergejala neurologi; rawat inap bila ciguatoxin berat; rawat jalan skombroid ringan; <strong>cek orang lain yang makan ikan sama!</strong>"
+      ]
+    }
+  ];
+
+  // 17 animals matrix (A-G) from Tahap 1
+  const MATRIX = [
+    { name: "Ikan batu (Stonefish)", cols: ["E","E","E","E","","",""] },
+    { name: "Kalajengking (Scorpiones)", cols: ["E","E","","","E","",""] },
+    { name: "Laba-laba (Araneae)", cols: ["E","E","","","","",""] },
+    { name: "Siput laut (Conus marmoreus)", cols: ["E","","","","","",""] },
+    { name: "Gurita cincin biru (Maculotoxin)", cols: ["T","","","","","",""] },
+    { name: "Bulu babi & Bintang laut", cols: ["T","","","","","",""] },
+    { name: "Ubur-ubur kotak (Cubozoa)", cols: ["T","","","T","T","",""] },
+    { name: "Ubur-ubur jenis tertentu", cols: ["","T","","","","",""] },
+    { name: "Ubur-ubur api (Physalia physalis)", cols: ["","","","","","","E"] },
+    { name: "Ikan pari (Stingray)", cols: ["","T","E","T","","",""] },
+    { name: "Ikan singa & Ikan skorpion", cols: ["","T","","T","","",""] },
+    { name: "Kelabang / Lipan (Chilopoda)", cols: ["","","T","T","T","",""] },
+    { name: "Tawon (Vespa affinis, dll.)", cols: ["","","","","T","",""] },
+    { name: "Timun laut (Holothurin A)", cols: ["","","","","","E",""] },
+    { name: "Sponge", cols: ["","","","","","T",""] },
+    { name: "Lebah madu (Apis dorsata)", cols: ["","","","","","","E"] },
+    { name: "Semut (Ponerinae, rangrang, api)", cols: ["","","","","","","E"] }
+  ];
+
+  // 16 High-Yield Flashcards (Active Recall)
+  const FLASHCARDS = [
+    { id: 1, cat: "ad", tag: "A · Neurotoksin", q: "Sebutkan 2 hewan laut yang menyebabkan paralisis napas progresif, wajib diberi PBI, dan TIDAK memiliki antivenom di dunia!", clue: "Petunjuk: Salah satunya memakai gigi harpun, satunya mengandung maculotoxin.", ans: "Siput laut (Conus marmoreus) & Gurita cincin biru (Blue-ringed octopus)", detail: "Keduanya memerlukan Pressure Bandage Immobilization (PBI) segera, pemantauan fungsi napas dini, serta terapi suportif/ventilasi mekanik di fasilitas yang mampu intubasi (hlm. 72)." },
+    { id: 2, cat: "ad", tag: "A–D · Multi-Toksin", q: "Hewan laut mana yang di Bab 5 Kemenkes 2023 tertulis EKSPLISIT memiliki keempat toksin sekaligus (Neuro + Sito + Mio + Kardiotoksin)?", clue: "Petunjuk: Pernah dilaporkan kasusnya di Parigi, Sulawesi Tengah; air hangat 45 °C.", ans: "Ikan batu (Stonefish)", detail: "Ikan batu dapat menyebabkan kematian akibat kardiotoksin & efek sistemiknya. Pertolongan awal: air hangat 45 °C + analgesik/anestesi lokal; antivenom hanya tersedia di Australia sehingga semua kasus perlu observasi & rujuk (hlm. 69, 74)." },
+    { id: 3, cat: "ad", tag: "A · Pola Eksitasi", q: "Apa pembeda pola klinis neurotoksin Latrodectus (widow spider) dibanding siput laut/gurita cincin biru?", clue: "Petunjuk: Paralisis flaksid vs neuroexcitatory.", ans: "Latrodectus menimbulkan pola EKSITASI (nyeri & kaku otot, banyak berkeringat, piloereksi), bukan paralisis flaksid.", detail: "Penanganan awal widow & banana spider adalah kompres dingin lokal (local cold pack), sedangkan 7 laba-laba lokal Indonesia di buku tidak berefek klinis berat (hlm. 84–85)." },
+    { id: 4, cat: "ad", tag: "B · Sitotoksin", q: "Dua bakteri khas apa yang disebut buku sebagai penyebab infeksi sekunder pada luka ikan berbisa berduri?", clue: "Petunjuk: Bakteri lingkungan perairan / laut.", ans: "Pseudomonas dan Vibrio", detail: "Luka tusuk ikan berbisa berduri (singa, skorpion, pari, batu) berisiko nekrosis dan infeksi sekunder oleh Pseudomonas atau Vibrio sehingga memerlukan perawatan luka, pengambilan duri, dan antibiotika bila infeksi (hlm. 74)." },
+    { id: 5, cat: "ad", tag: "C · Miotoksin", q: "Pada luka tusuk ikan pari (stingray), lokasi anatomis mana yang paling mematikan dan apa efek utama bisanya?", clue: "Petunjuk: Melibatkan rongga tubuh utama + kerusakan jaringan otot.", ans: "Tusukan di TORAKS atau ABDOMEN sangat mematikan; efek utama bisanya adalah MIONEKROSIS.", detail: "Tangani tusukan toraks/abdomen sebagai kegawatdaruratan ABCD dan rujuk segera ke RS berkemampuan bedah (hlm. 73). Untuk ekstremitas: air hangat 42–45 °C, ambil duri, analgesik/infiltrasi lokal." },
+    { id: 6, cat: "ad", tag: "D · Kardiotoksin", q: "Apa penyebab utama fatalitas pada sengatan ubur-ubur kotak (Cubozoa) dan apa 2 terapi lanjutan spesifik yang disebut buku?", clue: "Petunjuk: Terjadi dalam menit–jam; monitor EKG wajib sejak awal.", ans: "Gangguan jantung / gagal jantung; terapi lanjutan: Antivenom (bila ada) & Magnesium sulfat (MgSO₄).", detail: "Tatalaksana awal: air hangat 42–45 °C dan cuka 5% selama 20–40 menit, monitor jantung kontinu, dan rawat intensif (ICU/HCU) (hlm. 67–68)." },
+    { id: 7, cat: "eh", tag: "E · Tawon Vespa", q: "Bagaimana membedakan sengatan Tawon (Vespa) vs Lebah Madu saat pemeriksaan fisik, dan berapa ambang risiko sistemik tawon?", clue: "Petunjuk: Cek luka kulit & hitung jumlah sengatan!", ans: "Lebah madu meninggalkan sengat berkait di kulit (menyengat 1x); Tawon TIDAK meninggalkan sengat. Risiko sistemik tawon muncul pada >2 sengatan.", detail: "Tawon endhas (Vespa affinis) dapat memicu hemolisis intravaskular, edema paru, dan AKI (serta anafilaksis fatal pada pasien alergi) (hlm. 77–81)." },
+    { id: 8, cat: "eh", tag: "E · Klarifikasi dr. GIR", q: "Bagaimana aturan ambang tindakan Plasma Exchange pada sengatan tawon menurut Klarifikasi dr. GIR (22 Des 2026)?", clue: "Petunjuk: Ada 2 angka ambang: 2 dan 50.", ans: "Di atas 2 sengatan: makin banyak sengatan makin perlu dilakukan; di atas 50 sengatan: MUTLAK dikerjakan.", detail: "Selain plasma exchange, siapkan diuretik (edema paru), hemodialisis (AKI), kompres es, serta adrenalin injeksi bila anafilaksis (hlm. 80 & Klarifikasi dr. GIR)." },
+    { id: 9, cat: "eh", tag: "C–E · Klarifikasi dr. GIR", q: "Meski kelabang/lipan di Indonesia umumnya tidak fatal, apa 3 komplikasi fase sistemik yang dapat muncul dan bagaimana prinsip terapinya?", clue: "Petunjuk: Melibatkan otot, ginjal, dan jantung.", ans: "Rabdomiolisis, Gagal Ginjal Akut (AKI), dan Sindrom Koroner Akut — tatalaksana mengikuti temuan klinis (Klarifikasi dr. GIR).", detail: "Pada fase lokal cukup kompres es dan analgesik; bila berkembang ke fase sistemik tidak cukup anestesi lokal saja, melainkan tangani AKI/SKA/rabdomiolisis sesuai temuan (hlm. 83)." },
+    { id: 10, cat: "eh", tag: "F · Toksin Iritan", q: "Apa nama toksin timun laut, apa bahaya utamanya bila mengenai mata, dan bagaimana cara mengambil spikula sponge di kulit?", clue: "Petunjuk: Nama toksin berawalan H...; alat rumah tangga untuk spikula.", ans: "Holothurin A; di mata memicu radang kornea & konjungtiva (irigasi salin normal + konsul Sp.M). Spikula sponge diambil dengan PITA PEREKAT.", detail: "Sponge: bilas air/infus → angkat spikula dengan pita perekat → bisa diberi cuka 5%. Dermatitis kontak keduanya diobati kortikosteroid topikal & antihistamin (hlm. 70–71)." },
+    { id: 11, cat: "eh", tag: "G · Epidemiologi RI", q: "Jenis ubur-ubur apa yang menyebabkan sengatan terbanyak di pantai Indonesia (Gunung Kidul/Yogyakarta) dan bagaimana pertolongan pertamanya?", clue: "Petunjuk: Kelas Hydrozoa (Portuguese man o' war).", ans: "Ubur-ubur api / biru (Physalia physalis) — air hangat 42–45 °C dan cuka 5% selama 20–40 menit.", detail: "Tercatat 773 kasus (2019) & 514 kasus (2020) di Gunung Kidul/Yogyakarta. Penggunaan cuka 5% untuk ubur-ubur api disetujui sesuai buku (hlm. 64–68 & Klarifikasi dr. GIR)." },
+    { id: 12, cat: "eh", tag: "H · Keracunan Ikan", q: "Bedakan cepat 3 keracunan akibat makan ikan: Skombroid vs Ciguatoxin vs Tetrodotoksin!", clue: "Petunjuk: Onset 40–50 mnt vs gangguan suhu vs paralisis napas ikan buntal.", ans: "Skombroid (40–50 mnt): flushing/palpitasi → antihistamin. Ciguatoxin (ikan >2 kg, 12–18 jam): gangguan persepsi suhu. Tetrodotoksin (ikan buntal): paralisis napas → intubasi/ICU.", detail: "Terapi spesifik lanjutan Ciguatoxin di buku (hlm. 75): amitriptilin (neurologi kronik), indometasin (artralgia), siproheptadin (pruritus), manitol (penurunan kesadaran), Vit B1 & B12. Selalu cek orang lain yang makan ikan yang sama!" },
+    { id: 13, cat: "tx", tag: "Trap · Pertolongan Pertama", q: "Air Hangat (42–45 °C) vs Kompres Es: mana yang dipakai untuk Ikan Batu / Bulu Babi, dan mana untuk Tawon / Kelabang?", clue: "Petunjuk: Hewan laut berduri/berbisa vs Arthropoda darat.", ans: "AIR HANGAT 42–45 °C: ubur-ubur, bulu babi, bintang laut, ikan batu (45 °C), ikan pari/berduri. KOMPRES ES/DINGIN: tawon, kelabang, lebah, semut, widow/banana spider.", detail: "Kesalahan menukar kompres es dan air hangat adalah jebakan klasik IGD — selalu identifikasi hewannya dulu (hlm. 3–4, 58, 68–84)." },
+    { id: 14, cat: "tx", tag: "Trap · Antivenom RI", q: "Apakah antivenom untuk Ikan Singa (lionfish) dan Ikan Skorpion tersedia di Indonesia? Bagaimana dengan antivenom ular?", clue: "Petunjuk: Ingat Klarifikasi dr. GIR & Bab 3 vs Bab 5.", ans: "BELUM ada antivenom ikan singa/skorpion di Indonesia (Klarifikasi dr. GIR), dan antivenom ular (Bab 3) TIDAK boleh dipakai untuk hewan non-ular.", detail: "Antivenom ikan batu hanya tersedia di Australia; antivenom siput laut & gurita cincin biru tidak ada di dunia (hlm. 69, 72, 74)." },
+    { id: 15, cat: "tx", tag: "Trap · Pemeriksaan Penunjang", q: "Apakah uji RPP dan 20WBCT dari Bab 4 direkomendasikan buku untuk hewan berbisa selain ular (Bab 5)?", clue: "Petunjuk: Ingat cakupan Bab 4 vs Bab 5 Kemenkes 2023.", ans: "TIDAK — buku hanya menganjurkan RPP dan 20WBCT untuk gigitan ular, bukan untuk hewan laut/arthropoda di Bab 5.", detail: "Untuk Bab 5, penunjang disesuaikan dengan sindrom klinisnya (oksimetri/uji napas untuk neurotoksin, EKG/troponin untuk kardiotoksin, ureum-kreatinin/CK/darah lengkap untuk tawon/kelabang) (Tahap 2)." },
+    { id: 16, cat: "tx", tag: "Trap · Dosis & Protokol", q: "Apakah Bab 5 Buku Pedoman Kemenkes RI 2023 mencantumkan dosis obat (seperti adrenalin atau MgSO₄)?", clue: "Petunjuk: Baca catatan penting di awal Tahap 3.", ans: "TIDAK — Bab 5 tidak mencantumkan dosis satu pun obat; rujuk protokol RS/klinis resmi untuk penentuan dosis.", detail: "Penilaian awal umum tetap selalu: amankan penolong, jauhkan korban, hubungi 119, cek napas & nadi (ABCD) sebelum menolong luka/sengatan (hlm. 57)." }
+  ];
+
+  const $ = id => document.getElementById(id);
+  let activeGroup = "A";
+  let fcCat = "all";
+  let fcDeck = FLASHCARDS.slice();
+  let fcIdx = 0;
+  let fcFlipped = false;
+  const fcMastered = new Set();
+
+  // VIEW SWITCHER
+  function switchView(v) {
+    document.querySelectorAll(".vtab").forEach(b => {
+      const on = b.dataset.view === v;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    $("view-infographic").classList.toggle("hidden", v !== "infographic");
+    $("view-cheat").classList.toggle("hidden", v !== "cheat");
+    $("view-flashcard").classList.toggle("hidden", v !== "flashcard");
+  }
+
+  document.querySelectorAll(".vtab").forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));
+
+  // VIEW 1: RENDER 8 GROUPS
+  function renderGroupNav() {
+    $("group-nav").innerHTML = GROUPS.map(g => `
+      <button type="button" class="gbtn ${g.code === activeGroup ? "active" : ""}" data-code="${g.code}">
+        <div class="gbtn-top">
+          <span class="gbtn-code">KELOMPOK ${g.code}</span>
+          <span class="gbtn-count">${g.animals.length} agen</span>
+        </div>
+        <strong>${g.name}</strong>
+        <small>${g.short}</small>
+      </button>
+    `).join("");
+  }
+
+  function renderGroupBoard() {
+    const idx = GROUPS.findIndex(g => g.code === activeGroup);
+    const g = GROUPS[idx];
+    const prev = GROUPS[idx - 1];
+    const next = GROUPS[idx + 1];
+
+    $("group-board").innerHTML = `
+      <div class="board-hero">
+        <div>
+          <span class="badge b-sky">KELOMPOK ${g.code} / 8</span>
+          <h2 class="bh-title">${g.code}. ${g.name}</h2>
+          <p class="bh-sub">${g.summary}</p>
+          <div class="animal-chips">
+            ${g.animals.map(a => `<span class="achip">${a.name} <i class="${a.type}">${a.type === "exp" ? "Buku" : "Tersirat"}</i></span>`).join("")}
+          </div>
+        </div>
+        <div class="redflag-box">
+          <div class="rf-hd">Red Flags &amp; Tanda Bahaya</div>
+          <p>${g.redFlags}</p>
+          <div class="rf-ref">${g.refs}</div>
+        </div>
+      </div>
+
+      <div class="stage-cards">
+        <article class="scard">
+          <div class="scard-hd c1">
+            <h3>Tahap 1 &middot; Patofisiologi &amp; Agen</h3>
+            <span class="badge b-sky">Mekanisme</span>
+          </div>
+          <div class="scard-body">
+            <ul class="slist">${g.stage1.map(t => `<li>${t}</li>`).join("")}</ul>
+          </div>
+        </article>
+
+        <article class="scard">
+          <div class="scard-hd c2">
+            <h3>Tahap 2 &middot; Klinis &amp; Penunjang</h3>
+            <span class="badge b-amber">Diagnosis</span>
+          </div>
+          <div class="scard-body">
+            <div>
+              <div class="sblock-title">Temuan Klinis Kunci</div>
+              <ul class="slist amber">${g.stage2Clin.map(t => `<li>${t}</li>`).join("")}</ul>
+            </div>
+            <div>
+              <div class="sblock-title">Pemeriksaan Penunjang</div>
+              <ul class="slist">${g.stage2Lab.map(t => `<li>${t}</li>`).join("")}</ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="scard">
+          <div class="scard-hd c3">
+            <h3>Tahap 3 &middot; Tatalaksana &amp; Disposisi</h3>
+            <span class="badge b-ok">Resusitasi</span>
+          </div>
+          <div class="scard-body">
+            <div>
+              <div class="sblock-title">Pertolongan Pertama &amp; Awal</div>
+              <ul class="slist ok">${g.stage3Init.map(t => `<li>${t}</li>`).join("")}</ul>
+            </div>
+            <div>
+              <div class="sblock-title">Terapi Lanjutan &amp; Disposisi</div>
+              <ul class="slist">${g.stage3Adv.map(t => `<li>${t}</li>`).join("")}</ul>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="board-nav">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn" id="g-prev" ${!prev ? "disabled" : ""}>&larr; ${prev ? prev.code + ". " + prev.name : "Awal"}</button>
+          <button type="button" class="btn sky" id="g-next" ${!next ? "disabled" : ""}>${next ? next.code + ". " + next.name + " →" : "Selesai A–H"}</button>
+        </div>
+        <button type="button" class="btn pri" id="g-to-fc">Uji Ingatan di Flashcard Kilat &rarr;</button>
+      </div>
+    `;
+
+    if (prev) $("g-prev").onclick = () => { activeGroup = prev.code; renderGroupNav(); renderGroupBoard(); };
+    if (next) $("g-next").onclick = () => { activeGroup = next.code; renderGroupNav(); renderGroupBoard(); };
+    $("g-to-fc").onclick = () => { switchView("flashcard"); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  }
+
+  $("group-nav").addEventListener("click", e => {
+    const b = e.target.closest(".gbtn");
+    if (!b) return;
+    activeGroup = b.dataset.code;
+    renderGroupNav();
+    renderGroupBoard();
+  });
+
+  // VIEW 2: SEARCHABLE MATRIX
+  function renderMatrix(q = "") {
+    const term = q.trim().toLowerCase();
+    const rows = MATRIX.filter(r => !term || r.name.toLowerCase().includes(term));
+    $("matrix-count").textContent = `${rows.length} / ${MATRIX.length} hewan ditampilkan`;
+    $("matrix-body").innerHTML = rows.map(r => `
+      <tr>
+        <td><strong>${r.name}</strong></td>
+        ${r.cols.map(c => `<td class="cx">${c === "E" ? '<span class="dot-exp" title="Tertulis eksplisit di buku">&check;</span>' : c === "T" ? '<span class="dot-ter" title="Tersirat dari gejala klinis">T</span>' : '<span style="color:#334155">&middot;</span>'}</td>`).join("")}
+      </tr>
+    `).join("") || `<tr><td colspan="8" style="text-align:center;color:var(--mute);padding:18px">Hewan tidak ditemukan. Coba kata kunci lain (mis. ikan, tawon, ubur, laba).</td></tr>`;
+  }
+  $("matrix-search").addEventListener("input", e => renderMatrix(e.target.value));
+
+  // VIEW 3: FLASHCARDS
+  function updateFcHud() {
+    $("hud-fc-stat").textContent = `${fcMastered.size} / ${FLASHCARDS.length}`;
+    const pct = (fcMastered.size / FLASHCARDS.length) * 100;
+    $("fc-prog-fill").style.width = `${pct}%`;
+  }
+
+  function filterDeck(cat) {
+    fcCat = cat;
+    fcDeck = cat === "all" ? FLASHCARDS.slice() : FLASHCARDS.filter(c => c.cat === cat);
+    fcIdx = 0;
+    fcFlipped = false;
+    document.querySelectorAll(".fchip").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
+    renderFlashcard();
+  }
+
+  function renderFlashcard() {
+    updateFcHud();
+    const card = fcDeck[fcIdx];
+    const mastered = fcMastered.has(card.id);
+    $("fc-stage").innerHTML = `
+      <div class="flashcard ${fcFlipped ? "flipped" : ""}" id="fc-card" role="button" tabindex="0" aria-label="Klik untuk membalik flashcard">
+        <div class="fc-top">
+          <div style="display:flex;gap:7px;flex-wrap:wrap">
+            <span class="badge b-sky">${card.tag}</span>
+            <span class="badge ${fcFlipped ? "b-ok" : "b-amber"}">${fcFlipped ? "JAWABAN & KUNCI KLINIS" : "PERTANYAAN RECALL"}</span>
+            ${mastered ? '<span class="badge b-ok">Dikuasai &check;</span>' : ""}
+          </div>
+          <span class="mono" style="font-size:12px;color:var(--mute)">Kartu ${fcIdx + 1} / ${fcDeck.length}</span>
+        </div>
+
+        <div>
+          ${!fcFlipped
+            ? `<div class="fc-q">${card.q}</div><p class="fc-clue">${card.clue}</p>`
+            : `<div class="fc-ans">${card.ans}</div><p class="fc-detail">${card.detail}</p>`
+          }
+        </div>
+
+        <div class="fc-foot">
+          <span>${fcFlipped ? "Klik kartu untuk kembali melihat soal" : "Klik kartu (atau tekan Spasi) untuk lihat jawaban"}</span>
+          <span>${fcMastered.size}/${FLASHCARDS.length} dikuasai</span>
+        </div>
+      </div>
+    `;
+    const flip = () => { fcFlipped = !fcFlipped; renderFlashcard(); };
+    $("fc-card").onclick = flip;
+    $("fc-card").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } };
+    $("fc-prev").disabled = fcIdx === 0;
+    $("fc-next").disabled = fcIdx === fcDeck.length - 1;
+  }
+
+  $("fc-filters").addEventListener("click", e => {
+    const b = e.target.closest(".fchip");
+    if (b) filterDeck(b.dataset.cat);
+  });
+  $("fc-prev").onclick = () => { if (fcIdx > 0) { fcIdx--; fcFlipped = false; renderFlashcard(); } };
+  $("fc-next").onclick = () => { if (fcIdx < fcDeck.length - 1) { fcIdx++; fcFlipped = false; renderFlashcard(); } };
+  $("fc-know").onclick = () => {
+    fcMastered.add(fcDeck[fcIdx].id);
+    if (fcIdx < fcDeck.length - 1) { fcIdx++; fcFlipped = false; }
+    else { fcFlipped = true; }
+    renderFlashcard();
+  };
+  $("fc-again").onclick = () => {
+    fcMastered.delete(fcDeck[fcIdx].id);
+    if (fcIdx < fcDeck.length - 1) { fcIdx++; fcFlipped = false; }
+    else { fcFlipped = false; }
+    renderFlashcard();
+  };
+  $("fc-shuffle").onclick = () => {
+    for (let i = fcDeck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+    }
+    fcIdx = 0; fcFlipped = false; renderFlashcard();
+  };
+  $("fc-reset").onclick = () => {
+    fcMastered.clear();
+    fcIdx = 0; fcFlipped = false; renderFlashcard();
+  };
+
+  document.addEventListener("keydown", e => {
+    if ($("view-flashcard").classList.contains("hidden")) return;
+    if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+    if (e.code === "Space" && document.activeElement !== $("fc-card")) {
+      e.preventDefault(); fcFlipped = !fcFlipped; renderFlashcard();
+    } else if (e.key === "ArrowRight" && fcIdx < fcDeck.length - 1) {
+      fcIdx++; fcFlipped = false; renderFlashcard();
+    } else if (e.key === "ArrowLeft" && fcIdx > 0) {
+      fcIdx--; fcFlipped = false; renderFlashcard();
+    }
+  });
+
+  // INIT
+  renderGroupNav();
+  renderGroupBoard();
+  renderMatrix();
+  renderFlashcard();
+})();
+</script>
+</body>
+</html>

@@ -3,282 +3,819 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TOX-SIM | Emergency Toxicology Simulator</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-            pixel: ['"Press Start 2P"', 'monospace'],
-          }
-        }
+  <title>TOX-SIM | Emergency Toxicology Resuscitation Simulator</title>
+  <meta name="description" content="Portal simulasi klinis interaktif kegawatdaruratan toksikologi dan envenomasi IGD — Prodi Emergency Medicine UI &amp; IREM FKUI-RSCM." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #050914;
+      --bg-surface: #0c1425;
+      --bg-card: #101a30;
+      --bg-elevated: #16233f;
+      --bg-inset: #070d1b;
+      --line: rgba(148, 163, 184, 0.14);
+      --line-hover: rgba(148, 163, 184, 0.28);
+      --ink: #e2e8f0;
+      --ink-strong: #ffffff;
+      --mute: #94a3b8;
+      --dim: #64748b;
+      --emerald: #10b981;
+      --emerald-hi: #34d399;
+      --emerald-bg: rgba(16, 185, 129, 0.12);
+      --sky: #38bdf8;
+      --sky-bg: rgba(56, 189, 248, 0.12);
+      --amber: #f59e0b;
+      --amber-hi: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --rose: #fb7185;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --font-pixel: "Press Start 2P", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      min-width: 0;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(900px 500px at 14% 0%, rgba(16, 185, 129, 0.09), transparent 62%),
+        radial-gradient(760px 480px at 92% 100%, rgba(56, 189, 248, 0.08), transparent 60%);
+      background-attachment: fixed;
+      color: var(--ink);
+      font: 15px/1.6 var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+
+    ::selection {
+      background: var(--emerald);
+      color: #020617;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--sky);
+      outline-offset: 3px;
+    }
+
+    h1, h2, h3, h4, p {
+      margin: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 3vw, 32px);
+    }
+
+    /* TOP INSTITUTIONAL BAR */
+    .topbar {
+      padding: 20px 0 0;
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(12, 20, 37, 0.84);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px 18px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .logos {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-irem {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-irem img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.34);
+      display: block;
+    }
+
+    .logo-prodi {
+      height: 42px;
+      padding: 4px 9px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-prodi img {
+      height: 32px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 28px;
+      background: var(--line);
+    }
+
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .brand-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald-hi);
+    }
+
+    .brand-org {
+      font-size: 12.5px;
+      color: var(--mute);
+    }
+
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--mute);
+    }
+
+    .meta-tag {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--bg-inset);
+      border: 1px solid var(--line);
+      color: #cbd5e1;
+    }
+
+    /* MAIN SHOWCASE */
+    main {
+      flex: 1 0 auto;
+      display: flex;
+      align-items: center;
+      padding: 24px 0 32px;
+    }
+
+    .portal-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.96fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    /* LEFT: FEATURED MAIN SIMULATOR */
+    .hero-card {
+      background: linear-gradient(165deg, rgba(16, 26, 48, 0.94), rgba(10, 17, 32, 0.96));
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: clamp(24px, 3vw, 34px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.55), transparent);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 12px;
+    }
+
+    .hero-wordmark {
+      font-family: var(--font-pixel);
+      font-size: clamp(26px, 3.2vw, 38px);
+      line-height: 1.35;
+      color: var(--emerald-hi);
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(20px, 2.2vw, 26px);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--ink-strong);
+      margin-bottom: 14px;
+    }
+
+    .hero-lead {
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: #cbd5e1;
+      max-width: 58ch;
+      margin-bottom: 22px;
+    }
+
+    /* 3 CLINICAL PILLARS */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      background: var(--bg-inset);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .pillar {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .pillar + .pillar {
+      padding-left: 12px;
+      border-left: 1px solid var(--line);
+    }
+
+    .pillar-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .pillar-title.c-emerald { color: var(--emerald-hi); }
+    .pillar-title.c-amber { color: var(--amber-hi); }
+    .pillar-title.c-rose { color: var(--rose); }
+
+    .pillar-desc {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--mute);
+    }
+
+    /* DEVICE RECOMMENDATION STRIP */
+    .device-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.24);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #fde68a;
+    }
+
+    .device-note svg {
+      width: 18px;
+      height: 18px;
+      color: var(--amber-hi);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .device-note strong {
+      color: #ffffff;
+    }
+
+    /* PRIMARY CTA */
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 4px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: 12px;
+      background: var(--emerald);
+      color: #020617;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      box-shadow: 0 12px 28px -10px rgba(16, 185, 129, 0.65);
+      transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--emerald-hi);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px -10px rgba(52, 211, 153, 0.72);
+    }
+
+    .btn-primary svg {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.18s ease;
+    }
+
+    .btn-primary:hover svg {
+      transform: translateX(3px);
+    }
+
+    .hero-spec {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--mute);
+    }
+
+    /* RIGHT: COMPANION MODULES STACK */
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .module-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .group-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 2px;
+    }
+
+    .group-title {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    .group-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--dim);
+    }
+
+    .mod-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+
+    .mod-card:hover {
+      background: var(--bg-card);
+      border-color: var(--line-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42);
+    }
+
+    .mod-card.featured {
+      background: linear-gradient(155deg, rgba(16, 26, 48, 0.95), rgba(12, 20, 37, 0.92));
+      border-color: rgba(245, 158, 11, 0.34);
+    }
+
+    .mod-card.featured:hover {
+      border-color: rgba(251, 191, 36, 0.62);
+    }
+
+    .mod-card.study {
+      background: linear-gradient(155deg, rgba(14, 34, 56, 0.92), rgba(12, 20, 37, 0.94));
+      border-color: rgba(56, 189, 248, 0.34);
+    }
+
+    .mod-card.study:hover {
+      border-color: rgba(56, 189, 248, 0.65);
+    }
+
+    .mod-card.study .mod-cta {
+      color: var(--sky);
+    }
+
+    .mod-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg-inset);
+      color: #cbd5e1;
+    }
+
+    .badge.sky {
+      background: var(--sky-bg);
+      color: var(--sky);
+      border-color: rgba(56, 189, 248, 0.28);
+    }
+
+    .badge.amber {
+      background: var(--amber-bg);
+      color: var(--amber-hi);
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    .badge.emerald {
+      background: var(--emerald-bg);
+      color: var(--emerald-hi);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .mod-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-left: auto;
+      white-space: nowrap;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--mute);
+      transition: color 0.18s ease, transform 0.18s ease;
+    }
+
+    .mod-card:hover .mod-cta {
+      color: var(--ink-strong);
+      transform: translateX(3px);
+    }
+
+    .mod-card.featured .mod-cta {
+      color: var(--amber-hi);
+    }
+
+    .mod-cta svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .mod-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-strong);
+      line-height: 1.3;
+      transition: color 0.18s ease;
+    }
+
+    .mod-card:hover .mod-title {
+      color: var(--sky);
+    }
+
+    .mod-card.featured:hover .mod-title {
+      color: var(--amber-hi);
+    }
+
+    .mod-desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--mute);
+    }
+
+    .mod-desc strong {
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .group-divider {
+      height: 1px;
+      background: var(--line);
+      margin: 2px 0;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+      padding: 16px 0 22px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--dim);
+    }
+
+    footer strong {
+      color: var(--mute);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1020px) {
+      .portal-grid {
+        grid-template-columns: 1fr;
+      }
+      main {
+        align-items: flex-start;
       }
     }
-  </script>
+
+    @media (max-width: 680px) {
+      .brand-divider {
+        display: none;
+      }
+      .pillars {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .pillar + .pillar {
+        padding-left: 0;
+        padding-top: 12px;
+        border-left: none;
+        border-top: 1px solid var(--line);
+      }
+      .btn-primary {
+        width: 100%;
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .hero-spec {
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-200 min-h-screen flex flex-col justify-between selection:bg-emerald-500 selection:text-slate-950">
+<body>
 
-  <!-- Main Container: Widescreen / Landscape di Laptop, 1 Kolom di Mobile -->
-  <main class="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-8 lg:py-12 flex-grow flex items-center">
-    
-    <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-      
-      <!-- KOLOM KIRI (7/12 di Laptop): Simulator Utama TOX-SIM -->
-      <section class="lg:col-span-7 flex flex-col justify-between bg-slate-900/50 border border-slate-800/80 rounded-2xl p-6 sm:p-8 shadow-xl">
-        <div>
-          <!-- Badge / Header -->
-          <div class="mb-5 flex flex-wrap items-center gap-3">
-            <span class="px-3 py-1 text-xs font-mono font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 rounded-full">
-              ALR-ClinicalTools // EM EduGames
-            </span>
-            <span class="text-xs font-mono text-slate-500">v1.2</span>
-          </div>
-
-          <!-- Title + Logo IREM (Bulat Crop) & Prodi EM UI Merapat di Samping -->
-          <div class="flex flex-wrap items-center gap-4 sm:gap-5 mb-3">
-            <h1 class="font-pixel text-2xl sm:text-3xl lg:text-4xl text-emerald-400 leading-relaxed">
-              TOX-SIM
-            </h1>
-
-            <!-- Wadah Logo -->
-            <div class="inline-flex items-center gap-2.5 shrink-0">
-              
-              <!-- Logo IREM: Crop Bulat Presisi -->
-              <div class="h-11 w-11 sm:h-12 sm:w-12 rounded-full overflow-hidden bg-white shadow-md border-2 border-slate-700/80 shrink-0 flex items-center justify-center">
-                <img src="./logoIREM.jpg" 
-                     alt="Logo IREM FKUI-RSCM" 
-                     class="w-full h-full object-cover scale-[1.35]" />
-              </div>
-
-              <!-- Logo Prodi EM UI -->
-              <div class="bg-white/95 px-2.5 py-1.5 rounded-xl shadow-md border border-slate-700/50 flex items-center">
-                <img src="./logoPRODI.jpg" 
-                     alt="Logo Emergency Medicine UI" 
-                     class="h-8 sm:h-9 w-auto object-contain" />
-              </div>
-
+  <!-- Top Institutional Bar -->
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="brand-cluster">
+          <div class="logos">
+            <div class="logo-irem">
+              <img src="./logoIREM.jpg" alt="Logo IREM FKUI-RSCM" />
+            </div>
+            <div class="logo-prodi">
+              <img src="./logoPRODI.jpg" alt="Logo Program Studi Emergency Medicine UI" />
             </div>
           </div>
-
-          <h2 class="text-lg sm:text-xl lg:text-2xl font-bold text-white mb-5">
-            Disaster Toxicology Triage &amp; Resuscitation Simulator
-          </h2>
-
-          <!-- Short Description -->
-          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-5 mb-5 space-y-4">
-            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-              Simulasi klinis interaktif berbasis skenario kegawatdaruratan toksikologi (<em>HAZMAT</em>). Dirancang sebagai media pembelajaran pengambilan keputusan cepat di Instalasi Gawat Darurat (IGD).
-            </p>
-            
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-slate-800/80 text-sm">
-              <div>
-                <span class="font-mono text-emerald-400 font-bold block mb-1 text-xs sm:text-sm">01. Triase &amp; Dekontaminasi</span>
-                <span class="text-slate-400 text-xs leading-relaxed block">Identifikasi paparan zat berbahaya dan proteksi tim medis.</span>
-              </div>
-              <div>
-                <span class="font-mono text-amber-400 font-bold block mb-1 text-xs sm:text-sm">02. Pengenalan Toksidrom</span>
-                <span class="text-slate-400 text-xs leading-relaxed block">Analisis tanda vital, pupil, kulit, dan manifestasi klinis akut.</span>
-              </div>
-              <div>
-                <span class="font-mono text-rose-400 font-bold block mb-1 text-xs sm:text-sm">03. Resusitasi &amp; Antidotum</span>
-                <span class="text-slate-400 text-xs leading-relaxed block">Stabilisasi ABCDE dan pemberian terapi spesifik tepat waktu.</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Warning Rekomendasi Perangkat -->
-          <div class="flex items-start gap-3 bg-amber-500/10 border border-amber-500/30 rounded-xl p-3.5 mb-6 text-xs sm:text-sm text-amber-200/90">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-400 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
-              <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
-            </svg>
-            <p class="leading-relaxed">
-              <strong class="text-amber-300 font-semibold">Rekomendasi Perangkat:</strong> Simulasi utama ini memiliki <em>user interface</em> klinis multi-panel yang padat sehingga <strong class="text-white">sebaiknya dimainkan di Laptop / Desktop (minimal Tablet)</strong> untuk tampilan dan kontrol optimal.
-            </p>
+          <span class="brand-divider" aria-hidden="true"></span>
+          <div class="brand-meta">
+            <span class="brand-kicker">ALR-ClinicalTools // EM EduGames</span>
+            <span class="brand-org">Prodi Emergency Medicine UI &amp; IREM FKUI-RSCM</span>
           </div>
         </div>
 
-        <!-- Action Buttons (main simulator) -->
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-          <a href="./tox_sim_disaster_toxicology_simulatorGemini.html" 
-             class="w-full sm:w-auto inline-flex justify-center items-center gap-3 px-7 py-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl transition-all shadow-lg shadow-emerald-500/20 text-center">
-            <span>Mulai Simulasi Utama</span>
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
-            </svg>
-          </a>
+        <div class="topbar-meta">
+          <span class="meta-tag">5 Modul Klinis</span>
+          <span>v2.1</span>
         </div>
-      </section>
-
-      <!-- KOLOM KANAN (5/12 di Laptop): Versi Demo (Atas) & Rilis Terbaru (Paling Kanan Bawah) -->
-      <aside class="lg:col-span-5 flex flex-col justify-between gap-6">
-        
-        <!-- Versi Alternatif untuk Demo (Kanan Atas) -->
-        <section aria-labelledby="alt-heading">
-          <h3 id="alt-heading" class="text-sm font-mono font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-            Versi Alternatif untuk Demo
-          </h3>
-          <p class="text-xs text-slate-400 leading-relaxed mb-3.5">
-            Versi ringkas untuk pengenalan toksidrom bagi pemula.
-          </p>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
-            <!-- Version 1 -->
-            <a href="./Toxidrome%20ER_%20Booth%20PPDS%20Emergency%20Medicine%20CLAUDE.html"
-               class="group block bg-slate-900/80 border border-slate-800 hover:border-sky-500/60 focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60 rounded-xl p-4 transition-colors">
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 text-[11px] font-mono font-bold bg-sky-500/10 text-sky-400 border border-sky-500/30 rounded-full">Versi 1</span>
-                  <span class="px-2 py-0.5 text-[11px] font-mono text-slate-400 border border-slate-700 rounded-full">Demo</span>
-                </div>
-              </div>
-              <span class="block text-sm font-bold text-white mb-1 group-hover:text-sky-300 transition-colors">Toxidrome: Simplified Demo for Beginners</span>
-              <span class="block text-xs text-slate-400 leading-relaxed">Versi pertama. Alternatif yang disederhanakan untuk pengenalan toksidrom bagi pemula.</span>
-            </a>
-
-            <!-- Version 2 -->
-            <a href="./Toxidrome%20ER_%20Booth%20PPDS%20Emergency%20Medicine%20CLAUDE%20V2.html"
-               class="group block bg-slate-900/80 border border-slate-800 hover:border-violet-500/60 focus-visible:border-violet-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/60 rounded-xl p-4 transition-colors">
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 text-[11px] font-mono font-bold bg-violet-500/10 text-violet-400 border border-violet-500/30 rounded-full">Versi 2</span>
-                  <span class="px-2 py-0.5 text-[11px] font-mono text-slate-400 border border-slate-700 rounded-full">Demo</span>
-                </div>
-              </div>
-              <span class="block text-sm font-bold text-white mb-1 group-hover:text-violet-300 transition-colors">Toxidrome: Simplified Demo for Beginners</span>
-              <span class="block text-xs text-slate-400 leading-relaxed">Pembaruan dari versi pertama. Tetap berupa alternatif yang disederhanakan untuk pemula.</span>
-            </a>
-          </div>
-        </section>
-
-        <!-- Rilis Terbaru (Paling Kanan Bawah) -->
-        <section class="pt-4 border-t border-slate-800/80" aria-labelledby="latest-heading">
-          <div class="flex items-center justify-between mb-3">
-            <h3 id="latest-heading" class="text-sm font-mono font-bold uppercase tracking-wider text-slate-300">
-              Rilis Terbaru
-            </h3>
-            <span class="px-2.5 py-0.5 text-xs font-mono font-bold uppercase tracking-wider bg-amber-500/10 text-amber-400 border border-amber-500/30 rounded-full">
-              New Release
-            </span>
-          </div>
-
-          <div class="flex flex-col gap-3">
-            <!-- Rilis Sebelumnya oleh dr. Ghanz (v7) -->
-            <a href="./simulasi_game_igd_toksikologi_v7.html"
-               class="group block bg-slate-900/80 border border-slate-800 hover:border-amber-500/50 focus-visible:border-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60 rounded-xl p-4 transition-all">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 text-[11px] font-mono font-bold bg-slate-800 text-amber-300 border border-amber-500/30 rounded-full">
-                    v7.0
-                  </span>
-                  <span class="px-2 py-0.5 text-[11px] font-mono text-slate-300 bg-slate-800 border border-slate-700 rounded-full">
-                    by dr. Ghanz
-                  </span>
-                </div>
-                <span class="inline-flex items-center gap-1 text-xs font-mono font-bold text-slate-400 group-hover:text-amber-300 group-hover:translate-x-1 transition-all">
-                  Mainkan
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
-                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
-                  </svg>
-                </span>
-              </div>
-              <h4 class="text-sm sm:text-base font-bold text-white mb-1 group-hover:text-amber-300 transition-colors">
-                Simulasi Game IGD Toksikologi (v7)
-              </h4>
-              <p class="text-xs text-slate-400 leading-relaxed">
-                Skenario simulasi kasus kegawatdaruratan toksikologi IGD (<strong class="text-slate-300">by dr. Ghanz</strong>) untuk melatih alur evaluasi klinis dan tata laksana emergensi.
-              </p>
-            </a>
-
-            <!-- Paling Terbaru oleh dr. Ghanz: Kuis Kasus Gigitan dan Racun V3 (Paling Kanan Bawah) -->
-            <a href="./Kuis%20Kasus%20Gigitan%20dan%20Racun_V3.html"
-               class="group block bg-gradient-to-br from-slate-900 to-slate-900/60 border border-amber-500/50 hover:border-amber-400 focus-visible:border-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60 rounded-2xl p-5 transition-all shadow-lg hover:shadow-amber-500/10">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="px-2.5 py-0.5 text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 rounded-full">
-                    v3.0
-                  </span>
-                  <span class="px-2.5 py-0.5 text-xs font-mono text-slate-300 bg-slate-800 border border-slate-700 rounded-full">
-                    by dr. Ghanz
-                  </span>
-                  <span class="px-2 py-0.5 text-[11px] font-mono font-bold uppercase bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 rounded-full">
-                    Terbaru
-                  </span>
-                </div>
-                <span class="inline-flex items-center gap-1 text-xs font-mono font-bold text-amber-400 group-hover:translate-x-1 transition-transform">
-                  Mainkan
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
-                  </svg>
-                </span>
-              </div>
-              <h4 class="text-base sm:text-lg font-bold text-white mb-1.5 group-hover:text-amber-300 transition-colors">
-                Kuis Kasus Gigitan dan Racun (v3)
-              </h4>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Kuis interaktif berbasis kasus klinis envenomasi gigitan hewan berbisa dan keracunan akut edisi terbaru (<strong class="text-slate-300">by dr. Ghanz</strong>). Uji ketepatan diagnosis serta pemilihan antivenom dan antidotum.
-              </p>
-            </a>
-          </div>
-        </section>
-
-      </aside>
-
-      <!-- BARIS BAWAH (12/12): Panel Evaluasi Studi Pre-Test & Post-Test -->
-      <section aria-labelledby="eval-heading" class="lg:col-span-12 bg-slate-900/70 border border-sky-500/30 rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-        <div class="space-y-2 max-w-3xl">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/15 text-sky-300 border border-sky-500/35 rounded-full">
-              Evaluasi Studi // Pre &amp; Post-Test
-            </span>
-            <span class="px-2.5 py-0.5 text-[11px] font-mono text-slate-300 bg-slate-800 border border-slate-700 rounded-full">
-              15 Soal Klinis &middot; &plusmn;10 Menit
-            </span>
-            <span class="px-2.5 py-0.5 text-[11px] font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-full">
-              Ekspor CSV &amp; Ringkasan WA
-            </span>
-          </div>
-          <h3 id="eval-heading" class="text-base sm:text-lg font-bold text-white">
-            Uji Evaluasi Pembelajaran Toksikologi IGD (Quasi-Experimental)
-          </h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Kerjakan <strong class="text-sky-300">Pre-Test</strong> sebelum bermain dan <strong class="text-emerald-300">Post-Test</strong> sesudah menyelesaikan simulasi menggunakan kode anonim yang sama. Dilengkapi profil peserta (PPDS/Dokter Umum/lama praktik), konversi skor 0&ndash;100, perbandingan <em>Pre vs Post</em>, dan ekspor CSV siap olah.
-          </p>
-        </div>
-
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-          <a href="./evaluasi_pre_post_toxsim.html?mode=pre"
-             class="inline-flex justify-center items-center gap-2 px-5 py-3 bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 hover:text-white border border-sky-500/50 font-mono text-xs sm:text-sm font-bold rounded-xl transition-all text-center">
-            <span>01. Mulai Pre-Test</span>
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
-            </svg>
-          </a>
-          <a href="./evaluasi_pre_post_toxsim.html?mode=post"
-             class="inline-flex justify-center items-center gap-2 px-5 py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono text-xs sm:text-sm font-bold rounded-xl transition-all shadow-lg shadow-emerald-500/15 text-center">
-            <span>02. Mulai Post-Test</span>
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
-            </svg>
-          </a>
-        </div>
-      </section>
-
+      </div>
     </div>
+  </header>
 
+  <!-- Main Portal Showcase -->
+  <main>
+    <div class="container">
+      <div class="portal-grid">
+
+        <!-- Kolom Kiri: Simulator Utama TOX-SIM -->
+        <section class="hero-card" aria-labelledby="main-sim-title">
+          <div>
+            <p class="hero-eyebrow">Simulator Utama &middot; IGD Toksikologi</p>
+            <h1 class="hero-wordmark" id="main-sim-title">TOX-SIM</h1>
+            <h2 class="hero-subtitle">Emergency Toxicology Resuscitation Simulator</h2>
+            <p class="hero-lead">
+              Simulasi klinis interaktif berbasis skenario kegawatdaruratan toksikologi di Instalasi Gawat Darurat (IGD). Dirancang untuk melatih identifikasi cepat toksidrom, stabilisasi resusitasi, serta pemberian terapi antidotum secara tepat waktu.
+            </p>
+
+            <div class="pillars">
+              <div class="pillar">
+                <span class="pillar-title c-emerald">01. Triase &amp; Dekontaminasi</span>
+                <p class="pillar-desc">Identifikasi paparan zat berbahaya dan proteksi keselamatan tim medis.</p>
+              </div>
+              <div class="pillar">
+                <span class="pillar-title c-amber">02. Pengenalan Toksidrom</span>
+                <p class="pillar-desc">Analisis tanda vital, pupil, kulit, EKG, dan manifestasi klinis akut.</p>
+              </div>
+              <div class="pillar">
+                <span class="pillar-title c-rose">03. Resusitasi &amp; Antidotum</span>
+                <p class="pillar-desc">Stabilisasi ABCDE dan pemberian antidotum spesifik tepat waktu.</p>
+              </div>
+            </div>
+
+            <div class="device-note" role="note">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+              </svg>
+              <p>
+                <strong>Rekomendasi Perangkat:</strong> Simulasi utama memiliki tampilan klinis multi-panel yang padat sehingga optimal dimainkan di <strong>Laptop / Desktop (minimal Tablet)</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="./tox_sim_disaster_toxicology_simulatorGemini.html" class="btn-primary">
+              <span>Mulai Simulasi Utama</span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+              </svg>
+            </a>
+            <span class="hero-spec">7 Kasus &middot; Mode Training &amp; Mystery</span>
+          </div>
+        </section>
+
+        <!-- Kolom Kanan: Demo Pemula & Seri Kasus dr. Ghanz -->
+        <aside class="side-stack" aria-label="Modul simulasi lainnya">
+
+          <!-- Versi Alternatif untuk Demo -->
+          <section class="module-group" aria-labelledby="demo-heading">
+            <div class="group-hd">
+              <h3 class="group-title" id="demo-heading">Versi Alternatif untuk Demo</h3>
+              <span class="group-sub">Pemula</span>
+            </div>
+
+            <a href="./Toxidrome%20ER_%20Booth%20PPDS%20Emergency%20Medicine%20CLAUDE.html" class="mod-card">
+              <div class="mod-top">
+                <div class="badges">
+                  <span class="badge sky">Demo Pemula</span>
+                  <span class="badge">5 Toksidrom</span>
+                </div>
+                <span class="mod-cta">
+                  Mainkan
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                  </svg>
+                </span>
+              </div>
+              <h4 class="mod-title">Toxidrome: Simplified Demo for Beginners</h4>
+              <p class="mod-desc">
+                Versi ringkas yang disederhanakan untuk pengenalan 5 toksidrom klasik, pemeriksaan fisik terarah, dan pemilihan antidotum dasar.
+              </p>
+            </a>
+          </section>
+
+          <div class="group-divider" aria-hidden="true"></div>
+
+          <!-- Rilis Seri Envenomasi & Toksikologi IGD (by dr. Ghanz) -->
+          <section class="module-group" aria-labelledby="release-heading">
+            <div class="group-hd">
+              <h3 class="group-title" id="release-heading">Rilis Kasus IGD &amp; Envenomasi</h3>
+              <span class="group-sub">by dr. Ghanz</span>
+            </div>
+
+            <a href="./panduan_toksin_hewan_berbisa.html" class="mod-card study">
+              <div class="mod-top">
+                <div class="badges">
+                  <span class="badge sky">Belajar Dulu</span>
+                  <span class="badge">Infografis &middot; Flashcard</span>
+                </div>
+                <span class="mod-cta">
+                  Buka Materi
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                  </svg>
+                </span>
+              </div>
+              <h4 class="mod-title">Klik untuk Belajar Dulu: Toksin Hewan Berbisa</h4>
+              <p class="mod-desc">
+                Pengenalan kilat 8 kelompok toksin non-ular (A&ndash;H), peta pertolongan pertama, matriks 17 hewan, antivenom, dan 16 flashcard (<strong>Kemenkes 2023 &amp; dr. GIR</strong>).
+              </p>
+            </a>
+
+            <a href="./simulasi_game_igd_toksikologi_v7.html" class="mod-card">
+              <div class="mod-top">
+                <div class="badges">
+                  <span class="badge amber">v7.0</span>
+                  <span class="badge">by dr. Ghanz</span>
+                </div>
+                <span class="mod-cta">
+                  Mainkan
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                  </svg>
+                </span>
+              </div>
+              <h4 class="mod-title">Simulasi Game IGD Toksikologi (v7)</h4>
+              <p class="mod-desc">
+                Skenario simulasi kasus kegawatdaruratan envenomasi dan toksikologi IGD multi-fase (<strong>by dr. Ghanz</strong>) untuk melatih alur evaluasi klinis dan tata laksana emergensi.
+              </p>
+            </a>
+
+            <a href="./Kuis%20Kasus%20Gigitan%20dan%20Racun_V3.html" class="mod-card featured">
+              <div class="mod-top">
+                <div class="badges">
+                  <span class="badge amber">v3.0</span>
+                  <span class="badge">by dr. Ghanz</span>
+                  <span class="badge emerald">Terbaru</span>
+                </div>
+                <span class="mod-cta">
+                  Mainkan
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                  </svg>
+                </span>
+              </div>
+              <h4 class="mod-title">Kuis Kasus Gigitan dan Racun (v3)</h4>
+              <p class="mod-desc">
+                Kuis interaktif 7 langkah berbasis kasus klinis envenomasi gigitan, sengatan hewan berbisa, dan keracunan tumbuhan (<strong>by dr. Ghanz</strong>) dengan monitor bedside dan pembahasan Kemenkes 2023.
+              </p>
+            </a>
+          </section>
+
+        </aside>
+
+      </div>
+    </div>
   </main>
 
   <!-- Footer / Disclaimer -->
-  <footer class="border-t border-slate-900 py-4 px-6 text-center text-xs text-slate-500">
-    <p class="max-w-4xl mx-auto">
-      <strong>Disclaimer Edukasi:</strong> Perangkat lunak ini dibuat khusus untuk tujuan simulasi pendidikan medis dan tidak menggantikan protokol klinis resmi maupun keputusan dokter penanggung jawab pasien di dunia nyata.
-    </p>
+  <footer>
+    <div class="container">
+      <p>
+        <strong>Disclaimer Edukasi:</strong> Perangkat lunak ini dibuat khusus untuk tujuan simulasi pendidikan medis dan tidak menggantikan protokol klinis resmi maupun keputusan dokter penanggung jawab pasien di dunia nyata.
+      </p>
+    </div>
   </footer>
 
 </body>
